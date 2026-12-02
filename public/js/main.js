@@ -13,8 +13,10 @@ const INITIAL_STAGGER_MS = 2500;
 // 手動の全窓切替のずらし幅
 const SWITCH_ALL_STAGGER_MS = 400;
 // 定時切替のこの時間前に次の動画を裏スロットへプリロードする。
-// 常時プリロード（6ストリーム同時）は負荷とbot検知リスクが高いため直前だけ
-const PRELOAD_LEAD_MS = 60 * 1000;
+// 常時プリロード（6ストリーム同時）は負荷とbot検知リスクが高いため直前だけ。
+// 再生前広告つきの動画は再生開始まで最長45秒かかる（player.jsのPLAYBACK_TIMEOUT）ので、
+// それを2本ぶん（frameWindow.jsのPRELOAD_ATTEMPTS）待っても切替に間に合う長さにする
+const PRELOAD_LEAD_MS = 2 * 60 * 1000;
 
 let ytApiReady = false;
 
