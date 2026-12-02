@@ -1,5 +1,5 @@
 // マウス・キーボード・クリック入力。
-// 通常時: 窓クリック=その窓を切替 / 1-3=窓指定切替 / Space,N=全窓切替 / F=フルスクリーン / C=キャリブレーション
+// 通常時: 窓クリック=その窓を切替 / 1-3=窓指定切替 / Space,N=全窓切替 / F=フルスクリーン / C=キャリブレーション / D=ロード経過のデバッグ表示
 
 function toggleFullscreen() {
   if (document.fullscreenElement) {
@@ -44,6 +44,9 @@ export function initInput({ windows, calibration, switchAll }) {
         break;
       case ' ': case 'n': case 'N': case 'ArrowRight':
         switchAll();
+        break;
+      case 'd': case 'D':
+        document.body.classList.toggle('debug');
         break;
       case 'f': case 'F': case 'F11':
         e.preventDefault();
