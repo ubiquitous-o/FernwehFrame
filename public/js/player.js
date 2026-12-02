@@ -2,7 +2,16 @@
 // 窓ごとのスロット要素に新規 YT.Player を作成し、PLAYING になったら resolve。
 // 単一player + loadVideoById方式はbot検知に引っかかりやすいため毎回作り直す。
 
-const PLAYBACK_TIMEOUT = 12000; // モバイル/低速回線で正常動画を巻き込まない程度に余裕
+// onReadyが来るまでの上限。これを超えたら埋め込み自体が立ち上がっていない
+// （モバイル/低速回線で正常動画を巻き込まない程度に余裕）
+const READY_TIMEOUT = 12000;
+// 生成からPLAYINGまでの上限。再生前広告のあいだプレイヤーはready後もUNSTARTEDのまま
+// 動かない（広告は操作できないのでスキップ不可、15〜30秒）。ここで打ち切って別の動画に
+// 行くと、次もまた広告で打ち切り…を繰り返して逆に遅くなる（実機で確認）。
+// 広告が終わるまで待てる長さにする
+const PLAYBACK_TIMEOUT = 45000;
+// 状態イベントを取りこぼしたときの保険: この間隔でgetPlayerStateも見る
+const STATE_POLL_MS = 1000;
 
 const STATE_NAMES = {
   '-1': 'unstarted', 0: 'ended', 1: 'PLAYING', 2: 'paused', 3: 'buffering', 5: 'cued',
@@ -16,23 +25,43 @@ export function createPlayer(slotEl, videoId, onEvent = () => {}) {
   return new Promise((resolve, reject) => {
     let settled = false;
     let player = null;
+    let pollId = null;
     const t0 = performance.now();
     const emit = (name) => onEvent(name, performance.now() - t0);
 
-    const cleanup = () => {
-      destroyPlayer(player, slotEl);
-      player = null;
+    // 決着を1回だけ通す。タイマー類はここで必ず止める
+    const settle = () => {
+      if (settled) return false;
+      settled = true;
+      clearTimeout(readyTimeoutId);
+      clearTimeout(playbackTimeoutId);
+      clearInterval(pollId);
+      return true;
     };
 
-    const timeoutId = setTimeout(() => {
-      if (!settled) {
-        settled = true;
-        emit('TIMEOUT');
-        console.warn(`Playback timeout: ${videoId}`);
-        cleanup();
-        reject(new Error('Playback timeout'));
-      }
-    }, PLAYBACK_TIMEOUT);
+    const succeed = (eventName) => {
+      if (!settle()) return;
+      if (eventName) emit(eventName);
+      resolve(player);
+    };
+
+    const fail = (eventName, message) => {
+      if (!settle()) return;
+      emit(eventName);
+      console.warn(`${message}: ${videoId}`);
+      destroyPlayer(player, slotEl);
+      player = null;
+      reject(new Error(message));
+    };
+
+    const readyTimeoutId = setTimeout(
+      () => fail('TIMEOUT (no ready)', 'Player ready timeout'),
+      READY_TIMEOUT,
+    );
+    const playbackTimeoutId = setTimeout(
+      () => fail('TIMEOUT', 'Playback timeout'),
+      PLAYBACK_TIMEOUT,
+    );
 
     // プレーヤー用divを再生成（YT.Playerがこのdivをiframeに置換する）
     slotEl.innerHTML = '';
@@ -60,33 +89,29 @@ export function createPlayer(slotEl, videoId, onEvent = () => {}) {
       },
       events: {
         onReady: (e) => {
-          if (!settled) emit('ready');
+          if (!settled) {
+            emit('ready');
+            clearTimeout(readyTimeoutId);
+            // 映像は流れているのにPLAYINGのイベントが届かない場合の保険
+            pollId = setInterval(() => {
+              let state;
+              try { state = e.target.getPlayerState(); } catch { return; }
+              if (state === 1) succeed('PLAYING (poll)');
+            }, STATE_POLL_MS);
+          }
           e.target.mute();
           e.target.playVideo();
         },
         onStateChange: (e) => {
           // UNSTARTED=-1, ENDED=0, PLAYING=1, PAUSED=2, BUFFERING=3, CUED=5
           if (!settled) emit(STATE_NAMES[e.data] || `state ${e.data}`);
-          if (e.data === 1 && !settled) {
-            settled = true;
-            clearTimeout(timeoutId);
-            resolve(player);
-          }
+          if (e.data === 1) succeed();
           // 謎の自動pauseを検出したら即座に再開
           if (e.data === 2) {
             try { e.target.playVideo(); } catch {}
           }
         },
-        onError: (e) => {
-          if (!settled) {
-            settled = true;
-            clearTimeout(timeoutId);
-            emit(`ERROR ${e.data}`);
-            console.warn(`Player error (code ${e.data}): ${videoId}`);
-            cleanup();
-            reject(new Error(`Player error: ${e.data}`));
-          }
-        },
+        onError: (e) => fail(`ERROR ${e.data}`, `Player error (code ${e.data})`),
       },
     });
   });

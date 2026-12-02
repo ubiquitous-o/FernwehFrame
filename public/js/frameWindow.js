@@ -16,6 +16,9 @@ const FROST_MS = parseFloat(
   getComputedStyle(document.documentElement).getPropertyValue('--frost-ms'),
 ) || 900;
 const MAX_ATTEMPTS = 4;       // 1回の切替で試す動画数
+// 定時切替前のプリロードで試す動画数。1本は広告込みで最長45秒（player.js）待つので、
+// main.jsのPRELOAD_LEAD_MS（切替の何秒前に始めるか）に収まる回数にする
+const PRELOAD_ATTEMPTS = 2;
 const RETRY_DELAY_MS = 500;
 const FAIL_RETRY_MS = 15000;  // 全滅時に再挑戦するまでの待ち
 const CLOCK_TICK_MS = 30000;
@@ -258,20 +261,29 @@ export class FrameWindow {
   }
 
   // 次の動画を裏スロットに事前ロードしてPLAYINGで待機させる。
-  // main.jsが定時切替の少し前に呼ぶ。失敗してもリトライはせず、
-  // switchNext側のインラインロード（従来動作）にフォールバックする。
+  // main.jsが定時切替の少し前に呼ぶ。失敗したら別の動画でPRELOAD_ATTEMPTS回まで試し、
+  // それでもだめならswitchNext側のインラインロードにフォールバックする。
+  // 切替が始まったら（switchNextがこのPromiseを待っている）追加の試行はせず、
+  // 残りはswitchNextのリトライに任せる
   preloadNext() {
     if (this.preload || this.preloadPromise || this.isSwitching) return;
     this.preloadPromise = (async () => {
       try {
-        const data = await fetchNext(this.getExcludeIds());
-        this.debug(`── ${new Date().toLocaleTimeString('en-GB')} preload ${data.videoId}`);
-        const player = await createPlayer(this.backEl(), data.videoId, this.playerEvent);
-        this.preload = { player, data, playingAt: performance.now() };
-        console.log(`[win${this.index}] preloaded "${data.title}"`);
-      } catch (err) {
+        for (let attempt = 1; attempt <= PRELOAD_ATTEMPTS && !this.isSwitching; attempt++) {
+          const data = await fetchNext(this.getExcludeIds());
+          this.debug(`── ${new Date().toLocaleTimeString('en-GB')} preload ${attempt}/${PRELOAD_ATTEMPTS} ${data.videoId}`);
+          try {
+            const player = await createPlayer(this.backEl(), data.videoId, this.playerEvent);
+            this.preload = { player, data, playingAt: performance.now() };
+            console.log(`[win${this.index}] preloaded "${data.title}"`);
+            return;
+          } catch (err) {
+            console.warn(`[win${this.index}] preload attempt ${attempt} failed:`, err?.message || err);
+          }
+        }
         this.debug('  preload failed');
-        console.warn(`[win${this.index}] preload failed:`, err?.message || err);
+      } catch (err) {
+        console.error(`[win${this.index}] preload fetchNext failed:`, err?.message || err);
       } finally {
         this.preloadPromise = null;
       }
