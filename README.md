@@ -41,7 +41,7 @@ Based on [Fernweh](https://github.com/ubiquitous-o/Fernweh) — the video discov
 | `Space` / `N` / `→` | Switch all three windows |
 | `F` / `F11` | Toggle fullscreen |
 | `C` | Toggle calibration mode |
-| `D` | Toggle the per-window load log (attempts, player states, timeouts — for diagnosing slow switches on the kiosk) |
+| `D` | Toggle debug view: a per-window load log (attempts, player states, timeouts) and the loading player shown unfrosted on top — for diagnosing slow switches on the kiosk |
 
 ## Postcard designs
 

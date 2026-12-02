@@ -219,6 +219,19 @@ body.calibrating { cursor: default; }
 
 body.debug .win-debug:not(:empty) { display: block; }
 
+/* デバッグ中は「ロード中の裏スロット」を丸見えにする: 曇りとデザインの切り抜きを外し、
+   裏スロットを表より手前に出す。タイムアウトまで進まないプレイヤーが何を映しているか
+   （広告 / スピナー / エラー画面 / 確認画面）を目で確かめる用。
+   裏スロットが空のときは透明なので、表の映像がそのまま見える */
+body.debug .win-frost {
+  background: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+body.debug .win-video { visibility: visible; }
+body.debug .win-video:not(.win-front) { z-index: 1; }
+body.debug .win-video-box { clip-path: none !important; }
+
 /* --- キャリブレーション用ガイド（Cキー中のみ表示） --- */
 /* 緑=描画180×130（.frame-windowのoutline） / シアン=開口 / オレンジ=はがき(.win-card) */
 .cal-rect {
