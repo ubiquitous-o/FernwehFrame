@@ -1,4 +1,6 @@
 // Gemini結果 → 辞書座標 or Nominatim → タイトル/チャンネル辞書マッチ、の3段階解決。
+// Geminiは説明文まで読んで答えるので先に使う。辞書は、Geminiが地名を返さなかったとき・
+// 使えないときの控え。
 import { LOCATION_COORDS, extractLocationFromDict } from './locations.js';
 import { geocode } from './geocode.js';
 
@@ -21,13 +23,14 @@ export async function resolveLocation(geminiName, title, channel) {
     if (coords) return { coords, name: geminiName };
   }
 
-  // ② フォールバック: タイトルから辞書マッチ
-  const titleDict = extractLocationFromDict(title);
+  // ② フォールバック: タイトルから辞書マッチ（自動学習語の条件は題名＋チャンネル名で見る）
+  const context = `${title} ${channel || ''}`;
+  const titleDict = extractLocationFromDict(title, context);
   if (titleDict) return titleDict;
 
   // ③ フォールバック: チャンネル名から辞書マッチ
   if (channel) {
-    const chDict = extractLocationFromDict(channel);
+    const chDict = extractLocationFromDict(channel, context);
     if (chDict) return chDict;
   }
 

@@ -140,11 +140,13 @@ async function main() {
   }
 
   // --- Phase 3: 辞書マッチ + Gemini ---
-  // 地名は辞書マッチを優先する（従来どおり）。種類（固定カメラか）は題名の辞書では分からないので、
-  // 新規候補は全件Geminiに送る。既存分は「種類未判定」か「辞書でも場所が出ない」ものだけ送る
-  const dictOf = (title, channel) =>
-    extractLocationFromDict(title) || extractLocationFromDict(channel || '') || null;
-  const newDictResults = newCandidates.map((c) => dictOf(c.title, c.channel));
+  // 種類（固定カメラか）は題名の辞書では分からないので、新規候補は全件Geminiに送る。
+  // 地名もGeminiの答えを先に使う（resolveLocation）。辞書は控え。
+  // 既存分は「種類未判定」か「辞書でも場所が出ない」ものだけ送る
+  const dictOf = (title, channel) => {
+    const context = `${title} ${channel || ''}`;
+    return extractLocationFromDict(title, context) || extractLocationFromDict(channel || '', context) || null;
+  };
   const recheckDictResults = recheck.map((v) => (v.location ? null : dictOf(v.title, v.channel)));
 
   const geminiNew = GEMINI_API_KEY ? newCandidates.map((_, i) => i) : [];
@@ -191,7 +193,7 @@ async function main() {
       rejected.push(`[${g.kind}] ${c.title} (${c.channel})`);
       continue;
     }
-    const result = newDictResults[j] || await resolveLocation(g?.location || null, c.title, c.channel);
+    const result = await resolveLocation(g?.location || null, c.title, c.channel);
     const coords = result?.coords || null;
     newVideos.push({
       videoId: c.videoId,
@@ -220,7 +222,9 @@ async function main() {
       continue;
     }
     if (v.location) continue;
-    const result = recheckDictResults[j] || await resolveLocation(g?.location || null, v.title, v.channel || '');
+    const result = g
+      ? await resolveLocation(g.location, v.title, v.channel || '')
+      : recheckDictResults[j];
     if (result) {
       v.location = result.coords;
       v.locationName = result.name;

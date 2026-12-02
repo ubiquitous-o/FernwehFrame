@@ -238,35 +238,70 @@ export const LOCATION_LABELS = {
   'Ilulissat': 'Ilulissat, Greenland',
 };
 
-// 一般的すぎる語・動物名等が地名マッチしないようにブロック
+// 一般的すぎる語・動物名等が地名マッチしないようにブロック（大文字小文字は区別しない）
 export const LOCATION_BLOCKLIST = new Set([
   'The World', 'Earth', 'World', 'Live', 'Nature', 'City',
   'The City', 'The Island', 'The Beach', 'The Lake',
   'Bald Eagle Nest', 'Eagle Nest', 'Bird Nest',
-]);
+  // 自動学習で地名として紛れ込んでいた一般語
+  'Beach', 'Waterfall', 'Aurora', 'North Pole', 'Lake', 'River', 'Harbor', 'Harbour', 'Port',
+  'Airport', 'Island', 'Mountain', 'Forest', 'Ocean', 'Sea', 'Park', 'Bay', 'Palm', 'Unknown',
+  'USA', 'null', 'Africa', 'Europe', 'Asia', 'ISS',
+].map((k) => k.toLowerCase()));
+
+export function isBlockedLocationKey(key) {
+  return LOCATION_BLOCKLIST.has(key.trim().toLowerCase());
+}
+
+// 自動学習した語（geocache由来）が当たるための条件。key → いっしょに書かれているべき語の配列。
+// 「Manchester, England」から学習した「Manchester」は、文中に England もあるときだけ当てる。
+// これがないと、ジャマイカの「Manchester Street」やコロラドと無関係な「Aurora」まで拾う。
+// 手書きの語（上の LOCATION_COORDS）には条件を付けない
+export const LOCATION_QUALIFIERS = {};
+
+const QUALIFIER_ALIASES = {
+  usa: ['USA', 'US', 'U.S.', 'United States'],
+  'united states': ['USA', 'US', 'U.S.', 'United States'],
+  uk: ['UK', 'U.K.', 'United Kingdom'],
+  'united kingdom': ['UK', 'U.K.', 'United Kingdom'],
+};
 
 // LOCATIONS は LOCATION_COORDS のキー一覧。クエリ生成で使用。
 export const LOCATIONS = Object.keys(LOCATION_COORDS);
+
+// 語の前後が文字・数字でないこと。\b はASCII専用で、「Pingüino」の中の「ino」や
+// 日本語に挟まれた語を単語として拾ってしまうので使わない
+function wordRegExp(word) {
+  const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, 'iu');
+}
 
 // ソート済み辞書キャッシュ（geocache統合後にbuildDictCacheで再構築）
 let dictCache = null;
 
 export function buildDictCache() {
   dictCache = Object.keys(LOCATION_COORDS)
-    .filter(k => !LOCATION_BLOCKLIST.has(k))
+    .filter(k => !isBlockedLocationKey(k))
     .sort((a, b) => b.length - a.length)
     .map(key => ({
       key,
-      re: new RegExp(`\\b${key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i'),
+      re: wordRegExp(key),
+      qualifiers: LOCATION_QUALIFIERS[key]
+        ? LOCATION_QUALIFIERS[key]
+          .flatMap((q) => QUALIFIER_ALIASES[q.toLowerCase()] || [q])
+          .map(wordRegExp)
+        : null,
     }));
 }
 
-export function extractLocationFromDict(text) {
+// text から地名を探す。context は自動学習語の条件（国・州名）を探す範囲で、
+// ふつうは題名＋チャンネル名。省略時は text 自身
+export function extractLocationFromDict(text, context = text) {
   if (!dictCache) buildDictCache();
-  for (const { key, re } of dictCache) {
-    if (re.test(text)) {
-      return { coords: LOCATION_COORDS[key], name: LOCATION_LABELS[key] || key };
-    }
+  for (const { key, re, qualifiers } of dictCache) {
+    if (!re.test(text)) continue;
+    if (qualifiers && !qualifiers.some((q) => q.test(context))) continue;
+    return { coords: LOCATION_COORDS[key], name: LOCATION_LABELS[key] || key };
   }
   return null;
 }
