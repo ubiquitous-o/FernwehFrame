@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 単一動画のロケーション抽出テスト（本番と同じパスを通す）
+// 単一動画の種類判定・ロケーション抽出テスト（本番と同じパスを通す）
 // Usage: node scripts/test-single-video.js <videoId>
 
 import { readFileSync } from 'fs';
@@ -8,7 +8,7 @@ import { dirname, join } from 'path';
 
 import { extractLocationFromDict } from './lib/locations.js';
 import { integrateGeocacheIntoDict } from './lib/geocode.js';
-import { GEMINI_API_KEY, extractLocationsWithGemini } from './lib/gemini.js';
+import { GEMINI_API_KEY, analyzeWithGemini } from './lib/gemini.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -71,7 +71,7 @@ if (!GEMINI_API_KEY) {
 }
 
 console.log(`--- Gemini送信テスト ---`);
-const result = await extractLocationsWithGemini([{
+const result = await analyzeWithGemini([{
   title, channel, description: description.slice(0, 1000),
 }]);
 console.log(`Gemini結果: ${JSON.stringify(result)}`);

@@ -1,15 +1,656 @@
 [
   {
-    "videoId": "HfgIFGbdGJ0",
-    "title": "The World Live - Original Version | earthTV®",
-    "channel": "earthTV",
-    "thumbnail": "https://i.ytimg.com/vi/HfgIFGbdGJ0/hqdefault.jpg",
-    "query": "webcam live Cairo",
+    "videoId": "Z_iMJwrTODo",
+    "title": "Tamarindo Diria Beach, Costa Rica - Live Cam 2",
+    "channel": "Earth Watch Live",
+    "thumbnail": "https://i.ytimg.com/vi/Z_iMJwrTODo/hqdefault.jpg",
+    "query": "en vivo playa Costa Rica",
+    "location": [
+      9.93,
+      -84.08
+    ],
+    "locationName": "Costa Rica",
+    "timezone": "America/Costa_Rica",
+    "region": "central-america-caribbean",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.448Z"
+  },
+  {
+    "videoId": "cdcBYdVh3To",
+    "title": "Tamarindo Diria Beach, Costa Rica - Live Cam",
+    "channel": "Earth Watch Live",
+    "thumbnail": "https://i.ytimg.com/vi/cdcBYdVh3To/hqdefault.jpg",
+    "query": "en vivo playa Costa Rica",
+    "location": [
+      9.93,
+      -84.08
+    ],
+    "locationName": "Costa Rica",
+    "timezone": "America/Costa_Rica",
+    "region": "central-america-caribbean",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.450Z"
+  },
+  {
+    "videoId": "QT-KDqUpqsI",
+    "title": "Tamarindo Beach - Costa Rica - Live Cam",
+    "channel": "Earth Watch Live",
+    "thumbnail": "https://i.ytimg.com/vi/QT-KDqUpqsI/hqdefault.jpg",
+    "query": "en vivo playa Costa Rica",
+    "location": [
+      9.93,
+      -84.08
+    ],
+    "locationName": "Costa Rica",
+    "timezone": "America/Costa_Rica",
+    "region": "central-america-caribbean",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.450Z"
+  },
+  {
+    "videoId": "_ZXMjk5K0_s",
+    "title": "🌴 Eagle Beach | Costa Linda Beach Resort | Aruba | LIVE Cam",
+    "channel": "SHOWME Caribbean",
+    "thumbnail": "https://i.ytimg.com/vi/_ZXMjk5K0_s/hqdefault.jpg",
+    "query": "en vivo playa Costa Rica",
+    "location": [
+      12.5013629,
+      -69.9618475
+    ],
+    "locationName": "Aruba",
+    "timezone": "America/Puerto_Rico",
+    "region": "central-america-caribbean",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.451Z"
+  },
+  {
+    "videoId": "SgvpyjQX_HM",
+    "title": "LHR Airport LIVE 24/7 • Heathrow, London",
+    "channel": "Flightradar24",
+    "thumbnail": "https://i.ytimg.com/vi/SgvpyjQX_HM/hqdefault.jpg",
+    "query": "بث مباشر كاميرا Dubai",
+    "location": [
+      51.51,
+      -0.13
+    ],
+    "locationName": "London, England",
+    "timezone": "Europe/London",
+    "region": "western-europe",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.451Z"
+  },
+  {
+    "videoId": "Deo_lcwn8lk",
+    "title": "🔴 LIVE: Planespotting at Prague Vaclav Havel Airport, Prague | 24/7 LIVE",
+    "channel": "SlowTV",
+    "thumbnail": "https://i.ytimg.com/vi/Deo_lcwn8lk/hqdefault.jpg",
+    "query": "بث مباشر كاميرا Dubai",
+    "location": [
+      50.08,
+      14.44
+    ],
+    "locationName": "Prague, Czech Republic",
+    "timezone": "Europe/Prague",
+    "region": "eastern-europe",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.451Z"
+  },
+  {
+    "videoId": "V7_orOtu-oo",
+    "title": "LAS Vegas Airport LIVE 24/7 with views of 26R & 26L",
+    "channel": "Flightradar24",
+    "thumbnail": "https://i.ytimg.com/vi/V7_orOtu-oo/hqdefault.jpg",
+    "query": "بث مباشر كاميرا Dubai",
+    "location": [
+      36.17,
+      -115.14
+    ],
+    "locationName": "Las Vegas, USA",
+    "timezone": "America/Los_Angeles",
+    "region": "usa",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.453Z"
+  },
+  {
+    "videoId": "MW3fisTCXRQ",
+    "title": "🔴 Beach Live Stream · House of Sanskara · Koh Phangan, Thailand (live stereo sound)",
+    "channel": "Teleport.camera",
+    "thumbnail": "https://i.ytimg.com/vi/MW3fisTCXRQ/hqdefault.jpg",
+    "query": "بث مباشر كاميرا Dubai",
+    "location": [
+      9.7349503,
+      100.0305711
+    ],
+    "locationName": "Koh Phangan",
+    "timezone": "Asia/Jakarta",
+    "region": "southeast-asia",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.453Z"
+  },
+  {
+    "videoId": "3N3ZwIB_X4Y",
+    "title": "🔴 LIVE Crystal Bay Yacht Club Lamai | Koh Samui Beach Webcam | Thailand 24/7 | 2160p 4K",
+    "channel": "The Real Samui Webcam",
+    "thumbnail": "https://i.ytimg.com/vi/3N3ZwIB_X4Y/hqdefault.jpg",
+    "query": "بث مباشر كاميرا Dubai",
+    "location": [
+      9.5013945,
+      99.9956193
+    ],
+    "locationName": "Koh Samui",
+    "timezone": "Asia/Jakarta",
+    "region": "southeast-asia",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.453Z"
+  },
+  {
+    "videoId": "3nyPER2kzqk",
+    "title": "EarthCam Live: Dublin, Ireland",
+    "channel": "EarthCam",
+    "thumbnail": "https://i.ytimg.com/vi/3nyPER2kzqk/hqdefault.jpg",
+    "query": "بث مباشر كاميرا Dubai",
+    "location": [
+      53.35,
+      -6.26
+    ],
+    "locationName": "Ireland",
+    "timezone": "Europe/London",
+    "region": "western-europe",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.453Z"
+  },
+  {
+    "videoId": "EO_1LWqsCNE",
+    "title": "🔴 Los Angeles Live Cam · Venice Beach · Venice V Hotel · Live Camera Stream",
+    "channel": "Teleport.camera",
+    "thumbnail": "https://i.ytimg.com/vi/EO_1LWqsCNE/hqdefault.jpg",
+    "query": "بث مباشر كاميرا Dubai",
+    "location": [
+      33.99,
+      -118.47
+    ],
+    "locationName": "Venice Beach, California",
+    "timezone": "America/Los_Angeles",
+    "region": "usa",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.454Z"
+  },
+  {
+    "videoId": "2IQmpCXbOmM",
+    "title": "Iconic SXM Airport LIVE 24/7 • Sint Maarten Maho Beach",
+    "channel": "Flightradar24",
+    "thumbnail": "https://i.ytimg.com/vi/2IQmpCXbOmM/hqdefault.jpg",
+    "query": "بث مباشر كاميرا Dubai",
+    "location": [
+      18.0423736,
+      -63.0549948
+    ],
+    "locationName": "Sint Maarten",
+    "timezone": "America/Puerto_Rico",
+    "region": "central-america-caribbean",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.454Z"
+  },
+  {
+    "videoId": "67BCsiW-1Io",
+    "title": "Midway Airport | Chicago, IL USA | StreamTime LIVE  4K",
+    "channel": "StreamTime Live",
+    "thumbnail": "https://i.ytimg.com/vi/67BCsiW-1Io/hqdefault.jpg",
+    "query": "بث مباشر كاميرا Dubai",
+    "location": [
+      41.88,
+      -87.63
+    ],
+    "locationName": "Chicago, USA",
+    "timezone": "America/Chicago",
+    "region": "usa",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.454Z"
+  },
+  {
+    "videoId": "IAkRcsPDO8w",
+    "title": "🌴 Royal Sea Aquarium Resort | Curacao | LIVE Cam",
+    "channel": "SHOWME Caribbean",
+    "thumbnail": "https://i.ytimg.com/vi/IAkRcsPDO8w/hqdefault.jpg",
+    "query": "بث مباشر كاميرا Dubai",
+    "location": [
+      12.17,
+      -68.98
+    ],
+    "locationName": "Curacao",
+    "timezone": "America/Puerto_Rico",
+    "region": "central-america-caribbean",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.454Z"
+  },
+  {
+    "videoId": "FyFAqPHBKiQ",
+    "title": "🔴 Live Camera Stream | El Gaucho | Fisherman's Village | Bophut | Koh Samui | Thailand | 2160p 4K",
+    "channel": "The Real Samui Webcam",
+    "thumbnail": "https://i.ytimg.com/vi/FyFAqPHBKiQ/hqdefault.jpg",
+    "query": "بث مباشر كاميرا Dubai",
+    "location": [
+      9.5013945,
+      99.9956193
+    ],
+    "locationName": "Koh Samui",
+    "timezone": "Asia/Jakarta",
+    "region": "southeast-asia",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.454Z"
+  },
+  {
+    "videoId": "HggWKlZv9yk",
+    "title": "[V1cam] Kīlauea volcano, Hawaii (west Halemaʻumaʻu crater)",
+    "channel": "USGS",
+    "thumbnail": "https://i.ytimg.com/vi/HggWKlZv9yk/hqdefault.jpg",
+    "query": "веб камера онлайн Kamchatka",
+    "location": [
+      19.4138647,
+      -155.275811
+    ],
+    "locationName": "Kīlauea, Hawaii",
+    "timezone": "Pacific/Honolulu",
+    "region": "oceania",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.454Z"
+  },
+  {
+    "videoId": "Io1Kle7QR-E",
+    "title": "LIVE Fig Tree Crossing: Masai Mara Great Migration River Crossing - Africam | explore.org",
+    "channel": "Explore Africa",
+    "thumbnail": "https://i.ytimg.com/vi/Io1Kle7QR-E/hqdefault.jpg",
+    "query": "webcam live safari",
+    "location": [
+      -1.4881431,
+      35.1054095
+    ],
+    "locationName": "Masai Mara, Kenya",
+    "timezone": "Asia/Riyadh",
+    "region": "africa",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.455Z"
+  },
+  {
+    "videoId": "RZFMYVNhd4k",
+    "title": "LIVE: Zebra Migration at Meno a Kwena | Botswana Wildlife Safari Cam",
+    "channel": "Africam",
+    "thumbnail": "https://i.ytimg.com/vi/RZFMYVNhd4k/hqdefault.jpg",
+    "query": "webcam live safari",
+    "location": [
+      -22.33,
+      24.68
+    ],
+    "locationName": "Botswana",
+    "timezone": "Africa/Johannesburg",
+    "region": "africa",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.455Z"
+  },
+  {
+    "videoId": "yuIm1V7Ne7I",
+    "title": "LIVE: Onguma Waterhole - Elephants, Giraffes & More | Namibia 24/7",
+    "channel": "Africam",
+    "thumbnail": "https://i.ytimg.com/vi/yuIm1V7Ne7I/hqdefault.jpg",
+    "query": "webcam live safari",
+    "location": [
+      -22.96,
+      18.49
+    ],
+    "locationName": "Namibia",
+    "timezone": "Africa/Windhoek",
+    "region": "africa",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.455Z"
+  },
+  {
+    "videoId": "XyPU5-pNg5E",
+    "title": "Live from Tortilis Camp | Amboseli Waterhole with Mount Kilimanjaro",
+    "channel": "Africam",
+    "thumbnail": "https://i.ytimg.com/vi/XyPU5-pNg5E/hqdefault.jpg",
+    "query": "webcam live safari",
+    "location": [
+      -3.07,
+      37.35
+    ],
+    "locationName": "Kilimanjaro, Tanzania",
+    "timezone": "Asia/Riyadh",
+    "region": "africa",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.455Z"
+  },
+  {
+    "videoId": "dIChLG4_WNs",
+    "title": "Africam Nkorho Bush Lodge powered by EXPLORE.org",
+    "channel": "Explore Africa",
+    "thumbnail": "https://i.ytimg.com/vi/dIChLG4_WNs/hqdefault.jpg",
+    "query": "webcam live safari",
+    "location": [
+      11.5024338,
+      17.7578122
+    ],
+    "locationName": "Africa",
+    "timezone": "Africa/Ndjamena",
+    "region": "africa",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.455Z"
+  },
+  {
+    "videoId": "fjhg3gAnMFg",
+    "title": "【4K Live Camera】台中高美濕地4K即時影像 | Taichung Gaomei Wetland 4K Live Camera",
+    "channel": "大玩台中-臺中觀光旅遊局",
+    "thumbnail": "https://i.ytimg.com/vi/fjhg3gAnMFg/hqdefault.jpg",
+    "query": "live camera taiwan wildlife",
+    "location": [
+      24.163162,
+      120.6478282
+    ],
+    "locationName": "Taichung, Taiwan",
+    "timezone": "Asia/Taipei",
+    "region": "greater-china",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.457Z"
+  },
+  {
+    "videoId": "44JArbF682k",
+    "title": "【4K】Xucuogang Wetland Live Cam 許厝港濕地即時影像",
+    "channel": "遊桃園 Taoyuan Travel",
+    "thumbnail": "https://i.ytimg.com/vi/44JArbF682k/hqdefault.jpg",
+    "query": "live camera taiwan wildlife",
+    "location": [
+      24.9929995,
+      121.3010003
+    ],
+    "locationName": "Taoyuan, Taiwan",
+    "timezone": "Asia/Taipei",
+    "region": "greater-china",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.457Z"
+  },
+  {
+    "videoId": "NqOmHpwMUxs",
+    "title": "Live sea otter / fur seal cam - Seattle Aquarium",
+    "channel": "Seattle Aquarium",
+    "thumbnail": "https://i.ytimg.com/vi/NqOmHpwMUxs/hqdefault.jpg",
+    "query": "livecam animal",
+    "location": [
+      47.61,
+      -122.33
+    ],
+    "locationName": "Seattle, USA",
+    "timezone": "America/Los_Angeles",
+    "region": "usa",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.457Z"
+  },
+  {
+    "videoId": "XELu3xr35aY",
+    "title": "Animal Ambassador 24/7 Live Cams - Alveus Sanctuary",
+    "channel": "Alveus Sanctuary",
+    "thumbnail": "https://i.ytimg.com/vi/XELu3xr35aY/hqdefault.jpg",
+    "query": "livecam animal",
+    "location": [
+      30.2711286,
+      -97.7436995
+    ],
+    "locationName": "Austin, Texas",
+    "timezone": "America/Chicago",
+    "region": "usa",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.457Z"
+  },
+  {
+    "videoId": "2PYRm4vIwN0",
+    "title": "Cincinnati Zoo Giraffe Live Cam - Indoor",
+    "channel": "The Cincinnati Zoo & Botanical Garden",
+    "thumbnail": "https://i.ytimg.com/vi/2PYRm4vIwN0/hqdefault.jpg",
+    "query": "livecam animal",
+    "location": [
+      39.1014537,
+      -84.5124602
+    ],
+    "locationName": "Cincinnati, Ohio",
+    "timezone": "America/New_York",
+    "region": "usa",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.457Z"
+  },
+  {
+    "videoId": "SUXPnIEpbn4",
+    "title": "Panda 24/7 HD Live At Chengdu Panda Base",
+    "channel": "iPanda",
+    "thumbnail": "https://i.ytimg.com/vi/SUXPnIEpbn4/hqdefault.jpg",
+    "query": "livecam animal",
+    "location": [
+      30.66,
+      104.06
+    ],
+    "locationName": "Chengdu, China",
+    "timezone": "Asia/Shanghai",
+    "region": "greater-china",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.457Z"
+  },
+  {
+    "videoId": "y9t1g8Ike6g",
+    "title": "LIVE Bird Feeder & Wildlife Cam - Gettysburg, PA",
+    "channel": "Gettysburg LiveCam",
+    "thumbnail": "https://i.ytimg.com/vi/y9t1g8Ike6g/hqdefault.jpg",
+    "query": "livecam animal",
+    "location": [
+      39.8308973,
+      -77.231012
+    ],
+    "locationName": "Gettysburg, Pennsylvania",
+    "timezone": "America/New_York",
+    "region": "usa",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.457Z"
+  },
+  {
+    "videoId": "b6-zNf3BGy0",
+    "title": "🔴 LIVE Backyard Wildlife in Ohio (Birds, Squirrels, Rabbits)",
+    "channel": "Bird Watching HQ",
+    "thumbnail": "https://i.ytimg.com/vi/b6-zNf3BGy0/hqdefault.jpg",
+    "query": "livecam animal",
+    "location": [
+      40.42,
+      -82.91
+    ],
+    "locationName": "Ohio, USA",
+    "timezone": "America/New_York",
+    "region": "usa",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.457Z"
+  },
+  {
+    "videoId": "tEtg5Kg3voQ",
+    "title": "Live Shark Cam | Monterey Bay Aquarium",
+    "channel": "Monterey Bay Aquarium",
+    "thumbnail": "https://i.ytimg.com/vi/tEtg5Kg3voQ/hqdefault.jpg",
+    "query": "livecam animal",
+    "location": [
+      36.6,
+      -121.89
+    ],
+    "locationName": "Monterey, California",
+    "timezone": "America/Los_Angeles",
+    "region": "usa",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.458Z"
+  },
+  {
+    "videoId": "HSYxKV7NWKM",
+    "title": "LIVE Baby Sloth Cam: Rescued Sloths in Costa Rica – Sloth TV | explore.org",
+    "channel": "Explore Sloth and Macaws: Rainforest Wildlife",
+    "thumbnail": "https://i.ytimg.com/vi/HSYxKV7NWKM/hqdefault.jpg",
+    "query": "livecam animal",
+    "location": [
+      9.93,
+      -84.08
+    ],
+    "locationName": "Costa Rica",
+    "timezone": "America/Costa_Rica",
+    "region": "central-america-caribbean",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.458Z"
+  },
+  {
+    "videoId": "_KXHUb0wFRE",
+    "title": "Sea Otter Cam 2 | Vancouver Aquarium",
+    "channel": "Vancouver Aquarium",
+    "thumbnail": "https://i.ytimg.com/vi/_KXHUb0wFRE/hqdefault.jpg",
+    "query": "livecam animal",
+    "location": [
+      49.28,
+      -123.12
+    ],
+    "locationName": "Vancouver, Canada",
+    "timezone": "America/Vancouver",
+    "region": "canada",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.458Z"
+  },
+  {
+    "videoId": "OOT6YlOYgaU",
+    "title": "Kitten Rescue Cat Cam powered by EXPLORE.org",
+    "channel": "Explore Live Nature Cams",
+    "thumbnail": "https://i.ytimg.com/vi/OOT6YlOYgaU/hqdefault.jpg",
+    "query": "livecam animal",
+    "location": [
+      34.0536909,
+      -118.242766
+    ],
+    "locationName": "Los Angeles, California",
+    "timezone": "America/Los_Angeles",
+    "region": "usa",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.458Z"
+  },
+  {
+    "videoId": "DHUnz4dyb54",
+    "title": "Tropical Reef Camera powered by EXPLORE.org",
+    "channel": "Explore Live Nature Cams",
+    "thumbnail": "https://i.ytimg.com/vi/DHUnz4dyb54/hqdefault.jpg",
+    "query": "livecam animal",
+    "location": [
+      5.3783537,
+      132.9102573
+    ],
+    "locationName": "Palau",
+    "timezone": "Asia/Tokyo",
+    "region": "oceania",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.458Z"
+  },
+  {
+    "videoId": "Fz6sl9YJZE0",
+    "title": "Underwater Manatee Cam At Homosassa Springs | Fall in love with the beloved sea cows! | explore.org",
+    "channel": "Explore Live Nature Cams",
+    "thumbnail": "https://i.ytimg.com/vi/Fz6sl9YJZE0/hqdefault.jpg",
+    "query": "livecam animal",
+    "location": [
+      28.8,
+      -82.58
+    ],
+    "locationName": "Homosassa Springs, Florida",
+    "timezone": "America/New_York",
+    "region": "usa",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.459Z"
+  },
+  {
+    "videoId": "BsZEOvS3qTM",
+    "title": "LIVE Giant Panda Cam - Gengda Valley | explore.org",
+    "channel": "Explore Panda and Polar Bear Cams",
+    "thumbnail": "https://i.ytimg.com/vi/BsZEOvS3qTM/hqdefault.jpg",
+    "query": "livecam animal",
+    "location": [
+      31.141979,
+      102.9593035
+    ],
+    "locationName": "Gengda Valley",
+    "timezone": "Asia/Shanghai",
+    "region": "greater-china",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.459Z"
+  },
+  {
+    "videoId": "z7_GhJeFxQI",
+    "title": "LIVE Riffles - Katmai National Park, Alaska | explore.org",
+    "channel": "Explore Bears",
+    "thumbnail": "https://i.ytimg.com/vi/z7_GhJeFxQI/hqdefault.jpg",
+    "query": "livecam animal",
+    "location": [
+      61.22,
+      -149.9
+    ],
+    "locationName": "Alaska, USA",
+    "timezone": "America/Anchorage",
+    "region": "usa",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.459Z"
+  },
+  {
+    "videoId": "Qeq2Kax0v64",
+    "title": "Full House Puppy Cam at Warrior Canine Connection powered by EXPLORE.org",
+    "channel": "Explore Dogs",
+    "thumbnail": "https://i.ytimg.com/vi/Qeq2Kax0v64/hqdefault.jpg",
+    "query": "livecam animal",
     "location": null,
     "locationName": null,
     "timezone": null,
-    "region": "africa",
-    "fetchedAt": "2026-12-02T10:18:26.656Z"
+    "region": "western-europe",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.461Z"
+  },
+  {
+    "videoId": "w1x2kIMp5OQ",
+    "title": "🔴松本城ライブカメラ#2「黒門」/Matsumoto Castle Live Cam#2 - View from \"Kuromon\" black gate.",
+    "channel": "【公式】国宝松本城 / National Treasure \"Matsumoto Castle\"",
+    "thumbnail": "https://i.ytimg.com/vi/w1x2kIMp5OQ/hqdefault.jpg",
+    "query": "直播 攝影機 castle",
+    "location": [
+      36.2382047,
+      137.9687141
+    ],
+    "locationName": "Matsumoto, Japan",
+    "timezone": "Asia/Tokyo",
+    "region": "japan",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.461Z"
+  },
+  {
+    "videoId": "CSlnuT5m3dI",
+    "title": "Corfe Castle Station Cam2 - Swanage Railway | Railcam UK",
+    "channel": "Railcam Live-Steam1",
+    "thumbnail": "https://i.ytimg.com/vi/CSlnuT5m3dI/hqdefault.jpg",
+    "query": "直播 攝影機 castle",
+    "location": [
+      50.6086976,
+      -1.9571971
+    ],
+    "locationName": "Swanage, England",
+    "timezone": "Europe/London",
+    "region": "western-europe",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.461Z"
+  },
+  {
+    "videoId": "etq2SdxZi6A",
+    "title": "Corfe Castle Station1 - Swanage Railway | Railcam UK",
+    "channel": "Railcam Live-Steam1",
+    "thumbnail": "https://i.ytimg.com/vi/etq2SdxZi6A/hqdefault.jpg",
+    "query": "直播 攝影機 castle",
+    "location": [
+      50.6086976,
+      -1.9571971
+    ],
+    "locationName": "Swanage, England",
+    "timezone": "Europe/London",
+    "region": "western-europe",
+    "kind": "camera",
+    "fetchedAt": "2026-12-02T16:11:47.461Z"
   },
   {
     "videoId": "AAlo3eCPVbk",
@@ -23,20 +664,9 @@
     ],
     "locationName": "Lanzarote Airport, Canary Islands",
     "timezone": "Atlantic/Canary",
-    "region": "africa",
-    "fetchedAt": "2026-12-02T10:18:26.657Z"
-  },
-  {
-    "videoId": "FNtr2igI7e8",
-    "title": "🔴 LIVE: Airports Around the World — Plane Spotting Live Cameras 24/7 | TravelTV",
-    "channel": "TravelTV",
-    "thumbnail": "https://i.ytimg.com/vi/FNtr2igI7e8/hqdefault.jpg",
-    "query": "webcam live Cairo",
-    "location": null,
-    "locationName": null,
-    "timezone": null,
-    "region": "africa",
-    "fetchedAt": "2026-12-02T10:18:26.658Z"
+    "region": "southern-europe",
+    "fetchedAt": "2026-12-02T10:18:26.657Z",
+    "kind": "camera"
   },
   {
     "videoId": "ydYDqZQpim8",
@@ -51,7 +681,8 @@
     "locationName": "Namibia",
     "timezone": "Africa/Windhoek",
     "region": "africa",
-    "fetchedAt": "2026-12-02T10:18:26.658Z"
+    "fetchedAt": "2026-12-02T10:18:26.658Z",
+    "kind": "camera"
   },
   {
     "videoId": "gnF7_gRHHMQ",
@@ -65,8 +696,9 @@
     ],
     "locationName": "Orange, Australia",
     "timezone": "Australia/Sydney",
-    "region": "africa",
-    "fetchedAt": "2026-12-02T10:18:26.658Z"
+    "region": "oceania",
+    "fetchedAt": "2026-12-02T10:18:26.658Z",
+    "kind": "camera"
   },
   {
     "videoId": "JMMoRwYo5kE",
@@ -81,7 +713,8 @@
     "locationName": "Etosha National Park",
     "timezone": "Africa/Windhoek",
     "region": "africa",
-    "fetchedAt": "2026-12-02T10:18:26.658Z"
+    "fetchedAt": "2026-12-02T10:18:26.658Z",
+    "kind": "camera"
   },
   {
     "videoId": "TmtVbezZaqg",
@@ -95,23 +728,9 @@
     ],
     "locationName": "Leavenworth",
     "timezone": "America/Chicago",
-    "region": "africa",
-    "fetchedAt": "2026-12-02T10:18:26.658Z"
-  },
-  {
-    "videoId": "qpukdDslCjk",
-    "title": "Wildlife Watch LIVE: 24/7 Africa Safari | Non-Stop Waterhole Action",
-    "channel": "Africam",
-    "thumbnail": "https://i.ytimg.com/vi/qpukdDslCjk/hqdefault.jpg",
-    "query": "live cam Namibia",
-    "location": [
-      11.5024338,
-      17.7578122
-    ],
-    "locationName": "Africa",
-    "timezone": "Africa/Ndjamena",
-    "region": "africa",
-    "fetchedAt": "2026-12-02T10:18:26.658Z"
+    "region": "usa",
+    "fetchedAt": "2026-12-02T10:18:26.658Z",
+    "kind": "camera"
   },
   {
     "videoId": "xXZqU5vnEug",
@@ -126,7 +745,8 @@
     "locationName": "Maasai Mara, Kenya",
     "timezone": "Asia/Riyadh",
     "region": "africa",
-    "fetchedAt": "2026-12-02T10:18:26.658Z"
+    "fetchedAt": "2026-12-02T10:18:26.658Z",
+    "kind": "camera"
   },
   {
     "videoId": "gzgrofStPJ0",
@@ -140,8 +760,9 @@
     ],
     "locationName": "Venice, Italy",
     "timezone": "Europe/Rome",
-    "region": "africa",
-    "fetchedAt": "2026-12-02T10:18:26.658Z"
+    "region": "southern-europe",
+    "fetchedAt": "2026-12-02T10:18:26.658Z",
+    "kind": "camera"
   },
   {
     "videoId": "DsNtwGJXTTs",
@@ -156,82 +777,8 @@
     "locationName": "Africa",
     "timezone": "Africa/Ndjamena",
     "region": "africa",
-    "fetchedAt": "2026-12-02T10:18:26.658Z"
-  },
-  {
-    "videoId": "8J9USywkGmw",
-    "title": "Tau Game Lodge | Wildlife Live Stream – Madikwe",
-    "channel": "Africam",
-    "thumbnail": "https://i.ytimg.com/vi/8J9USywkGmw/hqdefault.jpg",
-    "query": "live cam Namibia",
-    "location": [
-      -25.355278,
-      26.531389
-    ],
-    "locationName": "Madikwe, South Africa",
-    "timezone": "Africa/Johannesburg",
-    "region": "africa",
-    "fetchedAt": "2026-12-02T10:18:26.659Z"
-  },
-  {
-    "videoId": "bEmFpjwMOvs",
-    "title": "Live From Lentorre, Kenya | Live Wildlife Camera",
-    "channel": "Africam",
-    "thumbnail": "https://i.ytimg.com/vi/bEmFpjwMOvs/hqdefault.jpg",
-    "query": "live cam Namibia",
-    "location": [
-      -0.02,
-      37.91
-    ],
-    "locationName": "Kenya",
-    "timezone": "Asia/Riyadh",
-    "region": "africa",
-    "fetchedAt": "2026-12-02T10:18:26.659Z"
-  },
-  {
-    "videoId": "qwvk5hbEJnY",
-    "title": "Safarihoek - Namibia | Live Wildlife Camera",
-    "channel": "Africam",
-    "thumbnail": "https://i.ytimg.com/vi/qwvk5hbEJnY/hqdefault.jpg",
-    "query": "live cam Namibia",
-    "location": [
-      -22.96,
-      18.49
-    ],
-    "locationName": "Namibia",
-    "timezone": "Africa/Windhoek",
-    "region": "africa",
-    "fetchedAt": "2026-12-02T10:18:26.659Z"
-  },
-  {
-    "videoId": "BaEFc79IMCA",
-    "title": "LIVE: Mara River Main Crossing | Masai Mara Wildlife Cam 24/7",
-    "channel": "Africam",
-    "thumbnail": "https://i.ytimg.com/vi/BaEFc79IMCA/hqdefault.jpg",
-    "query": "live cam Namibia",
-    "location": [
-      -1.4881431,
-      35.1054095
-    ],
-    "locationName": "Masai Mara, Kenya",
-    "timezone": "Asia/Riyadh",
-    "region": "africa",
-    "fetchedAt": "2026-12-02T10:18:26.659Z"
-  },
-  {
-    "videoId": "XsOU8JnEpNM",
-    "title": "ol Donyo Lodge | Wildlife Live Stream – Kenya",
-    "channel": "Africam",
-    "thumbnail": "https://i.ytimg.com/vi/XsOU8JnEpNM/hqdefault.jpg",
-    "query": "live cam Namibia",
-    "location": [
-      -0.02,
-      37.91
-    ],
-    "locationName": "Kenya",
-    "timezone": "Asia/Riyadh",
-    "region": "africa",
-    "fetchedAt": "2026-12-02T10:18:26.659Z"
+    "fetchedAt": "2026-12-02T10:18:26.658Z",
+    "kind": "camera"
   },
   {
     "videoId": "41eq4VzCYc4",
@@ -245,23 +792,9 @@
     ],
     "locationName": "Big Bear, California",
     "timezone": "America/Los_Angeles",
-    "region": "africa",
-    "fetchedAt": "2026-12-02T10:18:26.659Z"
-  },
-  {
-    "videoId": "ACc7IkdOF-Y",
-    "title": "Mara River LIVE: Fig Tree Crossing Wildebeest Migration Cam",
-    "channel": "Africam",
-    "thumbnail": "https://i.ytimg.com/vi/ACc7IkdOF-Y/hqdefault.jpg",
-    "query": "live cam Namibia",
-    "location": [
-      -1.5457144,
-      35.0180559
-    ],
-    "locationName": "Mara River, Kenya",
-    "timezone": "Asia/Riyadh",
-    "region": "africa",
-    "fetchedAt": "2026-12-02T10:18:26.659Z"
+    "region": "usa",
+    "fetchedAt": "2026-12-02T10:18:26.659Z",
+    "kind": "camera"
   },
   {
     "videoId": "SFcLCndpgR8",
@@ -276,7 +809,8 @@
     "locationName": "Saguenay, Canada",
     "timezone": "America/Toronto",
     "region": "canada",
-    "fetchedAt": "2026-12-02T10:18:26.659Z"
+    "fetchedAt": "2026-12-02T10:18:26.659Z",
+    "kind": "camera"
   },
   {
     "videoId": "nzf0qSIrcAQ",
@@ -291,11 +825,12 @@
     "locationName": "Québec City, Canada",
     "timezone": "America/Toronto",
     "region": "canada",
-    "fetchedAt": "2026-12-02T10:18:26.659Z"
+    "fetchedAt": "2026-12-02T10:18:26.659Z",
+    "kind": "camera"
   },
   {
     "videoId": "T0Gok34UF9g",
-    "title": "☀️🌌 [LIVE 24/7] Aurores Boréales &amp; Météo Ciel Québec | Northern Lights Live (St-Hyacinthe)",
+    "title": "☀️🌌 [LIVE 24/7] Aurores Boréales & Météo Ciel Québec | Northern Lights Live (St-Hyacinthe)",
     "channel": "AuroraQC",
     "thumbnail": "https://i.ytimg.com/vi/T0Gok34UF9g/hqdefault.jpg",
     "query": "caméra en direct Quebec",
@@ -306,7 +841,8 @@
     "locationName": "Québec, Canada",
     "timezone": "America/Toronto",
     "region": "canada",
-    "fetchedAt": "2026-12-02T10:18:26.659Z"
+    "fetchedAt": "2026-12-02T10:18:26.659Z",
+    "kind": "camera"
   },
   {
     "videoId": "8MPTuJiwpGI",
@@ -321,11 +857,12 @@
     "locationName": "Montreal",
     "timezone": "America/Toronto",
     "region": "canada",
-    "fetchedAt": "2026-12-02T10:18:26.659Z"
+    "fetchedAt": "2026-12-02T10:18:26.659Z",
+    "kind": "camera"
   },
   {
     "videoId": "_QtsS9WtQD4",
-    "title": "【🔴 LIVE 24/7】Quebec City Weather &amp; Sky Cam | Météo &amp; Ciel en Direct ⚜️ 🇨🇦",
+    "title": "【🔴 LIVE 24/7】Quebec City Weather & Sky Cam | Météo & Ciel en Direct ⚜️ 🇨🇦",
     "channel": "ArcoCam",
     "thumbnail": "https://i.ytimg.com/vi/_QtsS9WtQD4/hqdefault.jpg",
     "query": "caméra en direct Quebec",
@@ -336,11 +873,12 @@
     "locationName": "Quebec City, Canada",
     "timezone": "America/Toronto",
     "region": "canada",
-    "fetchedAt": "2026-12-02T10:18:26.659Z"
+    "fetchedAt": "2026-12-02T10:18:26.659Z",
+    "kind": "camera"
   },
   {
     "videoId": "bbjwotvAvDM",
-    "title": "🔴 Toronto 4K LIVE Cam 🇨🇦 Autumn in the City • Skyline &amp; Lake Ontario | Lofi and Soft Jazz BGM 24/7 🍁",
+    "title": "🔴 Toronto 4K LIVE Cam 🇨🇦 Autumn in the City • Skyline & Lake Ontario | Lofi and Soft Jazz BGM 24/7 🍁",
     "channel": "TorontoLive4k",
     "thumbnail": "https://i.ytimg.com/vi/bbjwotvAvDM/hqdefault.jpg",
     "query": "caméra en direct Quebec",
@@ -351,7 +889,8 @@
     "locationName": "Toronto, Canada",
     "timezone": "America/Toronto",
     "region": "canada",
-    "fetchedAt": "2026-12-02T10:18:26.659Z"
+    "fetchedAt": "2026-12-02T10:18:26.659Z",
+    "kind": "camera"
   },
   {
     "videoId": "Wwi9bsJ90IQ",
@@ -366,7 +905,8 @@
     "locationName": "Montreal, Canada",
     "timezone": "America/Toronto",
     "region": "canada",
-    "fetchedAt": "2026-12-02T10:18:26.659Z"
+    "fetchedAt": "2026-12-02T10:18:26.659Z",
+    "kind": "camera"
   },
   {
     "videoId": "9mg9PoFEX2U",
@@ -381,7 +921,8 @@
     "locationName": "Vancouver, Canada",
     "timezone": "America/Vancouver",
     "region": "canada",
-    "fetchedAt": "2026-12-02T10:18:26.659Z"
+    "fetchedAt": "2026-12-02T10:18:26.659Z",
+    "kind": "camera"
   },
   {
     "videoId": "EPKWu223XEg",
@@ -396,11 +937,12 @@
     "locationName": "Collingwood, Canada",
     "timezone": "America/Toronto",
     "region": "canada",
-    "fetchedAt": "2026-12-02T10:18:26.659Z"
+    "fetchedAt": "2026-12-02T10:18:26.659Z",
+    "kind": "camera"
   },
   {
     "videoId": "R8MRTG0pYdc",
-    "title": "Animal spycam | Woody&#39;s Veilige Haven Texel Katten | Woonkamer | 24/7 Livestream",
+    "title": "Animal spycam | Woody's Veilige Haven Texel Katten | Woonkamer | 24/7 Livestream",
     "channel": "WoodysVeiligeHaven",
     "thumbnail": "https://i.ytimg.com/vi/R8MRTG0pYdc/hqdefault.jpg",
     "query": "caméra en direct Quebec",
@@ -410,8 +952,9 @@
     ],
     "locationName": "Texel, Netherlands",
     "timezone": "Europe/Brussels",
-    "region": "canada",
-    "fetchedAt": "2026-12-02T10:18:26.659Z"
+    "region": "western-europe",
+    "fetchedAt": "2026-12-02T10:18:26.659Z",
+    "kind": "camera"
   },
   {
     "videoId": "isfR607kS6A",
@@ -426,7 +969,8 @@
     "locationName": "Sutton, Canada",
     "timezone": "America/Regina",
     "region": "canada",
-    "fetchedAt": "2026-12-02T10:18:28.573Z"
+    "fetchedAt": "2026-12-02T10:18:28.573Z",
+    "kind": "camera"
   },
   {
     "videoId": "9eFB6hE72Ro",
@@ -441,11 +985,12 @@
     "locationName": "Yawatahama, Japan",
     "timezone": "Asia/Tokyo",
     "region": "japan",
-    "fetchedAt": "2026-12-02T10:18:30.259Z"
+    "fetchedAt": "2026-12-02T10:18:30.259Z",
+    "kind": "camera"
   },
   {
     "videoId": "eF9PohrRP_o",
-    "title": "【LIVE】桜島 ライブカメラA【遠景】鹿児島県 垂水市 フェリー/ Sakurajima, an active volcano live cam JAPAN&quot;",
+    "title": "【LIVE】桜島 ライブカメラA【遠景】鹿児島県 垂水市 フェリー/ Sakurajima, an active volcano live cam JAPAN\"",
     "channel": "財宝公式チャンネル",
     "thumbnail": "https://i.ytimg.com/vi/eF9PohrRP_o/hqdefault.jpg",
     "query": "live camera japan ferry",
@@ -456,7 +1001,8 @@
     "locationName": "Japan",
     "timezone": "Asia/Tokyo",
     "region": "japan",
-    "fetchedAt": "2026-12-02T10:18:30.259Z"
+    "fetchedAt": "2026-12-02T10:18:30.259Z",
+    "kind": "camera"
   },
   {
     "videoId": "SMzIhO95oXc",
@@ -471,7 +1017,8 @@
     "locationName": "Kobe, Japan",
     "timezone": "Asia/Tokyo",
     "region": "japan",
-    "fetchedAt": "2026-12-02T10:18:30.259Z"
+    "fetchedAt": "2026-12-02T10:18:30.259Z",
+    "kind": "camera"
   },
   {
     "videoId": "iBwjkDhl9ys",
@@ -486,11 +1033,12 @@
     "locationName": "Rishiri, Japan",
     "timezone": "Asia/Tokyo",
     "region": "japan",
-    "fetchedAt": "2026-12-02T10:18:30.259Z"
+    "fetchedAt": "2026-12-02T10:18:30.259Z",
+    "kind": "camera"
   },
   {
     "videoId": "EAkfCe5VNFc",
-    "title": "【LIVE】来島海峡南側・今治港付近ライブカメラ｜船名・速力AIS｜Japan Ship Watching | Kurushima, Imabari | Ship Names &amp; Speed",
+    "title": "【LIVE】来島海峡南側・今治港付近ライブカメラ｜船名・速力AIS｜Japan Ship Watching | Kurushima, Imabari | Ship Names & Speed",
     "channel": "SKHN",
     "thumbnail": "https://i.ytimg.com/vi/EAkfCe5VNFc/hqdefault.jpg",
     "query": "live camera japan ferry",
@@ -501,7 +1049,8 @@
     "locationName": "Imabari, Ehime Prefecture",
     "timezone": "Asia/Tokyo",
     "region": "japan",
-    "fetchedAt": "2026-12-02T10:18:30.259Z"
+    "fetchedAt": "2026-12-02T10:18:30.259Z",
+    "kind": "camera"
   },
   {
     "videoId": "m0CmPlMGfQk",
@@ -516,7 +1065,8 @@
     "locationName": "Yawatahama, Japan",
     "timezone": "Asia/Tokyo",
     "region": "japan",
-    "fetchedAt": "2026-12-02T10:18:30.259Z"
+    "fetchedAt": "2026-12-02T10:18:30.259Z",
+    "kind": "camera"
   },
   {
     "videoId": "GaKp6Mofepc",
@@ -531,7 +1081,8 @@
     "locationName": "Okinoshima, Japan",
     "timezone": "Asia/Tokyo",
     "region": "japan",
-    "fetchedAt": "2026-12-02T10:18:30.259Z"
+    "fetchedAt": "2026-12-02T10:18:30.259Z",
+    "kind": "camera"
   },
   {
     "videoId": "_r-g8wU-0o8",
@@ -546,7 +1097,8 @@
     "locationName": "Kitakyushu, Japan",
     "timezone": "Asia/Tokyo",
     "region": "japan",
-    "fetchedAt": "2026-12-02T10:18:30.259Z"
+    "fetchedAt": "2026-12-02T10:18:30.259Z",
+    "kind": "camera"
   },
   {
     "videoId": "iR2y94To7rQ",
@@ -561,7 +1113,8 @@
     "locationName": "Takehara, Japan",
     "timezone": "Asia/Tokyo",
     "region": "japan",
-    "fetchedAt": "2026-12-02T10:18:30.259Z"
+    "fetchedAt": "2026-12-02T10:18:30.259Z",
+    "kind": "camera"
   },
   {
     "videoId": "pj8r6m24lh8",
@@ -576,7 +1129,8 @@
     "locationName": "Toi, Japan",
     "timezone": "Asia/Tokyo",
     "region": "japan",
-    "fetchedAt": "2026-12-02T10:18:31.946Z"
+    "fetchedAt": "2026-12-02T10:18:31.946Z",
+    "kind": "camera"
   },
   {
     "videoId": "C3yW6ecbclA",
@@ -591,11 +1145,12 @@
     "locationName": "Minamichita, Japan",
     "timezone": "Asia/Tokyo",
     "region": "japan",
-    "fetchedAt": "2026-12-02T10:18:31.946Z"
+    "fetchedAt": "2026-12-02T10:18:31.946Z",
+    "kind": "camera"
   },
   {
     "videoId": "9mAiUwns4-o",
-    "title": "ABS秋田放送　お天気カメラ　秋田港（ABS&#39;s Weather Live Camera in the Akita Port of Akita city）",
+    "title": "ABS秋田放送　お天気カメラ　秋田港（ABS's Weather Live Camera in the Akita Port of Akita city）",
     "channel": "ABS秋田放送",
     "thumbnail": "https://i.ytimg.com/vi/9mAiUwns4-o/hqdefault.jpg",
     "query": "live camera japan ferry",
@@ -606,7 +1161,8 @@
     "locationName": "Akita City, Japan",
     "timezone": "Asia/Tokyo",
     "region": "japan",
-    "fetchedAt": "2026-12-02T10:18:31.946Z"
+    "fetchedAt": "2026-12-02T10:18:31.946Z",
+    "kind": "camera"
   },
   {
     "videoId": "WhNoqKDlx8Y",
@@ -621,7 +1177,8 @@
     "locationName": "Japan",
     "timezone": "Asia/Tokyo",
     "region": "japan",
-    "fetchedAt": "2026-12-02T10:18:31.946Z"
+    "fetchedAt": "2026-12-02T10:18:31.946Z",
+    "kind": "camera"
   },
   {
     "videoId": "Y5OA9z2YiJ4",
@@ -636,7 +1193,8 @@
     "locationName": "Sasebo, Japan",
     "timezone": "Asia/Tokyo",
     "region": "japan",
-    "fetchedAt": "2026-12-02T10:18:31.946Z"
+    "fetchedAt": "2026-12-02T10:18:31.946Z",
+    "kind": "camera"
   },
   {
     "videoId": "rXBP07YI-wk",
@@ -651,7 +1209,8 @@
     "locationName": "Kagoshima City, Japan",
     "timezone": "Asia/Tokyo",
     "region": "japan",
-    "fetchedAt": "2026-12-02T10:18:31.946Z"
+    "fetchedAt": "2026-12-02T10:18:31.946Z",
+    "kind": "camera"
   },
   {
     "videoId": "o0eu9pnIhfc",
@@ -666,7 +1225,8 @@
     "locationName": "Hayama, Japan",
     "timezone": "Asia/Tokyo",
     "region": "japan",
-    "fetchedAt": "2026-12-02T10:18:31.946Z"
+    "fetchedAt": "2026-12-02T10:18:31.946Z",
+    "kind": "camera"
   },
   {
     "videoId": "Iv2VUE_UhRQ",
@@ -681,11 +1241,12 @@
     "locationName": "Kamikochi, Japan",
     "timezone": "Asia/Tokyo",
     "region": "japan",
-    "fetchedAt": "2026-12-02T10:18:31.946Z"
+    "fetchedAt": "2026-12-02T10:18:31.946Z",
+    "kind": "camera"
   },
   {
     "videoId": "Em22Cuoe8Pk",
-    "title": "【LIVE】Beppu Bay Camera　Limited Express &quot;Yufuin no Mori&quot;",
+    "title": "【LIVE】Beppu Bay Camera　Limited Express \"Yufuin no Mori\"",
     "channel": "tyann sywei",
     "thumbnail": "https://i.ytimg.com/vi/Em22Cuoe8Pk/hqdefault.jpg",
     "query": "live camera japan ferry",
@@ -696,7 +1257,8 @@
     "locationName": "Beppu, Japan",
     "timezone": "Asia/Tokyo",
     "region": "japan",
-    "fetchedAt": "2026-12-02T10:18:31.946Z"
+    "fetchedAt": "2026-12-02T10:18:31.946Z",
+    "kind": "camera"
   },
   {
     "videoId": "rB_nzP76ktc",
@@ -711,22 +1273,8 @@
     "locationName": "Shimoda, Japan",
     "timezone": "Asia/Tokyo",
     "region": "japan",
-    "fetchedAt": "2026-12-02T10:18:33.646Z"
-  },
-  {
-    "videoId": "bAWueJBFcT0",
-    "title": "利尻島ライブカメラ 前浜２",
-    "channel": "利尻島_旅番屋",
-    "thumbnail": "https://i.ytimg.com/vi/bAWueJBFcT0/hqdefault.jpg",
-    "query": "live camera japan ferry",
-    "location": [
-      45.187034,
-      141.1396291
-    ],
-    "locationName": "Rishiri, Japan",
-    "timezone": "Asia/Tokyo",
-    "region": "japan",
-    "fetchedAt": "2026-12-02T10:18:33.646Z"
+    "fetchedAt": "2026-12-02T10:18:33.646Z",
+    "kind": "camera"
   },
   {
     "videoId": "EwTH5yY7Mks",
@@ -740,8 +1288,9 @@
     ],
     "locationName": "Brooks Falls, Alaska",
     "timezone": "America/Anchorage",
-    "region": "southern-europe",
-    "fetchedAt": "2026-12-02T10:18:33.646Z"
+    "region": "usa",
+    "fetchedAt": "2026-12-02T10:18:33.646Z",
+    "kind": "camera"
   },
   {
     "videoId": "7gBzLGlJnwk",
@@ -755,8 +1304,9 @@
     ],
     "locationName": "Niagara Falls, USA",
     "timezone": "America/Toronto",
-    "region": "southern-europe",
-    "fetchedAt": "2026-12-02T10:18:33.646Z"
+    "region": "canada",
+    "fetchedAt": "2026-12-02T10:18:33.646Z",
+    "kind": "camera"
   },
   {
     "videoId": "qx7gry390YA",
@@ -770,42 +1320,13 @@
     ],
     "locationName": "Niagara Falls, USA",
     "timezone": "America/Toronto",
-    "region": "southern-europe",
-    "fetchedAt": "2026-12-02T10:18:33.646Z"
-  },
-  {
-    "videoId": "_BMi3usEwi8",
-    "title": "Ocean Ambience 4K (LIVE 24/7). Tropical Beach &amp; Ocean Waves Sounds. Maldives InterContinental",
-    "channel": "Luxury Island",
-    "thumbnail": "https://i.ytimg.com/vi/_BMi3usEwi8/hqdefault.jpg",
-    "query": "cámara en directo waterfall",
-    "location": [
-      3.2,
-      73.22
-    ],
-    "locationName": "Maldives",
-    "timezone": "Indian/Maldives",
-    "region": "southern-europe",
-    "fetchedAt": "2026-12-02T10:18:33.646Z"
-  },
-  {
-    "videoId": "4BrvMGznLTo",
-    "title": "Waterfall Flowing in a Mountain Forest 24/7. Waterfall Sounds, Flowing Water. White Noise for Sleep.",
-    "channel": "Nature Zilla",
-    "thumbnail": "https://i.ytimg.com/vi/4BrvMGznLTo/hqdefault.jpg",
-    "query": "cámara en directo waterfall",
-    "location": [
-      40.1275826,
-      -78.0627822
-    ],
-    "locationName": "Waterfall, USA",
-    "timezone": "America/New_York",
-    "region": "southern-europe",
-    "fetchedAt": "2026-12-02T10:18:33.646Z"
+    "region": "canada",
+    "fetchedAt": "2026-12-02T10:18:33.646Z",
+    "kind": "camera"
   },
   {
     "videoId": "jhfC8gmsW4o",
-    "title": "LIVE Bird Feeder &amp; Critters - NE Alabama 24/7",
+    "title": "LIVE Bird Feeder & Critters - NE Alabama 24/7",
     "channel": "Wheeler8Acres Wildlife",
     "thumbnail": "https://i.ytimg.com/vi/jhfC8gmsW4o/hqdefault.jpg",
     "query": "webcam live bird nest",
@@ -815,12 +1336,13 @@
     ],
     "locationName": "Alabama, USA",
     "timezone": "America/Chicago",
-    "region": "africa",
-    "fetchedAt": "2026-12-02T10:18:33.646Z"
+    "region": "usa",
+    "fetchedAt": "2026-12-02T10:18:33.646Z",
+    "kind": "camera"
   },
   {
     "videoId": "Xp5P15WnHX4",
-    "title": "Bald Eagle Nest Cam LIVE 4K | Pepe &amp; Muhlady | Central Florida",
+    "title": "Bald Eagle Nest Cam LIVE 4K | Pepe & Muhlady | Central Florida",
     "channel": "SuperBeaks",
     "thumbnail": "https://i.ytimg.com/vi/Xp5P15WnHX4/hqdefault.jpg",
     "query": "webcam live bird nest",
@@ -830,8 +1352,9 @@
     ],
     "locationName": "Central Florida, USA",
     "timezone": "America/New_York",
-    "region": "africa",
-    "fetchedAt": "2026-12-02T10:18:33.646Z"
+    "region": "usa",
+    "fetchedAt": "2026-12-02T10:18:33.646Z",
+    "kind": "camera"
   },
   {
     "videoId": "HPS48TMmNag",
@@ -845,23 +1368,9 @@
     ],
     "locationName": "Duluth",
     "timezone": "America/Chicago",
-    "region": "middle-east",
-    "fetchedAt": "2026-12-02T10:18:33.659Z"
-  },
-  {
-    "videoId": "GJhnjzX5xYI",
-    "title": "Odaiba Live Camera - Tokyo Aqua Symphony お台場ライブカメラ東京アクアシンフォニー 4K HDR LIVE",
-    "channel": "Tokyo Views LIVE",
-    "thumbnail": "https://i.ytimg.com/vi/GJhnjzX5xYI/hqdefault.jpg",
-    "query": "بث مباشر كاميرا plaza",
-    "location": [
-      35.6190032,
-      139.7793576
-    ],
-    "locationName": "Odaiba, Tokyo, Japan",
-    "timezone": "Asia/Tokyo",
-    "region": "middle-east",
-    "fetchedAt": "2026-12-02T10:18:33.659Z"
+    "region": "usa",
+    "fetchedAt": "2026-12-02T10:18:33.659Z",
+    "kind": "camera"
   },
   {
     "videoId": "28U-t3fA9ks",
@@ -875,8 +1384,9 @@
     ],
     "locationName": "Curacao",
     "timezone": "America/Puerto_Rico",
-    "region": "middle-east",
-    "fetchedAt": "2026-12-02T10:18:33.659Z"
+    "region": "central-america-caribbean",
+    "fetchedAt": "2026-12-02T10:18:33.659Z",
+    "kind": "camera"
   },
   {
     "videoId": "ac0v_QwqYfw",
@@ -890,12 +1400,13 @@
     ],
     "locationName": "Jamaica",
     "timezone": "America/Jamaica",
-    "region": "middle-east",
-    "fetchedAt": "2026-12-02T10:18:33.659Z"
+    "region": "central-america-caribbean",
+    "fetchedAt": "2026-12-02T10:18:33.659Z",
+    "kind": "camera"
   },
   {
     "videoId": "KBnlexbryqE",
-    "title": "🟢 Spanish Town Jamaica LIVE 24/7 | St Catherine Street View &amp; Daily Life",
+    "title": "🟢 Spanish Town Jamaica LIVE 24/7 | St Catherine Street View & Daily Life",
     "channel": "See Jamaica ",
     "thumbnail": "https://i.ytimg.com/vi/KBnlexbryqE/hqdefault.jpg",
     "query": "بث مباشر كاميرا plaza",
@@ -905,8 +1416,9 @@
     ],
     "locationName": "Jamaica",
     "timezone": "America/Jamaica",
-    "region": "middle-east",
-    "fetchedAt": "2026-12-02T10:18:33.659Z"
+    "region": "central-america-caribbean",
+    "fetchedAt": "2026-12-02T10:18:33.659Z",
+    "kind": "camera"
   },
   {
     "videoId": "UemFRPrl1hk",
@@ -920,23 +1432,9 @@
     ],
     "locationName": "Thailand",
     "timezone": "Asia/Jakarta",
-    "region": "middle-east",
-    "fetchedAt": "2026-12-02T10:18:33.659Z"
-  },
-  {
-    "videoId": "dD5BV_lH-0w",
-    "title": "🔴 NYC Live Stream 24/7  New York City Live Cams | Times Square, Brooklyn Bridge Sunrises and Sunsets",
-    "channel": "ms36K",
-    "thumbnail": "https://i.ytimg.com/vi/dD5BV_lH-0w/hqdefault.jpg",
-    "query": "بث مباشر كاميرا plaza",
-    "location": [
-      40.7127281,
-      -74.0060152
-    ],
-    "locationName": "New York City",
-    "timezone": "America/New_York",
-    "region": "middle-east",
-    "fetchedAt": "2026-12-02T10:18:33.659Z"
+    "region": "southeast-asia",
+    "fetchedAt": "2026-12-02T10:18:33.659Z",
+    "kind": "camera"
   },
   {
     "videoId": "flEBdsoP4o0",
@@ -950,8 +1448,9 @@
     ],
     "locationName": "Missouri, USA",
     "timezone": "America/Chicago",
-    "region": "middle-east",
-    "fetchedAt": "2026-12-02T10:18:33.659Z"
+    "region": "usa",
+    "fetchedAt": "2026-12-02T10:18:33.659Z",
+    "kind": "camera"
   },
   {
     "videoId": "nviU2HYj-Jc",
@@ -965,23 +1464,9 @@
     ],
     "locationName": "Venice, Italy",
     "timezone": "Europe/Rome",
-    "region": "middle-east",
-    "fetchedAt": "2026-12-02T10:18:33.659Z"
-  },
-  {
-    "videoId": "1l-nqyyhzro",
-    "title": "🔴 Ocean City NJ Live Beach Cams - OCNJ Live Cameras 24/7 Boardwalk &amp; Surf",
-    "channel": "ms36K",
-    "thumbnail": "https://i.ytimg.com/vi/1l-nqyyhzro/hqdefault.jpg",
-    "query": "بث مباشر كاميرا plaza",
-    "location": [
-      38.3315412,
-      -75.0874151
-    ],
-    "locationName": "Ocean City, Maryland",
-    "timezone": "America/New_York",
-    "region": "middle-east",
-    "fetchedAt": "2026-12-02T10:18:33.659Z"
+    "region": "southern-europe",
+    "fetchedAt": "2026-12-02T10:18:33.659Z",
+    "kind": "camera"
   },
   {
     "videoId": "43qH0tDA6lM",
@@ -995,8 +1480,9 @@
     ],
     "locationName": "Amsterdam, Netherlands",
     "timezone": "Europe/Brussels",
-    "region": "middle-east",
-    "fetchedAt": "2026-12-02T10:18:33.659Z"
+    "region": "western-europe",
+    "fetchedAt": "2026-12-02T10:18:33.659Z",
+    "kind": "camera"
   },
   {
     "videoId": "_VqvVJfmyfs",
@@ -1010,8 +1496,9 @@
     ],
     "locationName": "California, USA",
     "timezone": "America/Los_Angeles",
-    "region": "middle-east",
-    "fetchedAt": "2026-12-02T10:18:33.659Z"
+    "region": "usa",
+    "fetchedAt": "2026-12-02T10:18:33.659Z",
+    "kind": "camera"
   },
   {
     "videoId": "C71bNZ1coG4",
@@ -1025,38 +1512,9 @@
     ],
     "locationName": "Kingston, Jamaica",
     "timezone": "America/Jamaica",
-    "region": "middle-east",
-    "fetchedAt": "2026-12-02T10:18:33.659Z"
-  },
-  {
-    "videoId": "OLrV_Hgl5Wo",
-    "title": "Ashland Plaza Cam",
-    "channel": "Ashland Fiber Network",
-    "thumbnail": "https://i.ytimg.com/vi/OLrV_Hgl5Wo/hqdefault.jpg",
-    "query": "بث مباشر كاميرا plaza",
-    "location": [
-      37.76,
-      -77.48
-    ],
-    "locationName": "Ashland, Virginia",
-    "timezone": "America/New_York",
-    "region": "middle-east",
-    "fetchedAt": "2026-12-02T10:18:33.659Z"
-  },
-  {
-    "videoId": "NIuO6hrFTrg",
-    "title": "🔴 Wetter-Panorama – 24/7 LIVE Stream Webcams Österreich",
-    "channel": "feratel – your window to the world",
-    "thumbnail": "https://i.ytimg.com/vi/NIuO6hrFTrg/hqdefault.jpg",
-    "query": "webcam in diretta",
-    "location": [
-      48.21,
-      16.37
-    ],
-    "locationName": "Austria",
-    "timezone": "Europe/Vienna",
-    "region": "southern-europe",
-    "fetchedAt": "2026-12-01T10:26:27.360Z"
+    "region": "central-america-caribbean",
+    "fetchedAt": "2026-12-02T10:18:33.659Z",
+    "kind": "camera"
   },
   {
     "videoId": "LfY3ThzoXlw",
@@ -1070,23 +1528,9 @@
     ],
     "locationName": "Rovaniemi, Finland",
     "timezone": "Europe/Helsinki",
-    "region": "southern-europe",
-    "fetchedAt": "2026-12-01T10:26:27.360Z"
-  },
-  {
-    "videoId": "y0XPkjM9-P4",
-    "title": "LIVE - Scenic Cameras - Florida, Bahamas, Caribbean Islands and more. Even Alaska!",
-    "channel": "PTZtv",
-    "thumbnail": "https://i.ytimg.com/vi/y0XPkjM9-P4/hqdefault.jpg",
-    "query": "webcam in diretta",
-    "location": [
-      15.41,
-      -61.37
-    ],
-    "locationName": "Caribbean",
-    "timezone": "America/Puerto_Rico",
-    "region": "southern-europe",
-    "fetchedAt": "2026-12-01T10:26:27.361Z"
+    "region": "nordic",
+    "fetchedAt": "2026-12-01T10:26:27.360Z",
+    "kind": "camera"
   },
   {
     "videoId": "AeMUdOPFcXI",
@@ -1100,23 +1544,9 @@
     ],
     "locationName": "Etosha National Park",
     "timezone": "Africa/Windhoek",
-    "region": "southern-europe",
-    "fetchedAt": "2026-12-01T10:26:27.361Z"
-  },
-  {
-    "videoId": "VGnFLdQW39A",
-    "title": "🔴 24/7 NYC Live Cam | Times Square, skyline, streets, more",
-    "channel": "FOX 5 New York",
-    "thumbnail": "https://i.ytimg.com/vi/VGnFLdQW39A/hqdefault.jpg",
-    "query": "webcam in diretta",
-    "location": [
-      40.7570095,
-      -73.9859724
-    ],
-    "locationName": "Times Square",
-    "timezone": "America/New_York",
-    "region": "southern-europe",
-    "fetchedAt": "2026-12-01T10:26:27.361Z"
+    "region": "africa",
+    "fetchedAt": "2026-12-01T10:26:27.361Z",
+    "kind": "camera"
   },
   {
     "videoId": "gRdT0HnAd4I",
@@ -1130,8 +1560,9 @@
     ],
     "locationName": "Ústí nad Orlicí, Czech Republic",
     "timezone": "Europe/Prague",
-    "region": "southern-europe",
-    "fetchedAt": "2026-12-01T10:26:27.364Z"
+    "region": "eastern-europe",
+    "fetchedAt": "2026-12-01T10:26:27.364Z",
+    "kind": "camera"
   },
   {
     "videoId": "nD9t2DdlSvc",
@@ -1146,7 +1577,8 @@
     "locationName": "Montreal",
     "timezone": "America/Toronto",
     "region": "canada",
-    "fetchedAt": "2026-12-01T10:26:27.364Z"
+    "fetchedAt": "2026-12-01T10:26:27.364Z",
+    "kind": "camera"
   },
   {
     "videoId": "h_NkY62h7uM",
@@ -1161,22 +1593,8 @@
     "locationName": "Port de Québec, Canada",
     "timezone": "America/Toronto",
     "region": "canada",
-    "fetchedAt": "2026-12-01T10:26:27.364Z"
-  },
-  {
-    "videoId": "sKcmQQqzQcM",
-    "title": "Winter Garden Heritage Foundation Live Webcam",
-    "channel": "Winter Garden Heritage Foundation",
-    "thumbnail": "https://i.ytimg.com/vi/sKcmQQqzQcM/hqdefault.jpg",
-    "query": "webcam live Quebec",
-    "location": [
-      28.57,
-      -81.59
-    ],
-    "locationName": "Winter Garden, Florida",
-    "timezone": "America/New_York",
-    "region": "canada",
-    "fetchedAt": "2026-12-01T10:26:27.364Z"
+    "fetchedAt": "2026-12-01T10:26:27.364Z",
+    "kind": "camera"
   },
   {
     "videoId": "_0wPODlF9wU",
@@ -1191,7 +1609,8 @@
     "locationName": "Canmore, Alberta",
     "timezone": "America/Edmonton",
     "region": "canada",
-    "fetchedAt": "2026-12-01T10:26:27.364Z"
+    "fetchedAt": "2026-12-01T10:26:27.364Z",
+    "kind": "camera"
   },
   {
     "videoId": "asO_10T0k2k",
@@ -1205,12 +1624,13 @@
     ],
     "locationName": "Cannes, France",
     "timezone": "Europe/Paris",
-    "region": "canada",
-    "fetchedAt": "2026-12-01T10:26:27.364Z"
+    "region": "western-europe",
+    "fetchedAt": "2026-12-01T10:26:27.364Z",
+    "kind": "camera"
   },
   {
     "videoId": "5PSOlyOLAg4",
-    "title": "Web Cam - Club nautique de l&#39;Île d&#39;Orléans",
+    "title": "Web Cam - Club nautique de l'Île d'Orléans",
     "channel": "Club Nautique Île d'Orléans",
     "thumbnail": "https://i.ytimg.com/vi/5PSOlyOLAg4/hqdefault.jpg",
     "query": "webcam live Quebec",
@@ -1221,94 +1641,8 @@
     "locationName": "Île d'Orléans, Canada",
     "timezone": "America/Toronto",
     "region": "canada",
-    "fetchedAt": "2026-12-01T10:26:27.364Z"
-  },
-  {
-    "videoId": "9EZWvHjok0U",
-    "title": "Santa&#39;s Workshop Live: North Pole Cam 2026 🎅🏼",
-    "channel": "Festive Studio",
-    "thumbnail": "https://i.ytimg.com/vi/9EZWvHjok0U/hqdefault.jpg",
-    "query": "cámara en directo",
-    "location": [
-      64.750997,
-      -147.349319
-    ],
-    "locationName": "North Pole, Alaska",
-    "timezone": "America/Anchorage",
-    "region": "southern-europe",
-    "fetchedAt": "2026-12-01T10:26:27.364Z"
-  },
-  {
-    "videoId": "KIc_EKADsOI",
-    "title": "North Pole Live 🎅 Santa Tracker with Christmas Countdown",
-    "channel": "Ballistic Live",
-    "thumbnail": "https://i.ytimg.com/vi/KIc_EKADsOI/hqdefault.jpg",
-    "query": "cámara en directo",
-    "location": [
-      64.750997,
-      -147.349319
-    ],
-    "locationName": "North Pole, Alaska",
-    "timezone": "America/Anchorage",
-    "region": "southern-europe",
-    "fetchedAt": "2026-12-01T10:26:27.364Z"
-  },
-  {
-    "videoId": "X-ir2KfXMX0",
-    "title": "La Plata, Missouri, USA | LIVE Train Camera (Fixed View – East)",
-    "channel": "Virtual Railfan",
-    "thumbnail": "https://i.ytimg.com/vi/X-ir2KfXMX0/hqdefault.jpg",
-    "query": "cámara en directo",
-    "location": [
-      38.57,
-      -92.6
-    ],
-    "locationName": "Missouri, USA",
-    "timezone": "America/Chicago",
-    "region": "southern-europe",
-    "fetchedAt": "2026-12-01T10:26:27.364Z"
-  },
-  {
-    "videoId": "hm9iAviOZ20",
-    "title": "Surfline TV | LIVE Surf Cams 24/7",
-    "channel": "Surfline",
-    "thumbnail": "https://i.ytimg.com/vi/hm9iAviOZ20/hqdefault.jpg",
-    "query": "cámara en directo",
-    "location": null,
-    "locationName": null,
-    "timezone": null,
-    "region": "southern-europe",
-    "fetchedAt": "2026-12-01T10:26:27.366Z"
-  },
-  {
-    "videoId": "HHp4rjhJsWI",
-    "title": "Moody Gardens Penguin Cam LIVE | Penguin Habitat Stream at the Aquarium in Galveston, Texas",
-    "channel": "Moody Gardens",
-    "thumbnail": "https://i.ytimg.com/vi/HHp4rjhJsWI/hqdefault.jpg",
-    "query": "cámara en directo",
-    "location": [
-      29.3,
-      -94.8
-    ],
-    "locationName": "Galveston, Texas",
-    "timezone": "America/Chicago",
-    "region": "southern-europe",
-    "fetchedAt": "2026-12-01T10:26:27.367Z"
-  },
-  {
-    "videoId": "q1NR5q9tZd0",
-    "title": "LIVE: Middle East real-time cameras from Iran, Israel, Qatar and more",
-    "channel": "Intel Cams | OSINT",
-    "thumbnail": "https://i.ytimg.com/vi/q1NR5q9tZd0/hqdefault.jpg",
-    "query": "cámara en directo",
-    "location": [
-      39.3014159,
-      -76.5888477
-    ],
-    "locationName": "Middle East",
-    "timezone": "America/New_York",
-    "region": "southern-europe",
-    "fetchedAt": "2026-12-01T10:26:27.367Z"
+    "fetchedAt": "2026-12-01T10:26:27.364Z",
+    "kind": "camera"
   },
   {
     "videoId": "IONwBYLZ15E",
@@ -1322,95 +1656,9 @@
     ],
     "locationName": "United Kingdom",
     "timezone": "Europe/London",
-    "region": "southern-europe",
-    "fetchedAt": "2026-12-01T10:26:27.367Z"
-  },
-  {
-    "videoId": "0gkDCyID4qg",
-    "title": "City of Seaside",
-    "channel": "KOIN 6",
-    "thumbnail": "https://i.ytimg.com/vi/0gkDCyID4qg/hqdefault.jpg",
-    "query": "live camera",
-    "location": [
-      45.993246,
-      -123.920213
-    ],
-    "locationName": "Seaside, Oregon",
-    "timezone": "America/Los_Angeles",
-    "region": "southern-europe",
-    "fetchedAt": "2026-12-01T10:26:27.367Z"
-  },
-  {
-    "videoId": "h1oeDxnOebM",
-    "title": "LIVE Snow Cam @ Hyland Hills - Bloomington, Minnesota",
-    "channel": "Three Rivers Parks",
-    "thumbnail": "https://i.ytimg.com/vi/h1oeDxnOebM/hqdefault.jpg",
-    "query": "live camera",
-    "location": [
-      44.8322405,
-      -93.3204872
-    ],
-    "locationName": "Bloomington, Minnesota",
-    "timezone": "America/Chicago",
-    "region": "southern-europe",
-    "fetchedAt": "2026-12-01T10:26:27.367Z"
-  },
-  {
-    "videoId": "uLWEssCrXYc",
-    "title": "LIVE: talkSPORT 24/7 🚨",
-    "channel": "talkSPORT",
-    "thumbnail": "https://i.ytimg.com/vi/uLWEssCrXYc/hqdefault.jpg",
-    "query": "webcam live",
-    "location": null,
-    "locationName": null,
-    "timezone": null,
-    "region": "canada",
-    "fetchedAt": "2026-12-01T10:26:27.369Z"
-  },
-  {
-    "videoId": "x10vL6_47Dw",
-    "title": "🔴 Live Cornell Lab FeederWatch Cam 🔴 at Sapsucker Woods",
-    "channel": "Cornell Lab Bird Cams",
-    "thumbnail": "https://i.ytimg.com/vi/x10vL6_47Dw/hqdefault.jpg",
-    "query": "webcam live",
-    "location": [
-      42.4753258,
-      -76.4495908
-    ],
-    "locationName": "Sapsucker Woods",
-    "timezone": "America/New_York",
-    "region": "canada",
-    "fetchedAt": "2026-12-01T10:26:27.369Z"
-  },
-  {
-    "videoId": "wPCrbAjyl6U",
-    "title": "Boston Common LIVE - 24/7 Boston Skyline Webcam | Prudential, Frog Pond &amp; Back Bay",
-    "channel": "Third Polar Arch",
-    "thumbnail": "https://i.ytimg.com/vi/wPCrbAjyl6U/hqdefault.jpg",
-    "query": "webcam live",
-    "location": [
-      42.3588336,
-      -71.0578303
-    ],
-    "locationName": "Boston, Massachusetts",
-    "timezone": "America/New_York",
-    "region": "canada",
-    "fetchedAt": "2026-12-01T10:26:27.369Z"
-  },
-  {
-    "videoId": "E2cqjUc7FvU",
-    "title": "🔴 INDONESIA LIVE 24/7 | Jakarta, Bali, Surabaya | CCTV Indonesia Live 24 Cam",
-    "channel": "World Live Cam 24",
-    "thumbnail": "https://i.ytimg.com/vi/E2cqjUc7FvU/hqdefault.jpg",
-    "query": "webcam live Bali",
-    "location": [
-      -6.21,
-      106.85
-    ],
-    "locationName": "Indonesia",
-    "timezone": "Asia/Jakarta",
-    "region": "southeast-asia",
-    "fetchedAt": "2026-12-01T10:26:27.369Z"
+    "region": "western-europe",
+    "fetchedAt": "2026-12-01T10:26:27.367Z",
+    "kind": "camera"
   },
   {
     "videoId": "onXhMdHEx54",
@@ -1425,22 +1673,8 @@
     "locationName": "Kintamani",
     "timezone": "Asia/Makassar",
     "region": "southeast-asia",
-    "fetchedAt": "2026-12-01T10:26:27.369Z"
-  },
-  {
-    "videoId": "TQ3E8bjAbFY",
-    "title": "🔴 LIVE Crystal Bay Yacht Club Xtra Lamai | Koh Samui Beach Webcam | Thailand 24/7 | 2160p 4K",
-    "channel": "The Real Samui Webcam",
-    "thumbnail": "https://i.ytimg.com/vi/TQ3E8bjAbFY/hqdefault.jpg",
-    "query": "webcam live Bali",
-    "location": [
-      9.5013945,
-      99.9956193
-    ],
-    "locationName": "Koh Samui",
-    "timezone": "Asia/Jakarta",
-    "region": "southeast-asia",
-    "fetchedAt": "2026-12-01T10:26:27.369Z"
+    "fetchedAt": "2026-12-01T10:26:27.369Z",
+    "kind": "camera"
   },
   {
     "videoId": "FuDjMuRcSFI",
@@ -1454,8 +1688,9 @@
     ],
     "locationName": "Bol, Croatia",
     "timezone": "Europe/Belgrade",
-    "region": "southeast-asia",
-    "fetchedAt": "2026-12-01T10:26:27.369Z"
+    "region": "southern-europe",
+    "fetchedAt": "2026-12-01T10:26:27.369Z",
+    "kind": "camera"
   },
   {
     "videoId": "L1duJDAqbJY",
@@ -1470,112 +1705,8 @@
     "locationName": "Bali, Indonesia",
     "timezone": "Asia/Makassar",
     "region": "southeast-asia",
-    "fetchedAt": "2026-12-01T10:26:27.369Z"
-  },
-  {
-    "videoId": "fc58f5x18-w",
-    "title": "San Diego Harbor Island (S) Live Web Cam 4K",
-    "channel": "San Diego Web Cam",
-    "thumbnail": "https://i.ytimg.com/vi/fc58f5x18-w/hqdefault.jpg",
-    "query": "webcam live Bali",
-    "location": [
-      32.72,
-      -117.16
-    ],
-    "locationName": "San Diego, USA",
-    "timezone": "America/Los_Angeles",
-    "region": "southeast-asia",
-    "fetchedAt": "2026-12-01T10:26:27.369Z"
-  },
-  {
-    "videoId": "Tpj0cmMVOd0",
-    "title": "🔴 Baobab Cam | Lamai | Koh Samui | Thailand | Live Beach Webcam | 2160p 4K",
-    "channel": "The Real Samui Webcam",
-    "thumbnail": "https://i.ytimg.com/vi/Tpj0cmMVOd0/hqdefault.jpg",
-    "query": "webcam live Bali",
-    "location": [
-      9.5013945,
-      99.9956193
-    ],
-    "locationName": "Koh Samui",
-    "timezone": "Asia/Jakarta",
-    "region": "southeast-asia",
-    "fetchedAt": "2026-12-01T10:26:27.369Z"
-  },
-  {
-    "videoId": "OAk3giBu5_k",
-    "title": "San Diego Bay East | San Diego Web Cam",
-    "channel": "San Diego Web Cam",
-    "thumbnail": "https://i.ytimg.com/vi/OAk3giBu5_k/hqdefault.jpg",
-    "query": "webcam live Bali",
-    "location": [
-      32.72,
-      -117.16
-    ],
-    "locationName": "San Diego, USA",
-    "timezone": "America/Los_Angeles",
-    "region": "southeast-asia",
-    "fetchedAt": "2026-12-01T10:26:27.369Z"
-  },
-  {
-    "videoId": "iaBfYxbmwXA",
-    "title": "San Diego Harbor Island Live Web Cam 4K",
-    "channel": "San Diego Web Cam",
-    "thumbnail": "https://i.ytimg.com/vi/iaBfYxbmwXA/hqdefault.jpg",
-    "query": "webcam live Bali",
-    "location": [
-      32.72,
-      -117.16
-    ],
-    "locationName": "San Diego, USA",
-    "timezone": "America/Los_Angeles",
-    "region": "southeast-asia",
-    "fetchedAt": "2026-12-01T10:26:27.369Z"
-  },
-  {
-    "videoId": "loHbMM9JfCs",
-    "title": "🌴 Mambo Beach | Curaçao | LIVE Cam",
-    "channel": "SHOWME Caribbean",
-    "thumbnail": "https://i.ytimg.com/vi/loHbMM9JfCs/hqdefault.jpg",
-    "query": "webcam live Bali",
-    "location": [
-      12.1176488,
-      -68.9309263
-    ],
-    "locationName": "Curaçao",
-    "timezone": "America/Puerto_Rico",
-    "region": "southeast-asia",
-    "fetchedAt": "2026-12-01T10:26:27.369Z"
-  },
-  {
-    "videoId": "ct7IRmzDggk",
-    "title": "San Diego Shelter Island (N) Live Web Cam",
-    "channel": "San Diego Web Cam",
-    "thumbnail": "https://i.ytimg.com/vi/ct7IRmzDggk/hqdefault.jpg",
-    "query": "webcam live Bali",
-    "location": [
-      32.72,
-      -117.16
-    ],
-    "locationName": "San Diego, USA",
-    "timezone": "America/Los_Angeles",
-    "region": "southeast-asia",
-    "fetchedAt": "2026-12-01T10:26:27.369Z"
-  },
-  {
-    "videoId": "Fw9hgttWzIg",
-    "title": "🔴 Crystal Bay Beach Resort | Lamai | Koh Samui | Thailand | Live Beach Webcam | 2160p 4K",
-    "channel": "The Real Samui Webcam",
-    "thumbnail": "https://i.ytimg.com/vi/Fw9hgttWzIg/hqdefault.jpg",
-    "query": "webcam live Bali",
-    "location": [
-      9.5013945,
-      99.9956193
-    ],
-    "locationName": "Koh Samui",
-    "timezone": "Asia/Jakarta",
-    "region": "southeast-asia",
-    "fetchedAt": "2026-12-01T10:26:27.369Z"
+    "fetchedAt": "2026-12-01T10:26:27.369Z",
+    "kind": "camera"
   },
   {
     "videoId": "2wqpy036z24",
@@ -1589,132 +1720,13 @@
     ],
     "locationName": "St. John",
     "timezone": "America/Puerto_Rico",
-    "region": "southeast-asia",
-    "fetchedAt": "2026-12-01T10:26:27.369Z"
-  },
-  {
-    "videoId": "gdrNUUf-cQw",
-    "title": "Tembe Elephant Park | Wildlife Live Stream",
-    "channel": "Africam",
-    "thumbnail": "https://i.ytimg.com/vi/gdrNUUf-cQw/hqdefault.jpg",
-    "query": "webcam live safari",
-    "location": [
-      -26.9650511,
-      32.4652116
-    ],
-    "locationName": "Tembe Elephant Park, South Africa",
-    "timezone": "Africa/Johannesburg",
-    "region": "western-europe",
-    "fetchedAt": "2026-11-30T20:53:52.014Z"
-  },
-  {
-    "videoId": "DhCfRI7XssU",
-    "title": "Hwange Safari Lodge - Zimbabwe | Live Wildlife Stream",
-    "channel": "Africam",
-    "thumbnail": "https://i.ytimg.com/vi/DhCfRI7XssU/hqdefault.jpg",
-    "query": "webcam live safari",
-    "location": [
-      -17.83,
-      31.05
-    ],
-    "locationName": "Zimbabwe",
-    "timezone": "Africa/Johannesburg",
-    "region": "western-europe",
-    "fetchedAt": "2026-11-30T20:53:52.014Z"
-  },
-  {
-    "videoId": "ljLeMq_KXpY",
-    "title": "Live Wildlife Camera at The Hide | Hwange Waterhole, Zimbabwe",
-    "channel": "Africam",
-    "thumbnail": "https://i.ytimg.com/vi/ljLeMq_KXpY/hqdefault.jpg",
-    "query": "webcam live safari",
-    "location": [
-      -17.83,
-      31.05
-    ],
-    "locationName": "Zimbabwe",
-    "timezone": "Africa/Johannesburg",
-    "region": "western-europe",
-    "fetchedAt": "2026-11-30T20:53:52.014Z"
-  },
-  {
-    "videoId": "f9uqHbXChno",
-    "title": "Victoria Falls Safari Lodge | Live Waterhole Cam - Elephants, Buffalo &amp; More | Zimbabwe",
-    "channel": "Africam",
-    "thumbnail": "https://i.ytimg.com/vi/f9uqHbXChno/hqdefault.jpg",
-    "query": "webcam live safari",
-    "location": [
-      -17.83,
-      31.05
-    ],
-    "locationName": "Zimbabwe",
-    "timezone": "Africa/Johannesburg",
-    "region": "western-europe",
-    "fetchedAt": "2026-11-30T20:53:52.014Z"
-  },
-  {
-    "videoId": "zqc0Z2oWmo8",
-    "title": "Ulusaba Live Wildlife Camera | Sabi Sand, South Africa",
-    "channel": "Africam",
-    "thumbnail": "https://i.ytimg.com/vi/zqc0Z2oWmo8/hqdefault.jpg",
-    "query": "webcam live safari",
-    "location": [
-      -30.56,
-      22.94
-    ],
-    "locationName": "South Africa",
-    "timezone": "Africa/Johannesburg",
-    "region": "western-europe",
-    "fetchedAt": "2026-11-30T20:53:52.014Z"
-  },
-  {
-    "videoId": "Cq2qCph6Lx8",
-    "title": "Rosie&#39;s Pan | Wildlife Live Stream – Greater Kruger National Park",
-    "channel": "Africam",
-    "thumbnail": "https://i.ytimg.com/vi/Cq2qCph6Lx8/hqdefault.jpg",
-    "query": "webcam live safari",
-    "location": [
-      -23.9357763,
-      31.5083741
-    ],
-    "locationName": "Kruger National Park, South Africa",
-    "timezone": "Africa/Johannesburg",
-    "region": "western-europe",
-    "fetchedAt": "2026-11-30T20:53:52.014Z"
-  },
-  {
-    "videoId": "NapztoCaKFY",
-    "title": "Olifants River | Wildlife Live Stream – Greater Kruger National Park",
-    "channel": "Africam",
-    "thumbnail": "https://i.ytimg.com/vi/NapztoCaKFY/hqdefault.jpg",
-    "query": "webcam live safari",
-    "location": [
-      -23.9357763,
-      31.5083741
-    ],
-    "locationName": "Kruger National Park, South Africa",
-    "timezone": "Africa/Johannesburg",
-    "region": "western-europe",
-    "fetchedAt": "2026-11-30T20:53:52.014Z"
-  },
-  {
-    "videoId": "sQAhSkjRKGk",
-    "title": "Live Safari from Nkorho Bush Lodge | 24/7 Wildlife in Sabi Sand, South Africa",
-    "channel": "Africam",
-    "thumbnail": "https://i.ytimg.com/vi/sQAhSkjRKGk/hqdefault.jpg",
-    "query": "webcam live safari",
-    "location": [
-      -30.56,
-      22.94
-    ],
-    "locationName": "South Africa",
-    "timezone": "Africa/Johannesburg",
-    "region": "western-europe",
-    "fetchedAt": "2026-11-30T20:53:52.014Z"
+    "region": "central-america-caribbean",
+    "fetchedAt": "2026-12-01T10:26:27.369Z",
+    "kind": "camera"
   },
   {
     "videoId": "JtRWAKUmd2U",
-    "title": "🔴 LIVE South Africa Bird Feeder &amp; Wildlife Cam (Hoopoes, Hornbills &amp; More)",
+    "title": "🔴 LIVE South Africa Bird Feeder & Wildlife Cam (Hoopoes, Hornbills & More)",
     "channel": "Bird Watching HQ",
     "thumbnail": "https://i.ytimg.com/vi/JtRWAKUmd2U/hqdefault.jpg",
     "query": "webcam live safari",
@@ -1724,8 +1736,9 @@
     ],
     "locationName": "South Africa",
     "timezone": "Africa/Johannesburg",
-    "region": "western-europe",
-    "fetchedAt": "2026-11-30T20:53:52.014Z"
+    "region": "africa",
+    "fetchedAt": "2026-11-30T20:53:52.014Z",
+    "kind": "camera"
   },
   {
     "videoId": "F0GOOP82094",
@@ -1739,8 +1752,9 @@
     ],
     "locationName": "Denmark",
     "timezone": "Europe/Berlin",
-    "region": "western-europe",
-    "fetchedAt": "2026-11-30T20:53:52.014Z"
+    "region": "nordic",
+    "fetchedAt": "2026-11-30T20:53:52.014Z",
+    "kind": "camera"
   },
   {
     "videoId": "4xaPISwTpJ8",
@@ -1754,8 +1768,9 @@
     ],
     "locationName": "Djuma, South Africa",
     "timezone": "Africa/Johannesburg",
-    "region": "western-europe",
-    "fetchedAt": "2026-11-30T20:53:52.014Z"
+    "region": "africa",
+    "fetchedAt": "2026-11-30T20:53:52.014Z",
+    "kind": "camera"
   },
   {
     "videoId": "RObfJZTh8l4",
@@ -1770,7 +1785,8 @@
     "locationName": "Malaysia",
     "timezone": "Asia/Singapore",
     "region": "southeast-asia",
-    "fetchedAt": "2026-11-30T20:53:52.015Z"
+    "fetchedAt": "2026-11-30T20:53:52.015Z",
+    "kind": "camera"
   },
   {
     "videoId": "MwcqP3ta6RI",
@@ -1784,8 +1800,9 @@
     ],
     "locationName": "Calgary, Alberta",
     "timezone": "America/Edmonton",
-    "region": "southeast-asia",
-    "fetchedAt": "2026-11-30T20:53:52.015Z"
+    "region": "canada",
+    "fetchedAt": "2026-11-30T20:53:52.015Z",
+    "kind": "camera"
   },
   {
     "videoId": "Dr5zebXpO-M",
@@ -1799,8 +1816,9 @@
     ],
     "locationName": "Bad Salzungen, Germany",
     "timezone": "Europe/Berlin",
-    "region": "southeast-asia",
-    "fetchedAt": "2026-11-30T20:53:52.015Z"
+    "region": "western-europe",
+    "fetchedAt": "2026-11-30T20:53:52.015Z",
+    "kind": "camera"
   },
   {
     "videoId": "ESNa1vdHcYY",
@@ -1814,27 +1832,13 @@
     ],
     "locationName": "Lourdes, France",
     "timezone": "Europe/Paris",
-    "region": "southeast-asia",
-    "fetchedAt": "2026-11-30T20:53:52.015Z"
-  },
-  {
-    "videoId": "q6qjQWJETVY",
-    "title": "Strawberry General Store LIVE Webcam | Highway 108 | Strawberry, CA | Sierra Nevada Mountains",
-    "channel": "Strawberry General Store",
-    "thumbnail": "https://i.ytimg.com/vi/q6qjQWJETVY/hqdefault.jpg",
-    "query": "webcam live",
-    "location": [
-      38.8,
-      -116.42
-    ],
-    "locationName": "Nevada, USA",
-    "timezone": "America/Los_Angeles",
-    "region": "southeast-asia",
-    "fetchedAt": "2026-11-30T20:53:52.015Z"
+    "region": "western-europe",
+    "fetchedAt": "2026-11-30T20:53:52.015Z",
+    "kind": "camera"
   },
   {
     "videoId": "f-wk15eTt3M",
-    "title": "🔴 LIVE 4K RailCam Savona | Italian Trains &amp; Freight | 24/7",
+    "title": "🔴 LIVE 4K RailCam Savona | Italian Trains & Freight | 24/7",
     "channel": "LiguriaLiveRail",
     "thumbnail": "https://i.ytimg.com/vi/f-wk15eTt3M/hqdefault.jpg",
     "query": "webcam live",
@@ -1844,38 +1848,9 @@
     ],
     "locationName": "Savona, Italy",
     "timezone": "Europe/Rome",
-    "region": "southeast-asia",
-    "fetchedAt": "2026-11-30T20:53:52.015Z"
-  },
-  {
-    "videoId": "AUHa40HhXbk",
-    "title": "🔴 LIVE: Macy&#39;s Thanksgiving Day Parade in New York City 2026 🦃 Giant Balloons &amp; Marching Bands",
-    "channel": " Festival Channel",
-    "thumbnail": "https://i.ytimg.com/vi/AUHa40HhXbk/hqdefault.jpg",
-    "query": "webcam live",
-    "location": [
-      40.7127281,
-      -74.0060152
-    ],
-    "locationName": "New York City",
-    "timezone": "America/New_York",
-    "region": "southeast-asia",
-    "fetchedAt": "2026-11-30T20:53:52.015Z"
-  },
-  {
-    "videoId": "RugYzs0uftE",
-    "title": "🔴 ARGENTINA LIVE 24/7 🌊 Villa Gesell, Pinamar, Comodoro &amp; Patagonia 🇦🇷 🌅 PASEOS Y TURISMO 🌅",
-    "channel": "Paseos y Turismo",
-    "thumbnail": "https://i.ytimg.com/vi/RugYzs0uftE/hqdefault.jpg",
-    "query": "câmera ao vivo Iguazú",
-    "location": [
-      -37.2556627,
-      -56.9679411
-    ],
-    "locationName": "Villa Gesell, Argentina",
-    "timezone": "America/Argentina/Buenos_Aires",
-    "region": "south-america",
-    "fetchedAt": "2026-11-30T20:53:53.773Z"
+    "region": "southern-europe",
+    "fetchedAt": "2026-11-30T20:53:52.015Z",
+    "kind": "camera"
   },
   {
     "videoId": "Tldo8RNCT-0",
@@ -1890,65 +1865,12 @@
     "locationName": "Ciudad del Este, Paraguay",
     "timezone": "America/Asuncion",
     "region": "south-america",
-    "fetchedAt": "2026-11-30T20:53:53.773Z"
-  },
-  {
-    "videoId": "crwxJBQKWj4",
-    "title": "Yaprak Dökümü Canlı Yayın",
-    "channel": "Yaprak Dökümü",
-    "thumbnail": "https://i.ytimg.com/vi/crwxJBQKWj4/hqdefault.jpg",
-    "query": "canlı kamera Istanbul",
-    "location": null,
-    "locationName": null,
-    "timezone": null,
-    "region": "middle-east",
-    "fetchedAt": "2026-11-30T06:45:06.241Z"
-  },
-  {
-    "videoId": "pqq5c6k70kk",
-    "title": "NTV Canlı Yayın - Full HD İzle",
-    "channel": "NTV",
-    "thumbnail": "https://i.ytimg.com/vi/pqq5c6k70kk/hqdefault.jpg",
-    "query": "canlı kamera Istanbul",
-    "location": [
-      41.01,
-      28.98
-    ],
-    "locationName": "Turkey",
-    "timezone": "Europe/Istanbul",
-    "region": "middle-east",
-    "fetchedAt": "2026-11-30T06:45:06.241Z"
-  },
-  {
-    "videoId": "MVjIaSmOs3g",
-    "title": "Taşacak Bu Deniz - Tüm Bölümler Canlı Yayın",
-    "channel": "Taşacak Bu Deniz",
-    "thumbnail": "https://i.ytimg.com/vi/MVjIaSmOs3g/hqdefault.jpg",
-    "query": "canlı kamera Istanbul",
-    "location": null,
-    "locationName": null,
-    "timezone": null,
-    "region": "middle-east",
-    "fetchedAt": "2026-11-30T06:45:06.242Z"
-  },
-  {
-    "videoId": "ykRVR5Vc2WU",
-    "title": "atv Canlı Yayın İzle 🔴 7/24 HD Kesintisiz (Yeni Bölümler ve Canlı Programlar)",
-    "channel": "atv",
-    "thumbnail": "https://i.ytimg.com/vi/ykRVR5Vc2WU/hqdefault.jpg",
-    "query": "canlı kamera Istanbul",
-    "location": [
-      41.006381,
-      28.9758715
-    ],
-    "locationName": "Istanbul, Turkey",
-    "timezone": "Europe/Istanbul",
-    "region": "middle-east",
-    "fetchedAt": "2026-11-30T06:45:06.242Z"
+    "fetchedAt": "2026-11-30T20:53:53.773Z",
+    "kind": "camera"
   },
   {
     "videoId": "g7XW362Q7Zo",
-    "title": "Huaraz Live Webcam 🇵🇪 | Huascarán &amp; Andes Mountains | Peru 24/7 | Lo-Fi Audio",
+    "title": "Huaraz Live Webcam 🇵🇪 | Huascarán & Andes Mountains | Peru 24/7 | Lo-Fi Audio",
     "channel": "webcamvibe",
     "thumbnail": "https://i.ytimg.com/vi/g7XW362Q7Zo/hqdefault.jpg",
     "query": "24/7 live cam Mexico City",
@@ -1958,23 +1880,9 @@
     ],
     "locationName": "Peru",
     "timezone": "America/Lima",
-    "region": "central-america-caribbean",
-    "fetchedAt": "2026-11-30T06:45:06.242Z"
-  },
-  {
-    "videoId": "LmDlOYJEWCw",
-    "title": "Ocho Rios Jamaica LIVE 24/7 🇯🇲 | St Ann Town Centre Street Cam",
-    "channel": "See Jamaica ",
-    "thumbnail": "https://i.ytimg.com/vi/LmDlOYJEWCw/hqdefault.jpg",
-    "query": "24/7 live cam Mexico City",
-    "location": [
-      18.41,
-      -77.1
-    ],
-    "locationName": "Ocho Rios, Jamaica",
-    "timezone": "America/Jamaica",
-    "region": "central-america-caribbean",
-    "fetchedAt": "2026-11-30T06:45:06.243Z"
+    "region": "south-america",
+    "fetchedAt": "2026-11-30T06:45:06.242Z",
+    "kind": "camera"
   },
   {
     "videoId": "gj6lXqFzzbQ",
@@ -1989,7 +1897,8 @@
     "locationName": "Ciudad de México, Mexico",
     "timezone": "America/Mexico_City",
     "region": "central-america-caribbean",
-    "fetchedAt": "2026-11-30T06:45:06.243Z"
+    "fetchedAt": "2026-11-30T06:45:06.243Z",
+    "kind": "camera"
   },
   {
     "videoId": "uDBYuEV4zjI",
@@ -2003,8 +1912,9 @@
     ],
     "locationName": "Heathrow Airport",
     "timezone": "Europe/London",
-    "region": "central-america-caribbean",
-    "fetchedAt": "2026-11-30T06:45:06.243Z"
+    "region": "western-europe",
+    "fetchedAt": "2026-11-30T06:45:06.243Z",
+    "kind": "camera"
   },
   {
     "videoId": "w6WsMTQw9ac",
@@ -2019,22 +1929,8 @@
     "locationName": "San Pedro Benito Juárez, Mexico",
     "timezone": "America/Mexico_City",
     "region": "central-america-caribbean",
-    "fetchedAt": "2026-11-30T06:45:06.243Z"
-  },
-  {
-    "videoId": "0IgjqQzibqE",
-    "title": "🔴 Venice Beach LIVE CAM 24/7 | Sunset🌅 &amp; Surf Vibes 🌊 | Boardwalk, Plaza &amp; Ocean View 4K",
-    "channel": "Venice Vive",
-    "thumbnail": "https://i.ytimg.com/vi/0IgjqQzibqE/hqdefault.jpg",
-    "query": "24/7 live cam Mexico City",
-    "location": [
-      33.99,
-      -118.47
-    ],
-    "locationName": "Venice Beach, California",
-    "timezone": "America/Los_Angeles",
-    "region": "central-america-caribbean",
-    "fetchedAt": "2026-11-30T06:45:06.243Z"
+    "fetchedAt": "2026-11-30T06:45:06.243Z",
+    "kind": "camera"
   },
   {
     "videoId": "-eoEzKqQQGw",
@@ -2049,7 +1945,8 @@
     "locationName": "Guadalajara, Jalisco",
     "timezone": "America/Mexico_City",
     "region": "central-america-caribbean",
-    "fetchedAt": "2026-11-30T06:45:06.243Z"
+    "fetchedAt": "2026-11-30T06:45:06.243Z",
+    "kind": "camera"
   },
   {
     "videoId": "Ozvr21XUhfY",
@@ -2064,7 +1961,8 @@
     "locationName": "Guerrero, Mexico",
     "timezone": "America/Mexico_City",
     "region": "central-america-caribbean",
-    "fetchedAt": "2026-11-30T06:45:06.243Z"
+    "fetchedAt": "2026-11-30T06:45:06.243Z",
+    "kind": "camera"
   },
   {
     "videoId": "5UGejGZX3UI",
@@ -2079,7 +1977,8 @@
     "locationName": "Jamaica",
     "timezone": "America/Jamaica",
     "region": "central-america-caribbean",
-    "fetchedAt": "2026-11-30T06:45:06.243Z"
+    "fetchedAt": "2026-11-30T06:45:06.243Z",
+    "kind": "camera"
   },
   {
     "videoId": "8c4M11yu5L4",
@@ -2094,7 +1993,8 @@
     "locationName": "Popocatépetl, Mexico",
     "timezone": "America/Mexico_City",
     "region": "central-america-caribbean",
-    "fetchedAt": "2026-11-30T06:45:06.244Z"
+    "fetchedAt": "2026-11-30T06:45:06.244Z",
+    "kind": "camera"
   },
   {
     "videoId": "cNW2nytVkfs",
@@ -2109,22 +2009,8 @@
     "locationName": "Fuego Volcano, Guatemala",
     "timezone": "America/Guatemala",
     "region": "central-america-caribbean",
-    "fetchedAt": "2026-11-30T06:45:06.244Z"
-  },
-  {
-    "videoId": "dbCVL1ul1QQ",
-    "title": "🟢 Downtown Kingston LIVE 24/7 – West Parade Jamaica Street View",
-    "channel": "See Jamaica ",
-    "thumbnail": "https://i.ytimg.com/vi/dbCVL1ul1QQ/hqdefault.jpg",
-    "query": "24/7 live cam Mexico City",
-    "location": [
-      18.01,
-      -76.8
-    ],
-    "locationName": "Kingston, Jamaica",
-    "timezone": "America/Jamaica",
-    "region": "central-america-caribbean",
-    "fetchedAt": "2026-11-30T06:45:06.244Z"
+    "fetchedAt": "2026-11-30T06:45:06.244Z",
+    "kind": "camera"
   },
   {
     "videoId": "-xzg3wujOVM",
@@ -2138,23 +2024,9 @@
     ],
     "locationName": "Paris, France",
     "timezone": "Europe/Paris",
-    "region": "central-america-caribbean",
-    "fetchedAt": "2026-11-30T06:45:06.244Z"
-  },
-  {
-    "videoId": "2MNsMmfdpx8",
-    "title": "🔴 LIVE | 9600 Atlantic Ave Margate NJ — North View | Atlantic City Skyline Cam",
-    "channel": "You Need LED",
-    "thumbnail": "https://i.ytimg.com/vi/2MNsMmfdpx8/hqdefault.jpg",
-    "query": "24/7 live cam Mexico City",
-    "location": [
-      39.3642852,
-      -74.4229351
-    ],
-    "locationName": "Atlantic City, New Jersey",
-    "timezone": "America/New_York",
-    "region": "central-america-caribbean",
-    "fetchedAt": "2026-11-30T06:45:06.244Z"
+    "region": "western-europe",
+    "fetchedAt": "2026-11-30T06:45:06.244Z",
+    "kind": "camera"
   },
   {
     "videoId": "xOGUzy6CMAg",
@@ -2168,53 +2040,9 @@
     ],
     "locationName": "Philippines",
     "timezone": "Asia/Manila",
-    "region": "central-america-caribbean",
-    "fetchedAt": "2026-11-30T06:45:06.244Z"
-  },
-  {
-    "videoId": "KzsNnyN8D_Q",
-    "title": "🔴LIVE 24/7 LAX Airport Action Runways 25L &amp; 25R | LIVE Plane Spotting with ATC!",
-    "channel": "AirlineVideosLive+",
-    "thumbnail": "https://i.ytimg.com/vi/KzsNnyN8D_Q/hqdefault.jpg",
-    "query": "24/7 live cam Mexico City",
-    "location": [
-      33.9421675,
-      -118.4213591
-    ],
-    "locationName": "LAX Airport",
-    "timezone": "America/Los_Angeles",
-    "region": "central-america-caribbean",
-    "fetchedAt": "2026-11-30T06:45:06.244Z"
-  },
-  {
-    "videoId": "n4I0d44oBEs",
-    "title": "🔴LIVE 24/7 LAX Airport Action Runways 24L &amp; 24R | LIVE Plane Spotting with ATC!",
-    "channel": "AirlineVideosLive+",
-    "thumbnail": "https://i.ytimg.com/vi/n4I0d44oBEs/hqdefault.jpg",
-    "query": "24/7 live cam Mexico City",
-    "location": [
-      33.9421675,
-      -118.4213591
-    ],
-    "locationName": "LAX Airport",
-    "timezone": "America/Los_Angeles",
-    "region": "central-america-caribbean",
-    "fetchedAt": "2026-11-30T06:45:06.244Z"
-  },
-  {
-    "videoId": "ShuBcJKNbl4",
-    "title": "🔴LIVE: 24/7 WEBCAMS around the world | FOX 10 Phoenix",
-    "channel": "FOX 10 Phoenix",
-    "thumbnail": "https://i.ytimg.com/vi/ShuBcJKNbl4/hqdefault.jpg",
-    "query": "24/7 live cam Mexico City",
-    "location": [
-      33.4484367,
-      -112.074141
-    ],
-    "locationName": "Phoenix, Arizona",
-    "timezone": "America/Phoenix",
-    "region": "central-america-caribbean",
-    "fetchedAt": "2026-11-30T06:45:06.244Z"
+    "region": "southeast-asia",
+    "fetchedAt": "2026-11-30T06:45:06.244Z",
+    "kind": "camera"
   },
   {
     "videoId": "a1mcaV3Sf9U",
@@ -2228,23 +2056,9 @@
     ],
     "locationName": "Venice, Italy",
     "timezone": "Europe/Rome",
-    "region": "central-america-caribbean",
-    "fetchedAt": "2026-11-30T06:45:06.244Z"
-  },
-  {
-    "videoId": "SDK_m1_BVJ4",
-    "title": "Houston, Texas | 24/7 Live City Camera",
-    "channel": "ABC13 Houston",
-    "thumbnail": "https://i.ytimg.com/vi/SDK_m1_BVJ4/hqdefault.jpg",
-    "query": "24/7 live cam Mexico City",
-    "location": [
-      29.7589382,
-      -95.3676974
-    ],
-    "locationName": "Houston, Texas",
-    "timezone": "America/Chicago",
-    "region": "central-america-caribbean",
-    "fetchedAt": "2026-11-30T06:45:06.244Z"
+    "region": "southern-europe",
+    "fetchedAt": "2026-11-30T06:45:06.244Z",
+    "kind": "camera"
   },
   {
     "videoId": "vk5BHoDxXf0",
@@ -2259,22 +2073,8 @@
     "locationName": "Seoul, South Korea",
     "timezone": "Asia/Seoul",
     "region": "korea",
-    "fetchedAt": "2026-11-30T06:45:06.244Z"
-  },
-  {
-    "videoId": "_k-5U7IeK8g",
-    "title": "Tokyo Live Camera 東京ライブカメラ Tokyo Bay 4K with Lofi and soft Jazz BGM in 4K UHD",
-    "channel": "Tokyo Views LIVE",
-    "thumbnail": "https://i.ytimg.com/vi/_k-5U7IeK8g/hqdefault.jpg",
-    "query": "라이브 캠 한강",
-    "location": [
-      35.4700117,
-      139.8477024
-    ],
-    "locationName": "Tokyo Bay, Japan",
-    "timezone": "Asia/Tokyo",
-    "region": "korea",
-    "fetchedAt": "2026-11-30T06:45:06.244Z"
+    "fetchedAt": "2026-11-30T06:45:06.244Z",
+    "kind": "camera"
   },
   {
     "videoId": "jF8-FvIj4-E",
@@ -2289,7 +2089,8 @@
     "locationName": "Seoul, South Korea",
     "timezone": "Asia/Seoul",
     "region": "korea",
-    "fetchedAt": "2026-11-30T06:45:06.244Z"
+    "fetchedAt": "2026-11-30T06:45:06.244Z",
+    "kind": "camera"
   },
   {
     "videoId": "pdOv8BFAI4Q",
@@ -2304,7 +2105,8 @@
     "locationName": "Seoul, South Korea",
     "timezone": "Asia/Seoul",
     "region": "korea",
-    "fetchedAt": "2026-11-30T06:45:06.244Z"
+    "fetchedAt": "2026-11-30T06:45:06.244Z",
+    "kind": "camera"
   },
   {
     "videoId": "5gVrWGRZo9s",
@@ -2319,7 +2121,8 @@
     "locationName": "Seoul, South Korea",
     "timezone": "Asia/Seoul",
     "region": "korea",
-    "fetchedAt": "2026-11-30T06:45:06.244Z"
+    "fetchedAt": "2026-11-30T06:45:06.244Z",
+    "kind": "camera"
   },
   {
     "videoId": "ZL1SUWuFxKQ",
@@ -2334,11 +2137,12 @@
     "locationName": "Seoul, South Korea",
     "timezone": "Asia/Seoul",
     "region": "korea",
-    "fetchedAt": "2026-11-30T06:45:06.244Z"
+    "fetchedAt": "2026-11-30T06:45:06.244Z",
+    "kind": "camera"
   },
   {
     "videoId": "IcTMxC_k57A",
-    "title": "서울실시간 경복궁 Live Cam I &quot;Gyeongbokgung&quot;, Seoul, Korea I 광화문 궁 けいふくきゅう 景福宫 서울관광 首爾風景 한국",
+    "title": "서울실시간 경복궁 Live Cam I \"Gyeongbokgung\", Seoul, Korea I 광화문 궁 けいふくきゅう 景福宫 서울관광 首爾風景 한국",
     "channel": "GiGAeyes Live TV",
     "thumbnail": "https://i.ytimg.com/vi/IcTMxC_k57A/hqdefault.jpg",
     "query": "라이브 캠 한강",
@@ -2349,11 +2153,12 @@
     "locationName": "Seoul, South Korea",
     "timezone": "Asia/Seoul",
     "region": "korea",
-    "fetchedAt": "2026-11-30T06:45:06.244Z"
+    "fetchedAt": "2026-11-30T06:45:06.244Z",
+    "kind": "camera"
   },
   {
     "videoId": "C3hW1VrwmNc",
-    "title": "서울실시간 서울역광장 Live Cam I &quot;Seoul Station Plaza&quot;. Seoul,Korea I 서울역 서울여행 서울광장 서울시 SeoulStation ソウル駅広場",
+    "title": "서울실시간 서울역광장 Live Cam I \"Seoul Station Plaza\". Seoul,Korea I 서울역 서울여행 서울광장 서울시 SeoulStation ソウル駅広場",
     "channel": "GiGAeyes Live TV",
     "thumbnail": "https://i.ytimg.com/vi/C3hW1VrwmNc/hqdefault.jpg",
     "query": "라이브 캠 한강",
@@ -2364,7 +2169,8 @@
     "locationName": "Seoul, South Korea",
     "timezone": "Asia/Seoul",
     "region": "korea",
-    "fetchedAt": "2026-11-30T06:45:06.244Z"
+    "fetchedAt": "2026-11-30T06:45:06.244Z",
+    "kind": "camera"
   },
   {
     "videoId": "WLA4lAk7Qps",
@@ -2379,11 +2185,12 @@
     "locationName": "Seoul, South Korea",
     "timezone": "Asia/Seoul",
     "region": "korea",
-    "fetchedAt": "2026-11-30T06:45:06.244Z"
+    "fetchedAt": "2026-11-30T06:45:06.244Z",
+    "kind": "camera"
   },
   {
     "videoId": "GRwcf4_ZDYo",
-    "title": "서울실시간 롯데월드라이브 Live Cam I &quot;Lotte World&quot;, Seoul,Korea I 서울라이브 乐天世界 ロッテワールド롯데월드실시간 롯데월드혼잡도 SeoulLive",
+    "title": "서울실시간 롯데월드라이브 Live Cam I \"Lotte World\", Seoul,Korea I 서울라이브 乐天世界 ロッテワールド롯데월드실시간 롯데월드혼잡도 SeoulLive",
     "channel": "GiGAeyes Live TV",
     "thumbnail": "https://i.ytimg.com/vi/GRwcf4_ZDYo/hqdefault.jpg",
     "query": "라이브 캠 한강",
@@ -2394,7 +2201,8 @@
     "locationName": "Seoul, South Korea",
     "timezone": "Asia/Seoul",
     "region": "korea",
-    "fetchedAt": "2026-11-30T06:45:06.244Z"
+    "fetchedAt": "2026-11-30T06:45:06.244Z",
+    "kind": "camera"
   },
   {
     "videoId": "hmfdv3N0u3w",
@@ -2409,37 +2217,8 @@
     "locationName": "Seoul, South Korea",
     "timezone": "Asia/Seoul",
     "region": "korea",
-    "fetchedAt": "2026-11-30T06:45:06.244Z"
-  },
-  {
-    "videoId": "yl11N0NuHVQ",
-    "title": "🔴 South Korea Now (24/7 Live Cameras)",
-    "channel": "Earth Now",
-    "thumbnail": "https://i.ytimg.com/vi/yl11N0NuHVQ/hqdefault.jpg",
-    "query": "라이브 캠 한강",
-    "location": [
-      36.638392,
-      127.6961188
-    ],
-    "locationName": "South Korea",
-    "timezone": "Asia/Seoul",
-    "region": "korea",
-    "fetchedAt": "2026-11-30T06:45:06.244Z"
-  },
-  {
-    "videoId": "OCfFNf1oUFo",
-    "title": "서울실시간 한강라이브 잠실대교 Live Cam I &quot;Jamsil Bridge&quot; Seoul,korea I SeoulHanGangLive ソウル漢江ライブ 首尔汉江现场演出",
-    "channel": "GiGAeyes Live TV",
-    "thumbnail": "https://i.ytimg.com/vi/OCfFNf1oUFo/hqdefault.jpg",
-    "query": "라이브 캠 한강",
-    "location": [
-      37.57,
-      126.98
-    ],
-    "locationName": "Seoul, South Korea",
-    "timezone": "Asia/Seoul",
-    "region": "korea",
-    "fetchedAt": "2026-11-30T06:45:06.244Z"
+    "fetchedAt": "2026-11-30T06:45:06.244Z",
+    "kind": "camera"
   },
   {
     "videoId": "7iAc4OkRt9k",
@@ -2454,7 +2233,8 @@
     "locationName": "Nowon, South Korea",
     "timezone": "Asia/Seoul",
     "region": "korea",
-    "fetchedAt": "2026-11-30T06:45:06.244Z"
+    "fetchedAt": "2026-11-30T06:45:06.244Z",
+    "kind": "camera"
   },
   {
     "videoId": "CDnTKG6WJLc",
@@ -2469,7 +2249,8 @@
     "locationName": "Seoul, South Korea",
     "timezone": "Asia/Seoul",
     "region": "korea",
-    "fetchedAt": "2026-11-30T06:45:06.244Z"
+    "fetchedAt": "2026-11-30T06:45:06.244Z",
+    "kind": "camera"
   },
   {
     "videoId": "EVAoAj_lYIE",
@@ -2484,26 +2265,12 @@
     "locationName": "Seoul, South Korea",
     "timezone": "Asia/Seoul",
     "region": "korea",
-    "fetchedAt": "2026-11-30T06:45:06.244Z"
-  },
-  {
-    "videoId": "lP5KdVSEplk",
-    "title": "[실시간] 서울 한강 라이브 | 취침_명상_공부 음악_432Hz | 24시간 방송Seoul Live Cam 24/7 Han River| Real-time Korea Skyline",
-    "channel": "서울 한강 라이브 / Seoul Hangang Live",
-    "thumbnail": "https://i.ytimg.com/vi/lP5KdVSEplk/hqdefault.jpg",
-    "query": "라이브 캠 한강",
-    "location": [
-      37.57,
-      126.98
-    ],
-    "locationName": "Seoul, South Korea",
-    "timezone": "Asia/Seoul",
-    "region": "korea",
-    "fetchedAt": "2026-11-30T06:45:06.244Z"
+    "fetchedAt": "2026-11-30T06:45:06.244Z",
+    "kind": "camera"
   },
   {
     "videoId": "Hr3wOOZSaeg",
-    "title": "서울실시간 한강라이브 서강대교 Live Cam I &quot;SeogangBridge&quot;,Seoul,Korea I SeoulHanGangLive ソウル漢江ライブ 首尔汉江现场演出 한강라이브",
+    "title": "서울실시간 한강라이브 서강대교 Live Cam I \"SeogangBridge\",Seoul,Korea I SeoulHanGangLive ソウル漢江ライブ 首尔汉江现场演出 한강라이브",
     "channel": "GiGAeyesliveTV City View",
     "thumbnail": "https://i.ytimg.com/vi/Hr3wOOZSaeg/hqdefault.jpg",
     "query": "라이브 캠 한강",
@@ -2514,11 +2281,12 @@
     "locationName": "Seoul, South Korea",
     "timezone": "Asia/Seoul",
     "region": "korea",
-    "fetchedAt": "2026-11-30T06:45:06.244Z"
+    "fetchedAt": "2026-11-30T06:45:06.244Z",
+    "kind": "camera"
   },
   {
     "videoId": "65hq2MWLSzs",
-    "title": "Seoul, Korea Live Cam 🇰🇷 Han River &amp; Jamsil Bridge | 서울 한강 잠실대교 라이브",
+    "title": "Seoul, Korea Live Cam 🇰🇷 Han River & Jamsil Bridge | 서울 한강 잠실대교 라이브",
     "channel": "Seoul_Viewfinder",
     "thumbnail": "https://i.ytimg.com/vi/65hq2MWLSzs/hqdefault.jpg",
     "query": "라이브 캠 한강",
@@ -2529,11 +2297,12 @@
     "locationName": "Seoul, South Korea",
     "timezone": "Asia/Seoul",
     "region": "korea",
-    "fetchedAt": "2026-11-30T06:45:06.244Z"
+    "fetchedAt": "2026-11-30T06:45:06.244Z",
+    "kind": "camera"
   },
   {
     "videoId": "jkFpM0Hxxos",
-    "title": "분당실시간 분당KT사옥뷰 라이브 Live Cam I &quot;KT office building&quot;, Bundang,Korea I 분당KT사옥 성남시 분당 탄천 한강 탄천라이브",
+    "title": "분당실시간 분당KT사옥뷰 라이브 Live Cam I \"KT office building\", Bundang,Korea I 분당KT사옥 성남시 분당 탄천 한강 탄천라이브",
     "channel": "GiGAeyesliveTV City View",
     "thumbnail": "https://i.ytimg.com/vi/jkFpM0Hxxos/hqdefault.jpg",
     "query": "라이브 캠 한강",
@@ -2544,11 +2313,12 @@
     "locationName": "Korea",
     "timezone": "Asia/Seoul",
     "region": "korea",
-    "fetchedAt": "2026-11-30T06:45:06.244Z"
+    "fetchedAt": "2026-11-30T06:45:06.244Z",
+    "kind": "camera"
   },
   {
     "videoId": "rxyNjFKwzJA",
-    "title": "🔴🚢 Vancouver LIVE Cam | Cruise Ship LiveStream 24/7 | City Views &amp; Canada Place | Alaska Season 2027",
+    "title": "🔴🚢 Vancouver LIVE Cam | Cruise Ship LiveStream 24/7 | City Views & Canada Place | Alaska Season 2027",
     "channel": "Vancouver City Views",
     "thumbnail": "https://i.ytimg.com/vi/rxyNjFKwzJA/hqdefault.jpg",
     "query": "直播 攝影機 storm",
@@ -2558,38 +2328,9 @@
     ],
     "locationName": "Vancouver, Canada",
     "timezone": "America/Vancouver",
-    "region": "greater-china",
-    "fetchedAt": "2026-11-30T06:45:06.246Z"
-  },
-  {
-    "videoId": "sgJ14rQRUgQ",
-    "title": "🔴 LIVE Severe Weather Coverage - Live Storm Chasers And Tornado Warnings...",
-    "channel": "More Max Velocity",
-    "thumbnail": "https://i.ytimg.com/vi/sgJ14rQRUgQ/hqdefault.jpg",
-    "query": "直播 攝影機 storm",
-    "location": [
-      38.9,
-      -77.04
-    ],
-    "locationName": "United States",
-    "timezone": "America/New_York",
-    "region": "greater-china",
-    "fetchedAt": "2026-11-30T06:45:06.246Z"
-  },
-  {
-    "videoId": "B4-L2nfGcuE",
-    "title": "Big Bear Bald Eagle Live Nest - Cam 1",
-    "channel": "FOBBV CAM",
-    "thumbnail": "https://i.ytimg.com/vi/B4-L2nfGcuE/hqdefault.jpg",
-    "query": "直播 攝影機 storm",
-    "location": [
-      34.24,
-      -116.91
-    ],
-    "locationName": "Big Bear, California",
-    "timezone": "America/Los_Angeles",
-    "region": "greater-china",
-    "fetchedAt": "2026-11-30T06:45:06.246Z"
+    "region": "canada",
+    "fetchedAt": "2026-11-30T06:45:06.246Z",
+    "kind": "camera"
   },
   {
     "videoId": "pIaqtdmfbZ4",
@@ -2603,8 +2344,9 @@
     ],
     "locationName": "Brisbane",
     "timezone": "Australia/Brisbane",
-    "region": "greater-china",
-    "fetchedAt": "2026-11-30T06:45:06.246Z"
+    "region": "oceania",
+    "fetchedAt": "2026-11-30T06:45:06.246Z",
+    "kind": "camera"
   },
   {
     "videoId": "5uZa3-RMFos",
@@ -2618,54 +2360,13 @@
     ],
     "locationName": "Sydney, Australia",
     "timezone": "Australia/Sydney",
-    "region": "greater-china",
-    "fetchedAt": "2026-11-30T06:45:06.246Z"
-  },
-  {
-    "videoId": "u5QMdp0rO6o",
-    "title": "24/7 Intense Night Winter Storm Ambience to Sleep Better 🏔️ Howling Blizzard Sounds &amp; Blowing Snow",
-    "channel": "DOVADO",
-    "thumbnail": "https://i.ytimg.com/vi/u5QMdp0rO6o/hqdefault.jpg",
-    "query": "直播 攝影機 storm",
-    "location": null,
-    "locationName": null,
-    "timezone": null,
-    "region": "greater-china",
-    "fetchedAt": "2026-11-30T06:45:06.247Z"
-  },
-  {
-    "videoId": "Gb4b8TT94XQ",
-    "title": "🔴 Snow Storm Walk in OSLO, Norway Winter 🔴 SLOW TV CITY SOUND PRE-RECORDED",
-    "channel": "Oslo Walks 🇳🇴",
-    "thumbnail": "https://i.ytimg.com/vi/Gb4b8TT94XQ/hqdefault.jpg",
-    "query": "直播 攝影機 storm",
-    "location": [
-      59.91,
-      10.75
-    ],
-    "locationName": "Norway",
-    "timezone": "Europe/Berlin",
-    "region": "greater-china",
-    "fetchedAt": "2026-11-30T06:45:06.247Z"
-  },
-  {
-    "videoId": "CXYr04BWvmc",
-    "title": "San Francisco-Oakland Bay Bridge Live Camera | 24/7 Stream",
-    "channel": "ABC7 News Bay Area",
-    "thumbnail": "https://i.ytimg.com/vi/CXYr04BWvmc/hqdefault.jpg",
-    "query": "直播 攝影機 storm",
-    "location": [
-      37.77,
-      -122.42
-    ],
-    "locationName": "San Francisco, USA",
-    "timezone": "America/Los_Angeles",
-    "region": "greater-china",
-    "fetchedAt": "2026-11-30T06:45:06.247Z"
+    "region": "oceania",
+    "fetchedAt": "2026-11-30T06:45:06.246Z",
+    "kind": "camera"
   },
   {
     "videoId": "wfhQTU0HrpY",
-    "title": "Live Cam: Lake-Effect Snow &amp; Sunset | Lake Ontario (Hart Hall) | SUNY Oswego",
+    "title": "Live Cam: Lake-Effect Snow & Sunset | Lake Ontario (Hart Hall) | SUNY Oswego",
     "channel": "SUNY Oswego Live Cam — Lake Ontario (Hart Hall)",
     "thumbnail": "https://i.ytimg.com/vi/wfhQTU0HrpY/hqdefault.jpg",
     "query": "直播 攝影機 storm",
@@ -2675,53 +2376,9 @@
     ],
     "locationName": "Ontario",
     "timezone": "America/Toronto",
-    "region": "greater-china",
-    "fetchedAt": "2026-11-30T06:45:06.247Z"
-  },
-  {
-    "videoId": "x1oYMViJhQ8",
-    "title": "Hollister, MO - Live Weather Camera | Sponsored by Branson Globe",
-    "channel": "The Ozarks Weather Network",
-    "thumbnail": "https://i.ytimg.com/vi/x1oYMViJhQ8/hqdefault.jpg",
-    "query": "直播 攝影機 storm",
-    "location": [
-      36.5,
-      -93
-    ],
-    "locationName": "Ozarks, Missouri",
-    "timezone": "America/Chicago",
-    "region": "greater-china",
-    "fetchedAt": "2026-11-30T06:45:06.247Z"
-  },
-  {
-    "videoId": "J7ZrIDvqlic",
-    "title": "LIVE Brooks Falls - Katmai National Park, Alaska 2026 | explore.org",
-    "channel": "Explore Live Nature Cams",
-    "thumbnail": "https://i.ytimg.com/vi/J7ZrIDvqlic/hqdefault.jpg",
-    "query": "直播 攝影機 storm",
-    "location": [
-      58.5549806,
-      -155.7915925
-    ],
-    "locationName": "Brooks Falls, Alaska",
-    "timezone": "America/Anchorage",
-    "region": "greater-china",
-    "fetchedAt": "2026-11-30T06:45:06.247Z"
-  },
-  {
-    "videoId": "VXMe-WsgZFs",
-    "title": "Bensweather.com San Bernardino Mtns LIVE Webcam",
-    "channel": "Benny",
-    "thumbnail": "https://i.ytimg.com/vi/VXMe-WsgZFs/hqdefault.jpg",
-    "query": "直播 攝影機 storm",
-    "location": [
-      34.8253019,
-      -116.0833144
-    ],
-    "locationName": "San Bernardino, California",
-    "timezone": "America/Los_Angeles",
-    "region": "greater-china",
-    "fetchedAt": "2026-11-30T06:45:06.247Z"
+    "region": "canada",
+    "fetchedAt": "2026-11-30T06:45:06.247Z",
+    "kind": "camera"
   },
   {
     "videoId": "MYeOK93smBw",
@@ -2735,38 +2392,9 @@
     ],
     "locationName": "Cresswell",
     "timezone": "Europe/London",
-    "region": "greater-china",
-    "fetchedAt": "2026-11-30T06:45:06.247Z"
-  },
-  {
-    "videoId": "n0dXgNnK8Vg",
-    "title": "Jasper, AR - Live Weather Camera - Sponsored by Reynolds Media - Internet Services",
-    "channel": "The Ozarks Weather Network",
-    "thumbnail": "https://i.ytimg.com/vi/n0dXgNnK8Vg/hqdefault.jpg",
-    "query": "直播 攝影機 storm",
-    "location": [
-      36.5,
-      -93
-    ],
-    "locationName": "Ozarks, Missouri",
-    "timezone": "America/Chicago",
-    "region": "greater-china",
-    "fetchedAt": "2026-11-30T06:45:06.247Z"
-  },
-  {
-    "videoId": "WG7yeDCqjmY",
-    "title": "🔴 Europe Weather Radar LIVE | Strong Storm Cell · Lo-Fi | STORMTAPE",
-    "channel": "Stormtape 🌪️🎧",
-    "thumbnail": "https://i.ytimg.com/vi/WG7yeDCqjmY/hqdefault.jpg",
-    "query": "直播 攝影機 storm",
-    "location": [
-      51,
-      10
-    ],
-    "locationName": "Europe",
-    "timezone": "Europe/Berlin",
-    "region": "greater-china",
-    "fetchedAt": "2026-11-30T06:45:06.247Z"
+    "region": "western-europe",
+    "fetchedAt": "2026-11-30T06:45:06.247Z",
+    "kind": "camera"
   },
   {
     "videoId": "-MzTvvHfyoQ",
@@ -2780,38 +2408,9 @@
     ],
     "locationName": "Isle of Wight, England",
     "timezone": "Europe/London",
-    "region": "greater-china",
-    "fetchedAt": "2026-11-30T06:45:06.247Z"
-  },
-  {
-    "videoId": "ybYFXd87bFI",
-    "title": "Harrison, AR - Live Weather Camera | Sponsored by Estes Ace Hardware",
-    "channel": "The Ozarks Weather Network",
-    "thumbnail": "https://i.ytimg.com/vi/ybYFXd87bFI/hqdefault.jpg",
-    "query": "直播 攝影機 storm",
-    "location": [
-      36.2297936,
-      -93.1076765
-    ],
-    "locationName": "Harrison, Arkansas",
-    "timezone": "America/Chicago",
-    "region": "greater-china",
-    "fetchedAt": "2026-11-30T06:45:06.247Z"
-  },
-  {
-    "videoId": "Bf7ewHyVP5I",
-    "title": "LIVE: Lake Champlain Webcam in 4K | Port Henry, NY | Bridgeview Harbour Marina",
-    "channel": "Bridgeview Harbour Marina",
-    "thumbnail": "https://i.ytimg.com/vi/Bf7ewHyVP5I/hqdefault.jpg",
-    "query": "直播 攝影機 storm",
-    "location": [
-      44.3214254,
-      -73.319416
-    ],
-    "locationName": "Lake Champlain, Vermont",
-    "timezone": "America/New_York",
-    "region": "greater-china",
-    "fetchedAt": "2026-11-30T06:45:06.247Z"
+    "region": "western-europe",
+    "fetchedAt": "2026-11-30T06:45:06.247Z",
+    "kind": "camera"
   },
   {
     "videoId": "77akujLn4k8",
@@ -2826,7 +2425,8 @@
     "locationName": "Jerusalem, Israel",
     "timezone": "Asia/Jerusalem",
     "region": "middle-east",
-    "fetchedAt": "2026-11-30T06:45:06.252Z"
+    "fetchedAt": "2026-11-30T06:45:06.252Z",
+    "kind": "camera"
   },
   {
     "videoId": "WC3CkcTYCYY",
@@ -2840,8 +2440,9 @@
     ],
     "locationName": "Transylvania, Romania",
     "timezone": "Europe/Bucharest",
-    "region": "middle-east",
-    "fetchedAt": "2026-11-30T06:45:06.252Z"
+    "region": "eastern-europe",
+    "fetchedAt": "2026-11-30T06:45:06.252Z",
+    "kind": "camera"
   },
   {
     "videoId": "3UMZ2AFhYnc",
@@ -2855,8 +2456,9 @@
     ],
     "locationName": "Lapland",
     "timezone": "Europe/Helsinki",
-    "region": "eastern-europe",
-    "fetchedAt": "2026-11-29T23:46:34.163Z"
+    "region": "nordic",
+    "fetchedAt": "2026-11-29T23:46:34.163Z",
+    "kind": "camera"
   },
   {
     "videoId": "E6U2YtS_dJY",
@@ -2870,8 +2472,9 @@
     ],
     "locationName": "Sweden",
     "timezone": "Europe/Berlin",
-    "region": "eastern-europe",
-    "fetchedAt": "2026-11-29T23:46:34.163Z"
+    "region": "nordic",
+    "fetchedAt": "2026-11-29T23:46:34.163Z",
+    "kind": "camera"
   },
   {
     "videoId": "gfJ4wIhnULQ",
@@ -2885,8 +2488,9 @@
     ],
     "locationName": "Nelson/Tasman",
     "timezone": "Pacific/Auckland",
-    "region": "eastern-europe",
-    "fetchedAt": "2026-11-29T23:46:34.164Z"
+    "region": "oceania",
+    "fetchedAt": "2026-11-29T23:46:34.164Z",
+    "kind": "camera"
   },
   {
     "videoId": "exshoGpNXZk",
@@ -2900,12 +2504,13 @@
     ],
     "locationName": "Reykjavík, Iceland",
     "timezone": "Africa/Abidjan",
-    "region": "eastern-europe",
-    "fetchedAt": "2026-11-29T23:46:34.164Z"
+    "region": "nordic",
+    "fetchedAt": "2026-11-29T23:46:34.164Z",
+    "kind": "camera"
   },
   {
     "videoId": "HuCjMGI8fKg",
-    "title": "LIVE 24/7 Northern Lights &amp; Sky Cam | Lapland Finland Webcam | Aurora Borealis from Posio",
+    "title": "LIVE 24/7 Northern Lights & Sky Cam | Lapland Finland Webcam | Aurora Borealis from Posio",
     "channel": "Hotel Lapin Satu",
     "thumbnail": "https://i.ytimg.com/vi/HuCjMGI8fKg/hqdefault.jpg",
     "query": "kamera na żywo aurora",
@@ -2915,8 +2520,9 @@
     ],
     "locationName": "Finland",
     "timezone": "Europe/Helsinki",
-    "region": "eastern-europe",
-    "fetchedAt": "2026-11-29T23:46:34.164Z"
+    "region": "nordic",
+    "fetchedAt": "2026-11-29T23:46:34.164Z",
+    "kind": "camera"
   },
   {
     "videoId": "wT8Zhh9MBEE",
@@ -2930,38 +2536,9 @@
     ],
     "locationName": "Rovaniemi, Finland",
     "timezone": "Europe/Helsinki",
-    "region": "eastern-europe",
-    "fetchedAt": "2026-11-29T23:46:34.164Z"
-  },
-  {
-    "videoId": "TAkk2B9GOmc",
-    "title": "ISS Live 24/7: NASA Earth &amp; Space Station Tracker – Orbit, Aurora, Weather",
-    "channel": "Tripwebcam",
-    "thumbnail": "https://i.ytimg.com/vi/TAkk2B9GOmc/hqdefault.jpg",
-    "query": "kamera na żywo aurora",
-    "location": [
-      39.7405111,
-      -104.830994
-    ],
-    "locationName": "Aurora, Colorado",
-    "timezone": "America/Denver",
-    "region": "eastern-europe",
-    "fetchedAt": "2026-11-29T23:46:34.164Z"
-  },
-  {
-    "videoId": "lzHbycN2CmY",
-    "title": "Stars, Aurora, Meteors LIVE Cam from Mt Katahdin from MAINE US - CAM 2",
-    "channel": "Boston and Maine Live",
-    "thumbnail": "https://i.ytimg.com/vi/lzHbycN2CmY/hqdefault.jpg",
-    "query": "kamera na żywo aurora",
-    "location": [
-      45.9,
-      -68.91
-    ],
-    "locationName": "Mt Katahdin, Maine",
-    "timezone": "America/New_York",
-    "region": "eastern-europe",
-    "fetchedAt": "2026-11-29T23:46:34.164Z"
+    "region": "nordic",
+    "fetchedAt": "2026-11-29T23:46:34.164Z",
+    "kind": "camera"
   },
   {
     "videoId": "jc3NRsILvr4",
@@ -2975,7 +2552,8 @@
     ],
     "locationName": "Russia",
     "timezone": "Europe/Moscow",
-    "region": "eastern-europe",
-    "fetchedAt": "2026-11-29T23:46:34.164Z"
+    "region": "russia-central-asia",
+    "fetchedAt": "2026-11-29T23:46:34.164Z",
+    "kind": "camera"
   }
 ]
