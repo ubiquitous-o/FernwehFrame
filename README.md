@@ -12,8 +12,10 @@ Based on [Fernweh](https://github.com/ubiquitous-o/Fernweh) — the video discov
 
 ```
 [GitHub Actions cron (every 2 hours)]
-  → YouTube Data API v3 search
+  → YouTube Data API v3 search (per-region local-language queries)
+  → title blocklist → Gemini check: single-place live camera? (drops compilations / non-camera streams)
   → location resolution (dictionary → Gemini → Nominatim)
+  → per-region cap (by where the camera actually is) + per-channel cap
   → public/videos.json → git push
 
 [Browser (kiosk, fullscreen behind the frame)]
@@ -94,7 +96,7 @@ The layout — including the postcard size — is saved to `localStorage` and su
 1. Go to your repo's **Settings > Secrets and variables > Actions**
 2. Add secrets:
    - `YOUTUBE_API_KEY` = your YouTube API key
-   - `GEMINI_API_KEY` = your Gemini API key (optional — falls back to dictionary-only matching)
+   - `GEMINI_API_KEY` = your Gemini API key (optional — without it, streams are filtered by the title blocklist only and locations fall back to dictionary matching)
 3. Go to **Settings > Pages** and set source to the `main` branch
 4. Go to **Actions** and manually trigger "Fetch Live Videos" to seed initial data
 

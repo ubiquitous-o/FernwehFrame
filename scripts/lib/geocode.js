@@ -4,7 +4,7 @@ import { writeFileSync, readFileSync, existsSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import {
-  LOCATION_COORDS, LOCATION_LABELS, LOCATION_BLOCKLIST, buildDictCache,
+  LOCATION_COORDS, LOCATION_LABELS, LOCATION_QUALIFIERS, isBlockedLocationKey, buildDictCache,
 } from './locations.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -20,17 +20,22 @@ try {
   geocache = {};
 }
 
-// geocache のエントリを辞書マッチにも活用（Gemini呼び出し削減）
+// geocache のエントリを辞書マッチにも活用（Geminiが使えないときの控え）。
+// 「City, Region, Country」の先頭だけを語として登録し、残りは「いっしょに書かれているべき語」
+// として覚える（locations.js の LOCATION_QUALIFIERS）
 export function integrateGeocacheIntoDict() {
   for (const [name, coords] of Object.entries(geocache)) {
     if (!coords) continue;
-    const commaIdx = name.indexOf(',');
-    const dictKey = commaIdx > 0 ? name.substring(0, commaIdx).trim() : name.trim();
+    const parts = name.split(',').map((p) => p.trim()).filter(Boolean);
+    const dictKey = parts[0] || '';
+    const qualifiers = parts.slice(1).filter((q) => q.length >= 2);
     if (dictKey.length < 3) continue;
-    if (LOCATION_BLOCKLIST.has(dictKey)) continue;
+    if (isBlockedLocationKey(dictKey)) continue;
+    if (qualifiers.some((q) => q.toLowerCase() === 'unknown')) continue;
     if (LOCATION_COORDS[dictKey]) continue;
     LOCATION_COORDS[dictKey] = coords;
     LOCATION_LABELS[dictKey] = name;
+    if (qualifiers.length > 0) LOCATION_QUALIFIERS[dictKey] = qualifiers;
   }
   buildDictCache();
 }
