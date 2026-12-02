@@ -4,12 +4,20 @@
 
 const PLAYBACK_TIMEOUT = 12000; // モバイル/低速回線で正常動画を巻き込まない程度に余裕
 
+const STATE_NAMES = {
+  '-1': 'unstarted', 0: 'ended', 1: 'PLAYING', 2: 'paused', 3: 'buffering', 5: 'cued',
+};
+
 // スロット要素に新規 YT.Player を作る。PLAYING に遷移したら player を resolve。
 // 失敗・タイムアウト時は内部で破棄してから reject。
-export function createPlayer(slotEl, videoId) {
+// onEvent(name, ms) は診断用: 決着するまでの経過（ready / 状態遷移 / TIMEOUT / ERROR）を
+// 生成開始からの経過msつきで通知する（Dキーのデバッグ表示が使う）
+export function createPlayer(slotEl, videoId, onEvent = () => {}) {
   return new Promise((resolve, reject) => {
     let settled = false;
     let player = null;
+    const t0 = performance.now();
+    const emit = (name) => onEvent(name, performance.now() - t0);
 
     const cleanup = () => {
       destroyPlayer(player, slotEl);
@@ -19,6 +27,7 @@ export function createPlayer(slotEl, videoId) {
     const timeoutId = setTimeout(() => {
       if (!settled) {
         settled = true;
+        emit('TIMEOUT');
         console.warn(`Playback timeout: ${videoId}`);
         cleanup();
         reject(new Error('Playback timeout'));
@@ -51,11 +60,13 @@ export function createPlayer(slotEl, videoId) {
       },
       events: {
         onReady: (e) => {
+          if (!settled) emit('ready');
           e.target.mute();
           e.target.playVideo();
         },
         onStateChange: (e) => {
           // UNSTARTED=-1, ENDED=0, PLAYING=1, PAUSED=2, BUFFERING=3, CUED=5
+          if (!settled) emit(STATE_NAMES[e.data] || `state ${e.data}`);
           if (e.data === 1 && !settled) {
             settled = true;
             clearTimeout(timeoutId);
@@ -70,6 +81,7 @@ export function createPlayer(slotEl, videoId) {
           if (!settled) {
             settled = true;
             clearTimeout(timeoutId);
+            emit(`ERROR ${e.data}`);
             console.warn(`Player error (code ${e.data}): ${videoId}`);
             cleanup();
             reject(new Error(`Player error: ${e.data}`));

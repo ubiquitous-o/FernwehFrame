@@ -202,6 +202,23 @@ body.calibrating { cursor: default; }
   backdrop-filter: blur(24px) saturate(0.85);
 }
 
+/* --- ロード経過のデバッグ表示（Dキーでトグル） --- */
+/* 窓ごとの直近の切替ログ。位置（開口の左上）と最大サイズはJSが指定。曇りガラスより上 */
+.win-debug {
+  position: absolute;
+  display: none;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+  padding: 6px 9px;
+  background: rgba(0, 0, 0, 0.78);
+  color: #8dffa8;
+  font: 13px/1.45 ui-monospace, Menlo, Consolas, monospace;
+  white-space: pre;
+}
+
+body.debug .win-debug:not(:empty) { display: block; }
+
 /* --- キャリブレーション用ガイド（Cキー中のみ表示） --- */
 /* 緑=描画180×130（.frame-windowのoutline） / シアン=開口 / オレンジ=はがき(.win-card) */
 .cal-rect {

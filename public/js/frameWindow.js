@@ -19,8 +19,10 @@ const MAX_ATTEMPTS = 4;       // 1回の切替で試す動画数
 const RETRY_DELAY_MS = 500;
 const FAIL_RETRY_MS = 15000;  // 全滅時に再挑戦するまでの待ち
 const CLOCK_TICK_MS = 30000;
+const DEBUG_MAX_LINES = 18;   // Dキーのデバッグ表示に残す行数（窓ごと）
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const secs = (ms) => `${(ms / 1000).toFixed(1)}s`;
 
 // YouTube API由来のタイトル等はHTMLエンティティ（&amp; &#39; 等）を含むことがある。
 // textareaのinnerHTML→valueでデコードする（スクリプトは実行されない）
@@ -85,6 +87,8 @@ export class FrameWindow {
     this.captionEl = rootEl.querySelector('.win-caption');
     this.decorEl = rootEl.querySelector('.win-decor');
     this.frostEl = rootEl.querySelector('.win-frost');
+    this.debugEl = rootEl.querySelector('.win-debug');
+    this.debugLines = [];
     this.getExcludeIds = getExcludeIds;
     this.getExcludeFonts = getExcludeFonts;
     this.getExcludeDesigns = getExcludeDesigns;
@@ -111,6 +115,11 @@ export class FrameWindow {
     this.lastL = L;
     setRectPx(this.cardEl, L.card);
     setRectPx(this.apertureEl, L.aperture);
+    // デバッグ表示は額縁の開口の内側（左上）に収める。大きさは中身なり
+    this.debugEl.style.left = `${L.aperture.x}px`;
+    this.debugEl.style.top = `${L.aperture.y}px`;
+    this.debugEl.style.maxWidth = `${L.aperture.w}px`;
+    this.debugEl.style.maxHeight = `${L.aperture.h}px`;
     this.titleEl.style.fontSize = `${L.fontTitle}px`;
     this.metaEl.style.fontSize = `${L.fontMeta}px`;
     this.applyDesign();
@@ -153,6 +162,20 @@ export class FrameWindow {
     this.rootEl.classList.add(`design-${name}`);
     this.applyDesign();
   }
+
+  // --- デバッグ表示（Dキー） ---
+  // ロードの経過を窓ごとに記録する。常時記録しておき（textContentの更新だけで安い）、
+  // 「遅い」と気づいてからDを押しても直近の経過が読めるようにする。
+  // キオスク機ではDevToolsを開きにくいので、画面上で原因（タイムアウト連発/エラー/単に遅い）を見分ける用
+  debug(msg) {
+    this.debugLines.push(msg);
+    if (this.debugLines.length > DEBUG_MAX_LINES) this.debugLines.shift();
+    this.debugEl.textContent = this.debugLines.join('\n');
+    console.debug(`[win${this.index}] ${msg}`);
+  }
+
+  // createPlayerのonEvent用: プレイヤー生成からの経過つきで1行ずつ記録
+  playerEvent = (name, ms) => this.debug(`    ${secs(ms).padStart(5)} ${name}`);
 
   // --- すりガラス ---
   // アイドル時はbackdrop-filterを完全に外す（常時GPUコスト回避）。
@@ -242,10 +265,12 @@ export class FrameWindow {
     this.preloadPromise = (async () => {
       try {
         const data = await fetchNext(this.getExcludeIds());
-        const player = await createPlayer(this.backEl(), data.videoId);
+        this.debug(`── ${new Date().toLocaleTimeString('en-GB')} preload ${data.videoId}`);
+        const player = await createPlayer(this.backEl(), data.videoId, this.playerEvent);
         this.preload = { player, data, playingAt: performance.now() };
         console.log(`[win${this.index}] preloaded "${data.title}"`);
       } catch (err) {
+        this.debug('  preload failed');
         console.warn(`[win${this.index}] preload failed:`, err?.message || err);
       } finally {
         this.preloadPromise = null;
@@ -259,6 +284,9 @@ export class FrameWindow {
     if (this.isSwitching) return;
     this.isSwitching = true;
     clearTimeout(this.retryTimer);
+    const t0 = performance.now();
+    const at = () => `+${secs(performance.now() - t0)}`; // 切替開始からの経過
+    this.debug(`── ${new Date().toLocaleTimeString('en-GB')} switch`);
 
     // ガラスが曇り切るのを待つ（曇りの途中は旧映像が透けている）
     this.showFrost();
@@ -273,6 +301,7 @@ export class FrameWindow {
     if (this.preload) {
       ({ data } = this.preload);
       holdMs = Math.max(0, POST_LOAD_HOLD_MS - (performance.now() - this.preload.playingAt));
+      this.debug(`${at()} use preload ${data.videoId}`);
       this.swapToBack(this.preload.player);
       this.preload = null;
     } else {
@@ -286,8 +315,9 @@ export class FrameWindow {
           console.error(`[win${this.index}] fetchNext failed:`, err?.message || err);
           break;
         }
+        this.debug(`${at()} try ${attempt}/${MAX_ATTEMPTS} ${data.videoId}`);
         try {
-          player = await createPlayer(this.backEl(), data.videoId);
+          player = await createPlayer(this.backEl(), data.videoId, this.playerEvent);
           break;
         } catch (err) {
           console.warn(`[win${this.index}] attempt ${attempt} failed:`, err?.message || err);
@@ -295,6 +325,7 @@ export class FrameWindow {
         }
       }
       if (!player) {
+        this.debug(`${at()} ALL FAILED, retry in ${secs(FAIL_RETRY_MS)}`);
         this.isSwitching = false;
         this.retryTimer = setTimeout(() => this.switchNext(), FAIL_RETRY_MS);
         return;
@@ -318,6 +349,7 @@ export class FrameWindow {
     this.setDesign(pickDesign([this.design, ...this.getExcludeDesigns()]));
     this.setCaption(data);
     this.hideFrost();
+    this.debug(`${at()} shown`);
     this.isSwitching = false;
   }
 }
