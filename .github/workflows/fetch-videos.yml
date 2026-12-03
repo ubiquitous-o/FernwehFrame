@@ -2,8 +2,10 @@ name: Fetch Live Videos
 
 on:
   schedule:
-    # Every 2 hours
-    - cron: '0 */2 * * *'
+    # Every 2 hours, at :17. Not :00 — GitHub delays and drops scheduled runs
+    # at the top of the hour, when most cron jobs fire (only 1–4 of the 12
+    # daily runs were actually starting)
+    - cron: '17 */2 * * *'
   workflow_dispatch: # Allow manual trigger
 
 permissions:
