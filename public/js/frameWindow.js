@@ -103,6 +103,7 @@ export class FrameWindow {
     this.videoBoxEl = rootEl.querySelector('.win-video-box');
     this.videoEls = [...rootEl.querySelectorAll('.win-video')];
     this.frontIdx = 0; // videoElsのうち今表になっているスロット
+    this.grainEl = rootEl.querySelector('.win-grain');
     this.titleEl = rootEl.querySelector('.win-title');
     this.titleTextEl = rootEl.querySelector('.win-title-text');
     this.locationEl = rootEl.querySelector('.win-location');
@@ -159,6 +160,10 @@ export class FrameWindow {
     const D = designLayout(this.design, L, this.decorData, this.index);
     setRectPx(this.videoBoxEl, D.video);
     setRectPx(this.captionEl, D.caption);
+    // 紙の凹凸は動画ボックスの中に置く（デザインの切り抜きがそのまま効く）が、
+    // 矩形ははがき全面に合わせる: 紙面(.win-card)のテクスチャと同じ位置・倍率になり、
+    // 紙の繊維が映像の上まで地続きに見える
+    setRectPx(this.grainEl, { x: -D.video.x, y: -D.video.y, w: L.card.w, h: L.card.h });
     this.videoEls.forEach((el) => {
       if (D.videoInner) {
         setRectPx(el, D.videoInner);

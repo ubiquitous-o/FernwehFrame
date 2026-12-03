@@ -426,8 +426,9 @@ export function renderDecor(name, L, data, seed, D) {
     case 'airmail':
       return airmailSvg(L);
     case 'softframe':
-      // 枠の輪（内側が角丸の窓）。タブはキャプション側の要素が担う（styles.css）
-      return '<div class="sf-ring"></div>';
+      // 枠の輪（内側が角丸の窓）。タブはキャプション側の要素が担う（styles.css）。
+      // sf-grain ははがき全面に重ねる紙の凹凸（枠の色面と文字にも乗せる）
+      return '<div class="sf-ring"></div><div class="sf-grain"></div>';
     default:
       return '';
   }

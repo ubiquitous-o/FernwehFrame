@@ -124,6 +124,7 @@ fernwehframe/
 │   ├── index.html                # 3 window containers + calibration UI
 │   ├── css/styles.css            # Postcard styling, calibration overlay
 │   ├── img/paper.jpg             # Postcard paper texture
+│   ├── img/paper-grain.jpg       # Paper relief only (derived from paper.jpg), blended over the video
 │   ├── js/
 │   │   ├── main.js               # Entry — 3 windows, staggered hourly rotation
 │   │   ├── layout.js             # RÖDALM mm geometry → px rects + persistence
