@@ -139,29 +139,11 @@ body.calibrating { cursor: default; }
 .design-fullbleed .win-time { top: 0; right: 0; }
 .design-fullbleed .win-location { bottom: 0; right: 0; max-width: 70%; }
 
-/* レターズ: 地名の極太文字マスク越しに動画が見える。地名自体が主役なので
-   キャプションの地名は隠し、タイトル=左上・時刻=右下だけ紙の上に置く */
+/* レターズ: 地名の極太文字マスク越しに動画が見える。地名だけが主役なので、
+   タイトル・時刻・地名のキャプションは出さない */
 .design-letters .win-caption {
-  display: block;
+  display: none;
 }
-
-/* タイトル・時刻とも帯の中で中央揃え。
-   「内容幅の箱をleft:50%+translateXで中央に置く」方式:
-   短ければ中央、はみ出すときは箱が全幅になって左端から始まり右だけ…省略。
-   （flexやtext-align:centerだと長文で左側が切れる） */
-.design-letters .win-title,
-.design-letters .win-time {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  max-width: 100%;
-  height: var(--band, 4%); /* fullbleedと同じ上下マージン帯（JSが設定） */
-  align-content: center;
-}
-
-.design-letters .win-title { top: 0; }
-.design-letters .win-time { bottom: 0; }
-.design-letters .win-location { display: none; }
 
 /* エアメール: キャプションがコンテンツ領域全体を覆い、
    タイトルは動画上の余白に中央揃え、地名・時刻は動画下の余白に落とす */
@@ -176,6 +158,58 @@ body.calibrating { cursor: default; }
   width: max-content;
   max-width: 100%;
 }
+
+/* ボーダー: ひし形の縁の内側いっぱいに角丸の動画。地名は装飾層が動画の上に
+   筆記体で書く。それだけが主役なので、タイトル・時刻・地名のキャプションは出さない */
+.design-border .win-caption {
+  display: none;
+}
+
+/* オーバル: はがき全面を色地にし、動画は楕円でだけ見せるポスター風。
+   地色 --poster-bg と文字色 --poster-ink はサムネイルの代表色からJS
+   （thumbColor.js → frameWindow.js）が窓ごとに設定する。未設定時は既定の青＋淡い白。
+   紙テクスチャはmultiplyのまま色だけ差し替える */
+.design-oval .win-card {
+  background-color: var(--poster-bg, #2f43b8);
+}
+
+/* キャプション枠ははがきの文字マージンの内側いっぱい（designs.js）。
+   書体はローテの書体ではなくポスター用のサンセリフに固定する
+   （JSがインラインで入れるfont-familyを上書きするため!important） */
+.design-oval .win-caption {
+  display: block;
+  overflow: visible;
+  color: var(--poster-ink, #f4efe4);
+  font-family: 'Poppins', 'Hiragino Sans', sans-serif !important;
+  font-weight: 600;
+  text-transform: uppercase;
+  line-height: 1.18;
+}
+
+/* タイトル=左下に最大3行で積む（幅はdesigns.jsのOVAL_HERO_Wと対で管理: 残りが地名） */
+.design-oval .win-title {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 40%;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow-wrap: anywhere;
+}
+
+/* 時刻=左上の角（楕円の外）。色は文字色に合わせる */
+.design-oval .win-time {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding-right: 0;
+  color: inherit;
+}
+
+.design-oval .win-location { display: none; }
 
 /* --- すりガラス遷移 --- */
 /* 切替時にガラスが徐々に曇り、曇り切った下でロード、完了後にゆっくり晴れる。

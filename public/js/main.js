@@ -3,6 +3,7 @@
 // 窓ごとに独立したプレイヤーを持ち、毎時 :00 / :20 / :40 にスタガー切替する。
 import { loadLayout, windowRects, applyBgBrightness } from './layout.js';
 import { FrameWindow, FONTS } from './frameWindow.js';
+import { DESIGN_FONTS } from './designs.js';
 import { initCalibration } from './calibration.js';
 import { initInput } from './input.js';
 
@@ -26,16 +27,17 @@ const fontsLink = document.createElement('link');
 fontsLink.rel = 'stylesheet';
 fontsLink.href = 'https://fonts.googleapis.com/css2?'
   + FONTS.map((f) => `family=${f.replaceAll(' ', '+')}`).join('&')
-  // lettersデザインの地名マスク専用書体（キャプションのローテには入れない）。
-  // designs.jsのLETTER_FONTSと対で管理する
-  + '&family=Climate+Crisis&family=Oi&family=Ultra'
+  // デザイン専用の書体（letters/border/ovalの地名。キャプションのローテには入れない）。
+  // designs.jsのDESIGN_FONTSが唯一のソース
+  + DESIGN_FONTS.map(({ family, weight }) => (
+    `&family=${family.replaceAll(' ', '+')}${weight === 400 ? '' : `:wght@${weight}`}`
+  )).join('')
   + '&display=swap';
 document.head.appendChild(fontsLink);
 
-// lettersデザインは初回表示前にgetBBoxで実測するため、書体を先にロードさせておく
+// これらのデザインは初回表示前にcanvasで文字を実測するため、書体を先にロードさせておく
 fontsLink.addEventListener('load', () => {
-  ['Climate Crisis', 'Oi', 'Ultra']
-    .forEach((f) => document.fonts.load(`100px '${f}'`));
+  DESIGN_FONTS.forEach(({ family, weight }) => document.fonts.load(`${weight} 100px '${family}'`));
 });
 
 // --- 3窓のセットアップ ---

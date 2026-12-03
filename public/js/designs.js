@@ -14,6 +14,8 @@ export const DESIGNS = [
   'airmail',      // 赤青ストライプのエアメール
   'fullbleed',    // 全面写真 + 余白にキャプション
   'letters',      // 地名の極太文字マスク越しに動画が見える
+  'border',       // ひし形の縁取り + 動画の上に筆記体の地名
+  'oval',         // 色地を楕円に切り抜いたポスター風（地色はサムネイルの反対色）
 ];
 
 // 切手のミシン目 (mm, k=1)
@@ -133,7 +135,7 @@ function pickLetterFont(data) {
   return letterFontChoice.get(id);
 }
 
-// lettersデザインのマージン (mm, k=1)。上下はfullbleedと同じ。タイトル/時刻の帯もここ
+// lettersデザインのマージン (mm, k=1)。上下はfullbleedと同じ
 const LETTERS_M = 4;  // 上下
 const LETTERS_X = 3;  // 左右
 
@@ -253,19 +255,196 @@ export function designLayout(name, L, data, seed) {
     }
     case 'letters': {
       // 動画をはがき全面に敷き、地名の文字マスク越しにだけ見せる。
-      // タイトル/時刻はfullbleedと同じ上下マージン帯に置く（CSS .design-letters）
-      const m = LETTERS_M * k;
+      // 地名だけが主役で、タイトル/時刻は出さない（CSS .design-letters がキャプションを隠す）
       return {
         video: rectPx(p, 0, 0, W, H),
-        caption: rectPx(p, m, 0, W - 2 * m, H),
+        caption: rectPx(p, 0, 0, W, H),
         videoInner: coverRect(p, W, H),
         clip: `url(#letters-clip-${seed})`,
-        band: m * p,
+        band: null,
+      };
+    }
+    case 'border': {
+      // ひし形の縁の内側いっぱいに角丸の動画を敷く（カバークロップ）。すき間はあけず、
+      // ひし形の内側の頂点が動画の縁に接する。
+      // 地名は装飾層（borderSvg）が動画の上に筆記体で斜めに書く。
+      // タイトル/時刻は出さない（CSS .design-border がキャプションを隠す）
+      const g = borderGeom(L);
+      const x = g.sx;
+      const y = g.sy;
+      const vw = W - 2 * x;
+      const vh = Math.max(1, H - 2 * y);
+      return {
+        video: rectPx(p, x, y, vw, vh),
+        caption: rectPx(p, x, y, vw, vh),
+        clip: `inset(0 round ${(BORDER_RADIUS * k * p).toFixed(1)}px)`,
+        videoInner: coverRect(p, vw, vh),
+        band: null,
+      };
+    }
+    case 'oval': {
+      // はがき全面が色地（CSS .design-oval が --poster-bg を紙に乗せる）。
+      // 動画は上寄りの大きな楕円でだけ見せる: 動画ボックス=楕円の外接矩形、
+      // クリップ=その内接楕円。下の帯にタイトル（左）と地名（右、ovalSvg）、
+      // 左上の角に時刻を置く
+      const padX = OVAL_PAD_X * k;
+      const top = OVAL_TOP * k;
+      const vw = W - 2 * padX;
+      const vh = Math.max(1, H - top - OVAL_BOTTOM * k);
+      const tx = OVAL_TEXT_X * k;
+      const ty = OVAL_TEXT_Y * k;
+      return {
+        video: rectPx(p, padX, top, vw, vh),
+        caption: rectPx(p, tx, ty, W - 2 * tx, H - 2 * ty),
+        clip: 'ellipse(50% 50% at 50% 50%)',
+        videoInner: coverRect(p, vw, vh),
+        band: null,
       };
     }
     default:
       return base();
   }
+}
+
+// --- border / oval 共通 ---
+
+// 地名を「主役の1語」と「残り」に分ける: "Dubai, United Arab Emirates"
+// → ["Dubai", "United Arab Emirates"]。カンマがなければ全体が主役
+function splitPlace(data) {
+  const parts = (data?.locationName || '').split(',').map((s) => s.trim()).filter(Boolean);
+  return [parts[0] || 'Somewhere', parts.slice(1).join(', ')];
+}
+
+// 動画ごとに決定的な抽選（re-renderで変わらない）。saltで用途ごとに独立させる
+function pickBy(list, data, salt) {
+  let h = 0;
+  for (const c of `${data?.videoId || ''}${salt}`) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return list[h % list.length];
+}
+
+// --- border: ひし形の縁取り + 筆記体の地名 ---
+// 縁の帯幅の目標 / 動画の角丸 (mm, k=1)
+const BORDER_BAND = 5;
+const BORDER_RADIUS = 2.5;
+// 縁の色はovalの地色と同じ --poster-bg（サムネイルの代表色の反対色。frameWindow.jsが設定）。
+// これはサムネイルが読めなかったときの代わりの色で、動画ごとに1色
+const BORDER_COLORS = ['#d9482b', '#2c5aa0', '#2f7d5b', '#d7a11e', '#c2456e'];
+// 地名の筆記体。SCRIPT_FONTS_EXT はアクセント付きラテン文字（ę, ī 等）も持つ書体で、
+// ASCII以外を含む地名はこちらだけから選ぶ（字が欠けて別書体が混ざるのを避ける）
+const SCRIPT_FONTS = ['Yesteryear', 'Pacifico', 'Mrs Sheppards'];
+const SCRIPT_FONTS_EXT = SCRIPT_FONTS; // 今の3書体はどれもlatin-extを持つ
+// 地名の幅（はがき幅に対する比。動画枠より少し広く、左右が縁の上にはみ出す）/
+// 文字サイズ上限 (mm, k=1。短い地名が縦に大きくなりすぎないための歯止め) /
+// 傾き (度) / 動画の高さに対する文字の中心位置
+const SCRIPT_W = 0.95;
+const SCRIPT_MAX = 58;
+const SCRIPT_TILT = -7;
+const SCRIPT_CY = 0.58;
+const SCRIPT_INK = '#f1e7d0'; // 生成り（真っ白だと映像から浮く）
+
+// oval: 楕円（動画）の左右・上の余白と、下に残す文字の帯 (mm, k=1)
+const OVAL_PAD_X = 5;
+const OVAL_TOP = 5;
+const OVAL_BOTTOM = 25;
+// oval: 文字ブロックの左右・上下の余白 (mm, k=1)
+const OVAL_TEXT_X = 6;
+const OVAL_TEXT_Y = 5;
+// oval: 地名の書体・太さ / 文字サイズ上限 / 地名に使える幅（はがき幅に対する比。
+// 残りは左のタイトル。CSS .design-oval .win-title の幅と対で管理） (mm, k=1)
+const OVAL_FONT = 'Poppins';
+const OVAL_WEIGHT = 600;
+const OVAL_HERO_MAX = 13.5;
+const OVAL_HERO_W = 0.48;
+// oval: 地名の残り（国名など）の小さな行の文字サイズ / 主役との行送り (mm, k=1)
+const OVAL_REST = 2.3;
+const OVAL_REST_LEAD = 5.5;
+
+// デザイン専用の書体（キャプションのローテには入れない）。
+// main.jsがここから<link>を組み立て、初回の実測に間に合うよう先読みする
+export const DESIGN_FONTS = [
+  ...LETTER_FONTS.map((family) => ({ family, weight: 400 })),
+  ...SCRIPT_FONTS.map((family) => ({ family, weight: 400 })),
+  { family: OVAL_FONT, weight: OVAL_WEIGHT },
+];
+
+// 縁のひし形のマス目: 帯幅 BORDER_BAND に最も近い整数個で各辺にぴったり収める。
+// 縦横でマスの大きさ (sx, sy) がわずかに異なりうるが、角のマスは両辺で共有する
+function borderGeom(L) {
+  const b = BORDER_BAND * L.k;
+  const nx = Math.max(4, Math.round(L.cardMm.w / b));
+  const ny = Math.max(4, Math.round(L.cardMm.h / b));
+  return { nx, ny, sx: L.cardMm.w / nx, sy: L.cardMm.h / ny };
+}
+
+// 縁のひし形（頂点どうしが接する1列）と、動画の上に斜めに書く筆記体の地名。
+// video = designLayoutのborderの動画矩形(px)。座標=mm
+function borderSvg(L, data, video) {
+  const { pxMm: p, k } = L;
+  const W = L.cardMm.w;
+  const H = L.cardMm.h;
+  const { nx, ny, sx, sy } = borderGeom(L);
+  const f = (v) => v.toFixed(2);
+  const cells = [];
+  for (let i = 0; i < nx; i++) cells.push([i, 0], [i, ny - 1]);
+  for (let j = 1; j < ny - 1; j++) cells.push([0, j], [nx - 1, j]);
+  const d = cells.map(([i, j]) => {
+    const cx = (i + 0.5) * sx;
+    const cy = (j + 0.5) * sy;
+    return `M ${f(cx)} ${f(cy - sy / 2)} L ${f(cx + sx / 2)} ${f(cy)} `
+      + `L ${f(cx)} ${f(cy + sy / 2)} L ${f(cx - sx / 2)} ${f(cy)} Z`;
+  }).join(' ');
+
+  // 全部大文字の地名（"CANARY ISLANDS"）は筆記体だと字がつながらず読みにくいので、
+  // 単語の頭だけ大文字に直す
+  let [name] = splitPlace(data);
+  if (name === name.toUpperCase() && name !== name.toLowerCase()) {
+    name = name.toLowerCase().replace(/(^|[\s-])\p{L}/gu, (m) => m.toUpperCase());
+  }
+  const family = pickBy(/^[\x20-\x7e]*$/.test(name) ? SCRIPT_FONTS : SCRIPT_FONTS_EXT, data, 'script');
+  measureCtx.font = `100px "${family}", cursive`;
+  const adv = measureCtx.measureText(name).width / 100; // 送り幅 (em)
+  const fs = Math.min(SCRIPT_MAX * k, adv ? (SCRIPT_W * W) / adv : SCRIPT_MAX * k);
+  const cx = W / 2;
+  const cy = (video.y + video.h * SCRIPT_CY) / p;
+  const size = `width="${W * p}" height="${H * p}" viewBox="0 0 ${W} ${H}"`;
+  // 筆記体は生成りのベタ塗り。影はつけない（フラットな印刷物の見た目にする）
+  return `
+  <svg style="position:absolute; inset:0" ${size}>
+    <path d="${d}" style="fill:var(--poster-bg, ${pickBy(BORDER_COLORS, data, 'border')})"/>
+    <text x="${f(cx)}" y="${f(cy + 0.28 * fs)}" text-anchor="middle"
+          transform="rotate(${SCRIPT_TILT} ${f(cx)} ${f(cy)})"
+          font-family="'${family}', cursive" font-size="${f(fs)}"
+          fill="${SCRIPT_INK}">${escapeHtml(name)}</text>
+  </svg>`;
+}
+
+// ovalの地名: 右下に主役の1語を大きく小文字で、その下に残り（国名など）を
+// 小さな字間広めの大文字で。右端揃え。文字色は--poster-ink（frameWindow.jsが設定）。
+// 座標=mm。主役は使える幅に収まるよう文字サイズを実測で決める
+function ovalSvg(L, data) {
+  const { pxMm: p, k } = L;
+  const W = L.cardMm.w;
+  const H = L.cardMm.h;
+  const [name, rest] = splitPlace(data);
+  const hero = name.toLowerCase();
+  const fontAttr = `'${OVAL_FONT}', 'Hiragino Sans', sans-serif`;
+  measureCtx.font = `${OVAL_WEIGHT} 100px "${OVAL_FONT}", "Hiragino Sans", sans-serif`;
+  const adv = measureCtx.measureText(hero).width / 100;
+  const fs = Math.min(OVAL_HERO_MAX * k, adv ? (OVAL_HERO_W * W) / adv : OVAL_HERO_MAX * k);
+  const right = W - OVAL_TEXT_X * k;
+  const base = H - (OVAL_TEXT_Y + 1) * k; // いちばん下の行のベースライン
+  const f = (v) => v.toFixed(2);
+  const ink = 'style="fill:var(--poster-ink, #f4efe4)"';
+  return `
+  <svg style="position:absolute; inset:0" width="${W * p}" height="${H * p}"
+       viewBox="0 0 ${W} ${H}" text-anchor="end" font-family="${fontAttr}"
+       font-weight="${OVAL_WEIGHT}">
+    <text x="${f(right)}" y="${f(base - (rest ? OVAL_REST_LEAD * k : 0))}"
+          font-size="${f(fs)}" ${ink}>${escapeHtml(hero)}</text>
+    ${rest ? `
+    <text x="${f(right)}" y="${f(base)}" font-size="${f(OVAL_REST * k)}"
+          letter-spacing="${f(0.18 * OVAL_REST * k)}" ${ink}>${escapeHtml(rest.toUpperCase())}</text>` : ''}
+  </svg>`;
 }
 
 // 丸消印 + 波線（切手デザイン用）。data からカメラ現地の地名・日付を入れる。
@@ -383,6 +562,10 @@ export function renderDecor(name, L, data, seed, D) {
       return lettersClipDefs(L, data, seed);
     case 'airmail':
       return airmailSvg(L);
+    case 'border':
+      return borderSvg(L, data, D.video);
+    case 'oval':
+      return ovalSvg(L, data);
     default:
       return '';
   }

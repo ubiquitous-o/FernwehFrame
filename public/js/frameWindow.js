@@ -8,6 +8,7 @@ import { createPlayer, destroyPlayer } from './player.js';
 import { fetchNext } from './videoPool.js';
 import { setRectPx, postcardLayout } from './layout.js';
 import { pickDesign, designLayout, renderDecor } from './designs.js';
+import { posterColors } from './thumbColor.js';
 
 // YT embedが切替時に出すタイトル/ロゴ等のintro UIが消えるまで曇りで覆う時間
 const POST_LOAD_HOLD_MS = 3700;
@@ -22,6 +23,9 @@ const PRELOAD_ATTEMPTS = 2;
 const RETRY_DELAY_MS = 500;
 const FAIL_RETRY_MS = 15000;  // 全滅時に再挑戦するまでの待ち
 const CLOCK_TICK_MS = 30000;
+// サムネイルの色解析（ovalの地色・borderのひし形の色）を曇りの下で待つ上限。
+// 普段はintro UI待ちの間に終わっている。超えたら既定色で晴らす
+const POSTER_WAIT_MS = 1200;
 const DEBUG_MAX_LINES = 18;   // Dキーのデバッグ表示に残す行数（窓ごと）
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -145,7 +149,7 @@ export class FrameWindow {
       }
     });
 
-    // 余白帯にキャプションを置くデザイン（fullbleed/letters）の帯高さ。CSSが参照する
+    // 余白帯にキャプションを置くデザイン（fullbleed）の帯高さ。CSSが参照する
     if (D.band) this.rootEl.style.setProperty('--band', `${D.band}px`);
     else this.rootEl.style.removeProperty('--band');
 
@@ -155,6 +159,19 @@ export class FrameWindow {
       // D.clipはclip-path値そのもの（stamp=path(...) / letters=url(#clipPath参照)）
       this.videoBoxEl.style.clipPath = D.clip || 'none';
       this.decorEl.innerHTML = renderDecor(this.design, L, this.decorData, this.index, D);
+    }
+  }
+
+  // サムネイル由来の色（thumbColor.jsの結果）をCSS変数に流す:
+  // --poster-bg = ovalの地色 / borderのひし形の色、--poster-ink = ovalの文字色。
+  // nullなら外して各デザインの既定色に戻す
+  setPoster(colors) {
+    if (colors) {
+      this.rootEl.style.setProperty('--poster-bg', colors.bg);
+      this.rootEl.style.setProperty('--poster-ink', colors.ink);
+    } else {
+      this.rootEl.style.removeProperty('--poster-bg');
+      this.rootEl.style.removeProperty('--poster-ink');
     }
   }
 
@@ -271,6 +288,7 @@ export class FrameWindow {
       try {
         for (let attempt = 1; attempt <= PRELOAD_ATTEMPTS && !this.isSwitching; attempt++) {
           const data = await fetchNext(this.getExcludeIds());
+          posterColors(data.videoId); // 色解析を先に走らせておく（結果はキャッシュされる）
           this.debug(`── ${new Date().toLocaleTimeString('en-GB')} preload ${attempt}/${PRELOAD_ATTEMPTS} ${data.videoId}`);
           try {
             const player = await createPlayer(this.backEl(), data.videoId, this.playerEvent);
@@ -351,8 +369,11 @@ export class FrameWindow {
     this.current = data;
     console.log(`[win${this.index}] ▶ "${data.title}" (${data.channel})`);
 
-    // intro UIが消えるまで曇ったまま待ち、デザインとキャプションを整えてからゆっくり晴らす
+    // intro UIが消えるまで曇ったまま待ち、デザインとキャプションを整えてからゆっくり晴らす。
+    // その間にサムネイルの色解析も済ませる（ovalの地色・文字色、borderのひし形の色）
+    const poster = posterColors(data.videoId);
     await sleep(holdMs);
+    this.setPoster(await Promise.race([poster, sleep(POSTER_WAIT_MS).then(() => null)]));
     this.decorData = {
       locationName: data.locationName,
       timezone: data.timezone,

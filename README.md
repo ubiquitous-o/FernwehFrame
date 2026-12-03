@@ -23,8 +23,9 @@ Based on [Fernweh](https://github.com/ubiquitous-o/Fernweh) — the video discov
   → each window is a "postcard": textured card, real hagaki-size (148×100 mm)
     by default; width/height adjustable in mm from calibration (P key), and
     the content (video fit, type, margins, decor) re-flows to the new ratio
-  → 4 postcard designs (stamp / airmail / fullbleed / letters), re-rolled on
-    every switch so a window never shows the same design twice in a row
+  → 6 postcard designs (stamp / airmail / fullbleed / letters / border / oval),
+    re-rolled on every switch so a window never shows the same design twice
+    in a row
   → rendered area 180×130 mm, aperture 170×120 mm (5 mm bleed on all sides)
   → windows stacked vertically (frame in portrait orientation)
   → window 1 switches at :00, window 2 at :20, window 3 at :40
@@ -54,7 +55,9 @@ Each switch picks a random design for the window — never the same one twice in
 | `stamp` | Stamp-perforation edges + circular postmark (location & camera-local date) |
 | `airmail` | Red/blue striped border to the card edge, centered video, title centered on top |
 | `fullbleed` | Video across the card with a thin even margin; title top-left, time top-right, location bottom-right |
-| `letters` | The location name in huge Climate Crisis type, video visible only through the letters |
+| `letters` | The location name in huge Climate Crisis type, video visible only through the letters; no title or time |
+| `border` | Diamond-pattern border (same color rule as `oval`: the opposite of the thumbnail's dominant color), rounded video filling the inside, the place name in tilted ecru script across the video and spilling onto the border; no title or time |
+| `oval` | Poster style: the card is a flat color and the video shows through a large ellipse. The color is the opposite of the thumbnail's dominant color (hue rotated 180°, lightness inverted); text is pale white or soft black, whichever reads better |
 
 **Preview mode:** append `?design=<name>` to the URL (e.g. `?design=airmail`) to pin all three windows to one design while tweaking it. Omit the parameter for the normal random rotation.
 
