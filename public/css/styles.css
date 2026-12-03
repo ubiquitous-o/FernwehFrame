@@ -165,19 +165,21 @@ body.calibrating { cursor: default; }
   display: none;
 }
 
-/* オーバル: はがき全面を色地にし、動画は楕円でだけ見せるポスター風。
+/* ブロブ: はがき全面を色地にし、動画は有機的な形の切り抜きでだけ見せるポスター風。
    地色 --poster-bg と文字色 --poster-ink はサムネイルの代表色からJS
    （thumbColor.js → frameWindow.js）が窓ごとに設定する。未設定時は既定の青＋淡い白。
    紙テクスチャはmultiplyのまま色だけ差し替える */
-.design-oval .win-card {
+.design-blob .win-card {
   background-color: var(--poster-bg, #2f43b8);
 }
 
 /* キャプション枠ははがきの文字マージンの内側いっぱい（designs.js）。
    書体はローテの書体ではなくポスター用のサンセリフに固定する
    （JSがインラインで入れるfont-familyを上書きするため!important） */
-.design-oval .win-caption {
-  display: block;
+.design-blob .win-caption {
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 0;
   overflow: visible;
   color: var(--poster-ink, #f4efe4);
   font-family: 'Poppins', 'Hiragino Sans', sans-serif !important;
@@ -186,30 +188,31 @@ body.calibrating { cursor: default; }
   line-height: 1.18;
 }
 
-/* タイトル=左下に最大3行で積む（幅はdesigns.jsのOVAL_HERO_Wと対で管理: 残りが地名） */
-.design-oval .win-title {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 40%;
-  white-space: normal;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
-  overflow-wrap: anywhere;
+/* 左上の角に、時刻1行 → タイトル最大2行の順で積む。動画の形はこのブロックをよける:
+   幅と高さはdesigns.jsのBLOB_TITLE_W / BLOB_TITLE_Hと対で管理
+   （高さ = 時刻1行 + すき間 + タイトル2行。行数・行送り・すき間を変えたら合わせる） */
+.design-blob .win-meta {
+  order: -1;
+  display: block;
 }
 
-/* 時刻=左上の角（楕円の外）。色は文字色に合わせる */
-.design-oval .win-time {
-  position: absolute;
-  left: 0;
-  top: 0;
+.design-blob .win-time {
   padding-right: 0;
   color: inherit;
 }
 
-.design-oval .win-location { display: none; }
+.design-blob .win-title {
+  margin-top: 0.35em;
+  width: 44%;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+
+.design-blob .win-location { display: none; }
 
 /* --- すりガラス遷移 --- */
 /* 切替時にガラスが徐々に曇り、曇り切った下でロード、完了後にゆっくり晴れる。

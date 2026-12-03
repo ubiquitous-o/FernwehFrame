@@ -27,7 +27,7 @@ const fontsLink = document.createElement('link');
 fontsLink.rel = 'stylesheet';
 fontsLink.href = 'https://fonts.googleapis.com/css2?'
   + FONTS.map((f) => `family=${f.replaceAll(' ', '+')}`).join('&')
-  // デザイン専用の書体（letters/border/ovalの地名。キャプションのローテには入れない）。
+  // デザイン専用の書体（letters/border/blobの地名。キャプションのローテには入れない）。
   // designs.jsのDESIGN_FONTSが唯一のソース
   + DESIGN_FONTS.map(({ family, weight }) => (
     `&family=${family.replaceAll(' ', '+')}${weight === 400 ? '' : `:wght@${weight}`}`

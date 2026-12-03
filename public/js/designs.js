@@ -15,7 +15,7 @@ export const DESIGNS = [
   'fullbleed',    // 全面写真 + 余白にキャプション
   'letters',      // 地名の極太文字マスク越しに動画が見える
   'border',       // ひし形の縁取り + 動画の上に筆記体の地名
-  'oval',         // 色地を楕円に切り抜いたポスター風（地色はサムネイルの反対色）
+  'blob',         // 色地を有機的な形に切り抜いたポスター風（地色はサムネイルの反対色）
 ];
 
 // 切手のミシン目 (mm, k=1)
@@ -282,21 +282,21 @@ export function designLayout(name, L, data, seed) {
         band: null,
       };
     }
-    case 'oval': {
-      // はがき全面が色地（CSS .design-oval が --poster-bg を紙に乗せる）。
-      // 動画は上寄りの大きな楕円でだけ見せる: 動画ボックス=楕円の外接矩形、
-      // クリップ=その内接楕円。下の帯にタイトル（左）と地名（右、ovalSvg）、
-      // 左上の角に時刻を置く
-      const padX = OVAL_PAD_X * k;
-      const top = OVAL_TOP * k;
-      const vw = W - 2 * padX;
-      const vh = Math.max(1, H - top - OVAL_BOTTOM * k);
-      const tx = OVAL_TEXT_X * k;
-      const ty = OVAL_TEXT_Y * k;
+    case 'blob': {
+      // はがき全面が色地（CSS .design-blob が --poster-bg を紙に乗せる）。
+      // 動画は、はがきいっぱいの有機的な形（動画ごとにランダム。blobPath）でだけ見せる:
+      // 動画ボックス=余白を除いた全面、クリップ=その中に描いた閉曲線。
+      // 文字は左上の角（時刻+タイトル、CSS）と右下の角（地名、blobSvg）に置き、
+      // 形のほうがそれをよける
+      const m = BLOB_M * k;
+      const vw = Math.max(1, W - 2 * m);
+      const vh = Math.max(1, H - 2 * m);
+      const tx = BLOB_TEXT_X * k;
+      const ty = BLOB_TEXT_Y * k;
       return {
-        video: rectPx(p, padX, top, vw, vh),
+        video: rectPx(p, m, m, vw, vh),
         caption: rectPx(p, tx, ty, W - 2 * tx, H - 2 * ty),
-        clip: 'ellipse(50% 50% at 50% 50%)',
+        clip: `path('${blobPath(L, data)}')`,
         videoInner: coverRect(p, vw, vh),
         band: null,
       };
@@ -306,7 +306,7 @@ export function designLayout(name, L, data, seed) {
   }
 }
 
-// --- border / oval 共通 ---
+// --- border / blob 共通 ---
 
 // 地名を「主役の1語」と「残り」に分ける: "Dubai, United Arab Emirates"
 // → ["Dubai", "United Arab Emirates"]。カンマがなければ全体が主役
@@ -315,18 +315,22 @@ function splitPlace(data) {
   return [parts[0] || 'Somewhere', parts.slice(1).join(', ')];
 }
 
+function hashStr(s) {
+  let h = 0;
+  for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return h;
+}
+
 // 動画ごとに決定的な抽選（re-renderで変わらない）。saltで用途ごとに独立させる
 function pickBy(list, data, salt) {
-  let h = 0;
-  for (const c of `${data?.videoId || ''}${salt}`) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  return list[h % list.length];
+  return list[hashStr(`${data?.videoId || ''}${salt}`) % list.length];
 }
 
 // --- border: ひし形の縁取り + 筆記体の地名 ---
 // 縁の帯幅の目標 / 動画の角丸 (mm, k=1)
 const BORDER_BAND = 5;
 const BORDER_RADIUS = 2.5;
-// 縁の色はovalの地色と同じ --poster-bg（サムネイルの代表色の反対色。frameWindow.jsが設定）。
+// 縁の色はblobの地色と同じ --poster-bg（サムネイルの代表色の反対色。frameWindow.jsが設定）。
 // これはサムネイルが読めなかったときの代わりの色で、動画ごとに1色
 const BORDER_COLORS = ['#d9482b', '#2c5aa0', '#2f7d5b', '#d7a11e', '#c2456e'];
 // 地名の筆記体。SCRIPT_FONTS_EXT はアクセント付きラテン文字（ę, ī 等）も持つ書体で、
@@ -342,29 +346,46 @@ const SCRIPT_TILT = -7;
 const SCRIPT_CY = 0.58;
 const SCRIPT_INK = '#f1e7d0'; // 生成り（真っ白だと映像から浮く）
 
-// oval: 楕円（動画）の左右・上の余白と、下に残す文字の帯 (mm, k=1)
-const OVAL_PAD_X = 5;
-const OVAL_TOP = 5;
-const OVAL_BOTTOM = 25;
-// oval: 文字ブロックの左右・上下の余白 (mm, k=1)
-const OVAL_TEXT_X = 6;
-const OVAL_TEXT_Y = 5;
-// oval: 地名の書体・太さ / 文字サイズ上限 / 地名に使える幅（はがき幅に対する比。
-// 残りは左のタイトル。CSS .design-oval .win-title の幅と対で管理） (mm, k=1)
-const OVAL_FONT = 'Poppins';
-const OVAL_WEIGHT = 600;
-const OVAL_HERO_MAX = 13.5;
-const OVAL_HERO_W = 0.48;
-// oval: 地名の残り（国名など）の小さな行の文字サイズ / 主役との行送り (mm, k=1)
-const OVAL_REST = 2.3;
-const OVAL_REST_LEAD = 5.5;
+// blob: 動画の形が使える範囲の四辺の余白 (mm, k=1)
+const BLOB_M = 3;
+// blob: 文字ブロックの左右・上下の余白 (mm, k=1)
+const BLOB_TEXT_X = 6;
+const BLOB_TEXT_Y = 5;
+// blob: 左上の文字ブロック（時刻1行 + タイトル最大2行）の幅（文字領域の幅に対する比）と
+// 高さ (mm, k=1)。CSS .design-blob の .win-title の幅・行数と対で管理
+const BLOB_TITLE_W = 0.44;
+const BLOB_TITLE_H = 11.5;
+// blob: 地名の書体・太さ / 文字サイズ上限 (mm, k=1) / 地名に使える幅（はがき幅に対する比）/
+// 小文字の背の高さ（文字サイズに対する比。形がよける範囲の計算用）
+const BLOB_FONT = 'Poppins';
+const BLOB_WEIGHT = 600;
+const BLOB_HERO_MAX = 13.5;
+const BLOB_HERO_W = 0.48;
+const BLOB_ASCENT = 0.78;
+// blob: 地名の残り（国名など）の小さな行の文字サイズ / 字間（文字サイズ比）/
+// 主役との行送り (mm, k=1)
+const BLOB_REST = 2.3;
+const BLOB_REST_SPACING = 0.18;
+const BLOB_REST_LEAD = 6.5;
+// blob: 動画の形（blobPath）。
+// 形と文字のあいだにあける余白 (mm, k=1) / 輪郭の制御点の数 /
+// 土台のスーパー楕円の指数の範囲（2=楕円、大きいほど角ばって面積が増える）/
+// 土台に対する半径の比の中心値と上限 / 半径をうねらせる波 [1周あたりの山の数, 振幅]
+const BLOB_GAP = 2;
+const BLOB_POINTS = 20;
+const BLOB_EXP = [2.6, 3.6];
+const BLOB_FILL = 0.93;
+const BLOB_FILL_MAX = 0.985;
+const BLOB_WAVES = [[2, 0.05], [3, 0.035], [5, 0.015]];
+// 文字をよけた結果でも、土台の半径のこの比より内側には凹ませない（形が潰れるのを防ぐ）
+const BLOB_MIN = 0.25;
 
 // デザイン専用の書体（キャプションのローテには入れない）。
 // main.jsがここから<link>を組み立て、初回の実測に間に合うよう先読みする
 export const DESIGN_FONTS = [
   ...LETTER_FONTS.map((family) => ({ family, weight: 400 })),
   ...SCRIPT_FONTS.map((family) => ({ family, weight: 400 })),
-  { family: OVAL_FONT, weight: OVAL_WEIGHT },
+  { family: BLOB_FONT, weight: BLOB_WEIGHT },
 ];
 
 // 縁のひし形のマス目: 帯幅 BORDER_BAND に最も近い整数個で各辺にぴったり収める。
@@ -418,33 +439,154 @@ function borderSvg(L, data, video) {
   </svg>`;
 }
 
-// ovalの地名: 右下に主役の1語を大きく小文字で、その下に残り（国名など）を
-// 小さな字間広めの大文字で。右端揃え。文字色は--poster-ink（frameWindow.jsが設定）。
-// 座標=mm。主役は使える幅に収まるよう文字サイズを実測で決める
-function ovalSvg(L, data) {
-  const { pxMm: p, k } = L;
+// blobの地名の組み（mm）: 右下に主役の1語を大きく小文字で、その下に残り（国名など）を
+// 小さな字間広めの大文字で。右端揃え。主役は使える幅に収まるよう文字サイズを実測で決める。
+// 描画（blobSvg）と、動画の形がよける範囲（blobPath）の両方がこれを使う
+function blobText(L, data) {
+  const { k } = L;
   const W = L.cardMm.w;
   const H = L.cardMm.h;
   const [name, rest] = splitPlace(data);
   const hero = name.toLowerCase();
-  const fontAttr = `'${OVAL_FONT}', 'Hiragino Sans', sans-serif`;
-  measureCtx.font = `${OVAL_WEIGHT} 100px "${OVAL_FONT}", "Hiragino Sans", sans-serif`;
-  const adv = measureCtx.measureText(hero).width / 100;
-  const fs = Math.min(OVAL_HERO_MAX * k, adv ? (OVAL_HERO_W * W) / adv : OVAL_HERO_MAX * k);
-  const right = W - OVAL_TEXT_X * k;
-  const base = H - (OVAL_TEXT_Y + 1) * k; // いちばん下の行のベースライン
+  const restText = rest.toUpperCase();
+  measureCtx.font = `${BLOB_WEIGHT} 100px "${BLOB_FONT}", "Hiragino Sans", sans-serif`;
+  const adv = measureCtx.measureText(hero).width / 100; // 送り幅 (em)
+  const fs = Math.min(BLOB_HERO_MAX * k, adv ? (BLOB_HERO_W * W) / adv : BLOB_HERO_MAX * k);
+  const restFs = BLOB_REST * k;
+  const restW = restText
+    ? (measureCtx.measureText(restText).width / 100 + BLOB_REST_SPACING * restText.length) * restFs
+    : 0;
+  const base = H - (BLOB_TEXT_Y + 1) * k; // いちばん下の行のベースライン
+  return {
+    hero,
+    restText,
+    fs,
+    restFs,
+    heroW: adv * fs,
+    restW,
+    right: W - BLOB_TEXT_X * k,
+    base,
+    heroBase: base - (restText ? BLOB_REST_LEAD * k : 0),
+  };
+}
+
+// 文字色は--poster-ink（frameWindow.jsが設定）。座標=mm
+function blobSvg(L, data) {
+  const { pxMm: p } = L;
+  const W = L.cardMm.w;
+  const H = L.cardMm.h;
+  const t = blobText(L, data);
+  const fontAttr = `'${BLOB_FONT}', 'Hiragino Sans', sans-serif`;
   const f = (v) => v.toFixed(2);
   const ink = 'style="fill:var(--poster-ink, #f4efe4)"';
   return `
   <svg style="position:absolute; inset:0" width="${W * p}" height="${H * p}"
        viewBox="0 0 ${W} ${H}" text-anchor="end" font-family="${fontAttr}"
-       font-weight="${OVAL_WEIGHT}">
-    <text x="${f(right)}" y="${f(base - (rest ? OVAL_REST_LEAD * k : 0))}"
-          font-size="${f(fs)}" ${ink}>${escapeHtml(hero)}</text>
-    ${rest ? `
-    <text x="${f(right)}" y="${f(base)}" font-size="${f(OVAL_REST * k)}"
-          letter-spacing="${f(0.18 * OVAL_REST * k)}" ${ink}>${escapeHtml(rest.toUpperCase())}</text>` : ''}
+       font-weight="${BLOB_WEIGHT}">
+    <text x="${f(t.right)}" y="${f(t.heroBase)}"
+          font-size="${f(t.fs)}" ${ink}>${escapeHtml(t.hero)}</text>
+    ${t.restText ? `
+    <text x="${f(t.right)}" y="${f(t.base)}" font-size="${f(t.restFs)}"
+          letter-spacing="${f(BLOB_REST_SPACING * t.restFs)}" ${ink}>${escapeHtml(t.restText)}</text>` : ''}
   </svg>`;
+}
+
+// 種つきの擬似乱数（mulberry32）。同じ種なら同じ列 → 同じ動画はいつも同じ形
+function seededRandom(seed) {
+  let a = seed;
+  return () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// 点(cx,cy)から方向(dx,dy)へ伸ばした半直線が矩形[x0,y0,x1,y1]に入るまでの距離。
+// 当たらなければInfinity
+function rayEnter(cx, cy, dx, dy, [x0, y0, x1, y1]) {
+  let t0 = 0;
+  let t1 = Infinity;
+  for (const [o, d, lo, hi] of [[cx, dx, x0, x1], [cy, dy, y0, y1]]) {
+    if (Math.abs(d) < 1e-9) {
+      if (o < lo || o > hi) return Infinity;
+      continue;
+    }
+    const a = (lo - o) / d;
+    const b = (hi - o) / d;
+    t0 = Math.max(t0, Math.min(a, b));
+    t1 = Math.min(t1, Math.max(a, b));
+    if (t0 > t1) return Infinity;
+  }
+  return t0;
+}
+
+// blobの動画の形: 有機的な閉曲線のパス（動画ボックス基準のpx）。動画ごとに決定的なランダム。
+// 作り方:
+//   1. 土台 = 動画ボックスに内接するスーパー楕円（指数をランダムに。角の張り具合が変わる）
+//   2. 中心からの半径を、周波数の低い波の重ね合わせ（位相ランダム）でゆるくうねらせる
+//   3. 文字の矩形（左上の時刻+タイトル、右下の地名）に入る向きは、その手前まで半径を縮める
+//   4. 等角度に並べた制御点をCatmull-Romスプラインでなめらかにつなぐ
+function blobPath(L, data) {
+  const { pxMm: p, k } = L;
+  const W = L.cardMm.w;
+  const H = L.cardMm.h;
+  const m = BLOB_M * k;
+  const cx = W / 2;
+  const cy = H / 2;
+  const rx = Math.max(1, W / 2 - m);
+  const ry = Math.max(1, H / 2 - m);
+  const rnd = seededRandom(hashStr(`${data?.videoId || ''}blob`));
+  const exp = BLOB_EXP[0] + rnd() * (BLOB_EXP[1] - BLOB_EXP[0]);
+  const waves = BLOB_WAVES.map(([freq, amp]) => [freq, amp, rnd() * 2 * Math.PI]);
+  const step = (2 * Math.PI) / BLOB_POINTS;
+  const rot = rnd() * step;
+
+  // 形がよける矩形 (mm, はがき基準)。余白 BLOB_GAP ぶん広げておく
+  const t = blobText(L, data);
+  const tx = BLOB_TEXT_X * k;
+  const ty = BLOB_TEXT_Y * k;
+  const keep = [
+    [tx, ty, tx + BLOB_TITLE_W * (W - 2 * tx), ty + BLOB_TITLE_H * k],
+    [t.right - t.heroW, t.heroBase - BLOB_ASCENT * t.fs, t.right, H],
+    ...(t.restText ? [[t.right - t.restW, t.base - t.restFs, t.right, H]] : []),
+  ].map(([x0, y0, x1, y1]) => {
+    const g = BLOB_GAP * k;
+    return [x0 - g, y0 - g, x1 + g, y1 + g];
+  });
+  const allowed = (th) => Math.min(
+    ...keep.map((r) => rayEnter(cx, cy, Math.cos(th), Math.sin(th), r)),
+  );
+
+  const pts = [];
+  for (let i = 0; i < BLOB_POINTS; i++) {
+    const th = rot + i * step;
+    const c = Math.abs(Math.cos(th)) / rx;
+    const s = Math.abs(Math.sin(th)) / ry;
+    const base = (c ** exp + s ** exp) ** (-1 / exp);
+    const fill = Math.min(
+      BLOB_FILL_MAX,
+      BLOB_FILL + waves.reduce((sum, [freq, amp, ph]) => sum + amp * Math.sin(freq * th + ph), 0),
+    );
+    // 制御点のあいだで曲線が矩形にかからないよう、両隣との中間の向きも確かめる
+    const r = Math.max(
+      BLOB_MIN * base,
+      Math.min(base * fill, allowed(th), allowed(th - step / 2), allowed(th + step / 2)),
+    );
+    pts.push([(cx + r * Math.cos(th) - m) * p, (cy + r * Math.sin(th) - m) * p]);
+  }
+
+  // 閉じたCatmull-Rom → 3次ベジェ
+  const f = (v) => v.toFixed(1);
+  const at = (i) => pts[(i + BLOB_POINTS) % BLOB_POINTS];
+  let d = `M ${f(pts[0][0])} ${f(pts[0][1])}`;
+  for (let i = 0; i < BLOB_POINTS; i++) {
+    const [p0, p1, p2, p3] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
+    d += ` C ${f(p1[0] + (p2[0] - p0[0]) / 6)} ${f(p1[1] + (p2[1] - p0[1]) / 6)}`
+      + ` ${f(p2[0] - (p3[0] - p1[0]) / 6)} ${f(p2[1] - (p3[1] - p1[1]) / 6)}`
+      + ` ${f(p2[0])} ${f(p2[1])}`;
+  }
+  return `${d} Z`;
 }
 
 // 丸消印 + 波線（切手デザイン用）。data からカメラ現地の地名・日付を入れる。
@@ -564,8 +706,8 @@ export function renderDecor(name, L, data, seed, D) {
       return airmailSvg(L);
     case 'border':
       return borderSvg(L, data, D.video);
-    case 'oval':
-      return ovalSvg(L, data);
+    case 'blob':
+      return blobSvg(L, data);
     default:
       return '';
   }

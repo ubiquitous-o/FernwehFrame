@@ -23,7 +23,7 @@ const PRELOAD_ATTEMPTS = 2;
 const RETRY_DELAY_MS = 500;
 const FAIL_RETRY_MS = 15000;  // 全滅時に再挑戦するまでの待ち
 const CLOCK_TICK_MS = 30000;
-// サムネイルの色解析（ovalの地色・borderのひし形の色）を曇りの下で待つ上限。
+// サムネイルの色解析（blobの地色・borderのひし形の色）を曇りの下で待つ上限。
 // 普段はintro UI待ちの間に終わっている。超えたら既定色で晴らす
 const POSTER_WAIT_MS = 1200;
 const DEBUG_MAX_LINES = 18;   // Dキーのデバッグ表示に残す行数（窓ごと）
@@ -163,7 +163,7 @@ export class FrameWindow {
   }
 
   // サムネイル由来の色（thumbColor.jsの結果）をCSS変数に流す:
-  // --poster-bg = ovalの地色 / borderのひし形の色、--poster-ink = ovalの文字色。
+  // --poster-bg = blobの地色 / borderのひし形の色、--poster-ink = blobの文字色。
   // nullなら外して各デザインの既定色に戻す
   setPoster(colors) {
     if (colors) {
@@ -370,7 +370,7 @@ export class FrameWindow {
     console.log(`[win${this.index}] ▶ "${data.title}" (${data.channel})`);
 
     // intro UIが消えるまで曇ったまま待ち、デザインとキャプションを整えてからゆっくり晴らす。
-    // その間にサムネイルの色解析も済ませる（ovalの地色・文字色、borderのひし形の色）
+    // その間にサムネイルの色解析も済ませる（blobの地色・文字色、borderのひし形の色）
     const poster = posterColors(data.videoId);
     await sleep(holdMs);
     this.setPoster(await Promise.race([poster, sleep(POSTER_WAIT_MS).then(() => null)]));
