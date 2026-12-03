@@ -9,6 +9,7 @@ import { fetchNext } from './videoPool.js';
 import { setRectPx, postcardLayout } from './layout.js';
 import { pickDesign, designLayout, renderDecor } from './designs.js';
 import { frameColors } from './frameColor.js';
+import { posterColors } from './thumbColor.js';
 
 // YT embedが切替時に出すタイトル/ロゴ等のintro UIが消えるまで曇りで覆う時間
 const POST_LOAD_HOLD_MS = 3700;
@@ -23,6 +24,9 @@ const PRELOAD_ATTEMPTS = 2;
 const RETRY_DELAY_MS = 500;
 const FAIL_RETRY_MS = 15000;  // 全滅時に再挑戦するまでの待ち
 const CLOCK_TICK_MS = 30000;
+// サムネイルの色解析（blobの地色・borderのひし形の色）を曇りの下で待つ上限。
+// 普段はintro UI待ちの間に終わっている。超えたら既定色で晴らす
+const POSTER_WAIT_MS = 1200;
 const DEBUG_MAX_LINES = 18;   // Dキーのデバッグ表示に残す行数（窓ごと）
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -182,6 +186,19 @@ export class FrameWindow {
     }
   }
 
+  // サムネイル由来の色（thumbColor.jsの結果）をCSS変数に流す:
+  // --poster-bg = blobの地色 / borderのひし形の色、--poster-ink = blobの文字色。
+  // nullなら外して各デザインの既定色に戻す
+  setPoster(colors) {
+    if (colors) {
+      this.rootEl.style.setProperty('--poster-bg', colors.bg);
+      this.rootEl.style.setProperty('--poster-ink', colors.ink);
+    } else {
+      this.rootEl.style.removeProperty('--poster-bg');
+      this.rootEl.style.removeProperty('--poster-ink');
+    }
+  }
+
   // デザインを切り替えてrootElのクラスと矩形・装飾を更新
   setDesign(name) {
     this.rootEl.classList.remove(`design-${this.design}`);
@@ -295,6 +312,7 @@ export class FrameWindow {
       try {
         for (let attempt = 1; attempt <= PRELOAD_ATTEMPTS && !this.isSwitching; attempt++) {
           const data = await fetchNext(this.getExcludeIds());
+          posterColors(data.videoId); // 色解析を先に走らせておく（結果はキャッシュされる）
           this.debug(`── ${new Date().toLocaleTimeString('en-GB')} preload ${attempt}/${PRELOAD_ATTEMPTS} ${data.videoId}`);
           try {
             const player = await createPlayer(this.backEl(), data.videoId, this.playerEvent);
@@ -378,7 +396,9 @@ export class FrameWindow {
 
     // intro UIが消えるまで曇ったまま待ち、デザインとキャプションを整えてからゆっくり晴らす。
     // 待つあいだにsoftframe用の枠色をサムネイルから作る（失敗しても必ず何かの色で返る）
+    const poster = posterColors(data.videoId);
     const [colors] = await Promise.all([frameColors(data.videoId), sleep(holdMs)]);
+    this.setPoster(await Promise.race([poster, sleep(POSTER_WAIT_MS).then(() => null)]));
     this.decorData = {
       locationName: data.locationName,
       timezone: data.timezone,
