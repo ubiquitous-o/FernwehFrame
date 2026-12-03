@@ -45,8 +45,6 @@ const SOFT = {
   padY: 2.6,     // タブ内の文字の上下余白
   under: 1,      // 動画を枠の下にもぐり込ませる量（枠の内縁から黒が覗かないように）
 };
-// 色が未取得のとき（通常は起きない）の枠色と文字色
-const SOFT_FALLBACK = { frame: 'rgb(255, 122, 51)', ink: 'rgb(255, 255, 255)' };
 
 const INK_BLUE = 'rgba(33, 60, 122, 0.82)';   // 消印インク
 
@@ -355,13 +353,12 @@ export function designLayout(name, L, data, seed) {
     case 'softframe': {
       // 動画をはがきほぼ全面に敷き、その上に色枠を乗せる。枠・タブの形はCSSが
       // 文字の実寸なりに作る（タイトル=左上のタブ、地名と時刻=右下のタブ）ので、
-      // ここは帯幅・角丸の寸法と色を渡すだけ。色はframeWindowが映像の代表色から
-      // 作って data.colors に入れる（frameColor.js）
+      // ここは帯幅・角丸の寸法を渡すだけ。枠の色はblobの地色と同じ --poster-bg
+      // （CSS .design-softframe が --sf-color に受ける）
       const mm = (v) => `${v * k * p}px`;
       const inset = Math.max(0, SOFT.border - SOFT.under) * k;
       const vw = W - 2 * inset;
       const vh = H - 2 * inset;
-      const colors = data?.colors || SOFT_FALLBACK;
       return {
         video: rectPx(p, inset, inset, vw, vh),
         caption: rectPx(p, 0, 0, W, H),
@@ -373,8 +370,6 @@ export function designLayout(name, L, data, seed) {
           '--sf-r': mm(SOFT.tab),
           '--sf-px': mm(SOFT.padX),
           '--sf-py': mm(SOFT.padY),
-          '--sf-color': colors.frame,
-          '--sf-ink': colors.ink,
         },
       };
     }

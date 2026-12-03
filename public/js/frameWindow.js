@@ -8,7 +8,6 @@ import { createPlayer, destroyPlayer } from './player.js';
 import { fetchNext } from './videoPool.js';
 import { setRectPx, postcardLayout } from './layout.js';
 import { pickDesign, designLayout, renderDecor } from './designs.js';
-import { frameColors } from './frameColor.js';
 import { posterColors } from './thumbColor.js';
 
 // YT embedが切替時に出すタイトル/ロゴ等のintro UIが消えるまで曇りで覆う時間
@@ -187,7 +186,7 @@ export class FrameWindow {
   }
 
   // サムネイル由来の色（thumbColor.jsの結果）をCSS変数に流す:
-  // --poster-bg = blobの地色 / borderのひし形の色、--poster-ink = blobの文字色。
+  // --poster-bg = blobの地色 / borderのひし形の色 / softframeの枠色、--poster-ink = blobの文字色。
   // nullなら外して各デザインの既定色に戻す
   setPoster(colors) {
     if (colors) {
@@ -317,7 +316,6 @@ export class FrameWindow {
           try {
             const player = await createPlayer(this.backEl(), data.videoId, this.playerEvent);
             this.preload = { player, data, playingAt: performance.now() };
-            frameColors(data.videoId); // softframe用の枠色を先に取っておく（結果はキャッシュされる）
             console.log(`[win${this.index}] preloaded "${data.title}"`);
             return;
           } catch (err) {
@@ -395,15 +393,14 @@ export class FrameWindow {
     console.log(`[win${this.index}] ▶ "${data.title}" (${data.channel})`);
 
     // intro UIが消えるまで曇ったまま待ち、デザインとキャプションを整えてからゆっくり晴らす。
-    // 待つあいだにsoftframe用の枠色をサムネイルから作る（失敗しても必ず何かの色で返る）
+    // 待つあいだにサムネイルから色を作る（blobの地色・borderのひし形・softframeの枠で共通）
     const poster = posterColors(data.videoId);
-    const [colors] = await Promise.all([frameColors(data.videoId), sleep(holdMs)]);
+    await sleep(holdMs);
     this.setPoster(await Promise.race([poster, sleep(POSTER_WAIT_MS).then(() => null)]));
     this.decorData = {
       locationName: data.locationName,
       timezone: data.timezone,
       videoId: data.videoId, // lettersの書体選択（動画ごとに決定的）に使う
-      colors,                // softframeの枠色と文字色
     };
     this.setDesign(pickDesign([this.design, ...this.getExcludeDesigns()]));
     this.setCaption(data);
