@@ -412,15 +412,27 @@ const BORDER_RADIUS = 2.5;
 const BORDER_COLORS = ['#d9482b', '#2c5aa0', '#2f7d5b', '#d7a11e', '#c2456e'];
 // 地名の筆記体。SCRIPT_FONTS_EXT はアクセント付きラテン文字（ę, ī 等）も持つ書体で、
 // ASCII以外を含む地名はこちらだけから選ぶ（字が欠けて別書体が混ざるのを避ける）
-const SCRIPT_FONTS = ['Yesteryear', 'Pacifico', 'Mrs Sheppards'];
+const SCRIPT_FONTS = [
+  { family: 'Damion', weight: 400 },
+  { family: 'Dancing Script', weight: 700 },
+  { family: 'Pacifico', weight: 400 },
+];
 const SCRIPT_FONTS_EXT = SCRIPT_FONTS; // 今の3書体はどれもlatin-extを持つ
-// 地名の幅（はがき幅に対する比。動画枠より少し広く、左右が縁の上にはみ出す）/
-// 文字サイズ上限 (mm, k=1。短い地名が縦に大きくなりすぎないための歯止め) /
-// 傾き (度) / 動画の高さに対する文字の中心位置
-const SCRIPT_W = 0.95;
-const SCRIPT_MAX = 58;
+// 地名は動画枠から左右に少しはみ出す大きさにする（インクの実寸で合わせる）:
+// はみ出し量 (片側 mm, k=1。ひし形の間の紙の切れ込み（深さ=帯幅の半分）に収まる程度) /
+// 傾き (度) / 動画の高さに対する文字の中心位置（ベースラインより上のインクの中心。
+// 文字が大きくて上下に収まらないときは収まる位置まで中央へ寄せる）。
+// 歯止めは2つ: 「傾けた文字の箱が動画の高さを超えない」と、下の SCRIPT_XH。
+// どちらかに当たる短い地名は左右にはみ出さない。
+// 文字はひし形の下の層に描く: 動画枠の外へ出た分は紙の切れ込みにだけ見え、
+// ひし形の上には乗らない
+const SCRIPT_OVER = 2;
 const SCRIPT_TILT = -7;
-const SCRIPT_CY = 0.58;
+const SCRIPT_CY = 0.68;
+// 小文字の背の高さ（x-height）の上限。動画の高さに対する割合。
+// 短い地名（"Taipei"）を枠幅まで広げると字が巨大になって映像が隠れるので、ここで頭打ちにする
+// （そのぶん短い地名は枠まで届かない）
+const SCRIPT_XH = 0.17;
 const SCRIPT_INK = '#f1e7d0'; // 生成り（真っ白だと映像から浮く）
 
 // blob: 動画の形が使える範囲の四辺の余白 (mm, k=1)
@@ -461,7 +473,7 @@ const BLOB_MIN = 0.25;
 // main.jsがここから<link>を組み立て、初回の実測に間に合うよう先読みする
 export const DESIGN_FONTS = [
   ...LETTER_FONTS.map((family) => ({ family, weight: 400 })),
-  ...SCRIPT_FONTS.map((family) => ({ family, weight: 400 })),
+  ...SCRIPT_FONTS,
   { family: BLOB_FONT, weight: BLOB_WEIGHT },
 ];
 
@@ -498,21 +510,48 @@ function borderSvg(L, data, video) {
   if (name === name.toUpperCase() && name !== name.toLowerCase()) {
     name = name.toLowerCase().replace(/(^|[\s-])\p{L}/gu, (m) => m.toUpperCase());
   }
-  const family = pickBy(/^[\x20-\x7e]*$/.test(name) ? SCRIPT_FONTS : SCRIPT_FONTS_EXT, data, 'script');
-  measureCtx.font = `100px "${family}", cursive`;
-  const adv = measureCtx.measureText(name).width / 100; // 送り幅 (em)
-  const fs = Math.min(SCRIPT_MAX * k, adv ? (SCRIPT_W * W) / adv : SCRIPT_MAX * k);
-  const cx = W / 2;
-  const cy = (video.y + video.h * SCRIPT_CY) / p;
+  const { family, weight } = pickBy(/^[\x20-\x7e]*$/.test(name) ? SCRIPT_FONTS : SCRIPT_FONTS_EXT, data, 'script');
+  measureCtx.font = `${weight} 100px "${family}", cursive`;
+  // インクの実寸 (em)。送り幅だと筆記体の入り/抜きの余白のぶん、はみ出し量が字によって変わる
+  const m = measureCtx.measureText(name);
+  const inkL = m.actualBoundingBoxLeft / 100;
+  const inkR = m.actualBoundingBoxRight / 100;
+  const inkUp = m.actualBoundingBoxAscent / 100;
+  const inkDown = m.actualBoundingBoxDescent / 100;
+  const inkW = inkL + inkR;
+  const inkH = inkUp + inkDown;
+  const xh = measureCtx.measureText('x').actualBoundingBoxAscent / 100;
+  const vw = video.w / p;
+  const vh = video.h / p;
+  const tilt = (Math.abs(SCRIPT_TILT) * Math.PI) / 180;
+  const cos = Math.cos(tilt);
+  const sin = Math.sin(tilt);
+  // 傾けると水平方向の幅が cos 倍に縮むので、そのぶん大きくしておく
+  const targetW = (vw + 2 * SCRIPT_OVER * k) / cos;
+  // 傾けたインクの箱の高さ (em)。これが動画の高さを超えない大きさまで
+  const boxH = inkH * cos + inkW * sin;
+  const maxFs = boxH > 0 ? vh / boxH : vh / 2;
+  const capFs = xh > 0 ? (vh * SCRIPT_XH) / xh : maxFs;
+  const fs = Math.min(maxFs, capFs, inkW > 0 ? targetW / inkW : maxFs);
+  // 縦位置はベースラインより上のインクだけで決める（その中心を (cx, cy) に置き、そこを軸に傾ける）。
+  // 下に伸びる字（p, j, g）の足まで含めて中心を取ると、足のある地名だけ全体が上にずれる。
+  // cy は好みの位置から、傾けた箱（足も含む）が動画の上下に収まる範囲へ寄せる
+  const up = ((inkUp / 2) * cos + (inkW / 2) * sin) * fs;
+  const down = ((inkUp / 2 + inkDown) * cos + (inkW / 2) * sin) * fs;
+  const cx = (video.x + video.w / 2) / p;
+  const cy = video.y / p + Math.min(Math.max(vh * SCRIPT_CY, up), vh - down);
+  const x0 = cx - ((inkR - inkL) / 2) * fs;
+  const y0 = cy + (inkUp / 2) * fs;
   const size = `width="${W * p}" height="${H * p}" viewBox="0 0 ${W} ${H}"`;
-  // 筆記体は生成りのベタ塗り。影はつけない（フラットな印刷物の見た目にする）
+  // 筆記体は生成りのベタ塗り。影はつけない（フラットな印刷物の見た目にする）。
+  // 文字 → ひし形の順に描く（ひし形が上）
   return `
   <svg style="position:absolute; inset:0" ${size}>
-    <path d="${d}" style="fill:var(--poster-bg, ${pickBy(BORDER_COLORS, data, 'border')})"/>
-    <text x="${f(cx)}" y="${f(cy + 0.28 * fs)}" text-anchor="middle"
+    <text x="${f(x0)}" y="${f(y0)}"
           transform="rotate(${SCRIPT_TILT} ${f(cx)} ${f(cy)})"
-          font-family="'${family}', cursive" font-size="${f(fs)}"
+          font-family="'${family}', cursive" font-weight="${weight}" font-size="${f(fs)}"
           fill="${SCRIPT_INK}">${escapeHtml(name)}</text>
+    <path d="${d}" style="fill:var(--poster-bg, ${pickBy(BORDER_COLORS, data, 'border')})"/>
   </svg>`;
 }
 
