@@ -1,5 +1,5 @@
 // サムネイルの代表色 → その反対色（ポスターの地色）と、読みやすい文字色を求める。
-// blob（地色・文字色）、border（ひし形の色）、softframe（枠の色）で使う。結果はvideoIdごとにキャッシュする。
+// blob（地色・文字色）、border（ひし形の色）、softframe（枠の色）で使う。
 //
 // 代表色: 平均色だと濁った灰色になりがちなので、彩度（クロマ）で重み付けした
 // 色相ヒストグラムの最頻ビンを「代表的な色相」とする。
@@ -13,6 +13,12 @@ export const INK_DARK = '#2b2a28';
 // mqdefault(320×180)は16:9で黒帯がなく、Access-Control-Allow-Origin: * が付く
 // （hqdefaultは4:3で上下に黒帯が入り、代表色が黒に引っ張られる）
 const thumbUrl = (id) => `https://i.ytimg.com/vi/${encodeURIComponent(id)}/mqdefault.jpg`;
+// 再生中の映像（YouTubeのiframe）は別オリジンなので画素を読めない。いちばん近いのが
+// このサムネイルで、ライブ配信ではYouTubeが配信中の映像から作り直している。
+// ただし max-age=7200 で返るため、そのまま読むと最大2時間前の絵になる。URLに毎回ちがう
+// 印（?t=）を付けて取り直す（それでも200とCORSヘッダが返ることは確認済み）。
+// 切替の少し前の先読みで取った色は、表示のときにそのまま使う
+const FRESH_MS = 5 * 60 * 1000;
 
 const SAMPLE_W = 32;
 const SAMPLE_H = 18;
@@ -119,25 +125,34 @@ function colorsFrom({ hue, meanL }, videoId) {
   return { bg: `rgb(${rgb.join(', ')})`, ink };
 }
 
-const cache = new Map(); // videoId → Promise<{ bg, ink } | null>
+const recent = new Map();   // videoId → { at, promise }（FRESH_MS以内の計算を使い回す）
+const lastGood = new Map(); // videoId → { bg, ink }（取り直しに失敗したときの控え）
 
-// サムネイルが読めない（ロード失敗・CORS不可）ときはnull。呼び側が既定色にフォールバックする
+// 表示のたびに、できたてのサムネイルから色を作り直す。同じカメラでも昼と夜で映像の色は
+// 変わるので、前に出たときの色は使わない（FRESH_MS以内の先読みぶんだけ使い回す）。
+// 取り直しに失敗したら（ロード失敗・CORS不可）前回の色、それもなければnull。
+// nullのときは呼び側が既定色にフォールバックする
 export function posterColors(videoId) {
   if (!videoId) return Promise.resolve(null);
-  if (!cache.has(videoId)) {
-    cache.set(videoId, new Promise((resolve) => {
-      const img = new Image();
-      img.crossOrigin = 'anonymous';
-      img.onload = () => {
-        try {
-          resolve(colorsFrom(analyze(img), videoId));
-        } catch {
-          resolve(null);
-        }
-      };
-      img.onerror = () => resolve(null);
-      img.src = thumbUrl(videoId);
-    }));
-  }
-  return cache.get(videoId);
+  const now = Date.now();
+  const hit = recent.get(videoId);
+  if (hit && now - hit.at < FRESH_MS) return hit.promise;
+  const promise = new Promise((resolve) => {
+    const fallback = () => resolve(lastGood.get(videoId) || null);
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      try {
+        const colors = colorsFrom(analyze(img), videoId);
+        lastGood.set(videoId, colors);
+        resolve(colors);
+      } catch {
+        fallback();
+      }
+    };
+    img.onerror = fallback;
+    img.src = `${thumbUrl(videoId)}?t=${now}`;
+  });
+  recent.set(videoId, { at: now, promise });
+  return promise;
 }

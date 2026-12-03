@@ -311,7 +311,7 @@ export class FrameWindow {
       try {
         for (let attempt = 1; attempt <= PRELOAD_ATTEMPTS && !this.isSwitching; attempt++) {
           const data = await fetchNext(this.getExcludeIds());
-          posterColors(data.videoId); // 色解析を先に走らせておく（結果はキャッシュされる）
+          posterColors(data.videoId); // 色解析を先に走らせておく（表示のときに使い回す）
           this.debug(`── ${new Date().toLocaleTimeString('en-GB')} preload ${attempt}/${PRELOAD_ATTEMPTS} ${data.videoId}`);
           try {
             const player = await createPlayer(this.backEl(), data.videoId, this.playerEvent);
