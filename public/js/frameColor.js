@@ -19,7 +19,7 @@ const TONES = ['opposite', 'similar'];
 const FORCED_TONE = new URLSearchParams(location.search).get('tone');
 
 // 枠の明度の範囲と狙う彩度（OKLCH）。この帯に収めることで、どの色相でも
-// 「映像の上に乗るポップな色面」になり、濃いインクの文字が読める
+// 「映像の上に乗るポップな色面」になる
 const L_MIN = 0.62;
 const L_MAX = 0.84;
 const L_PREF = 0.74;       // 反対色のときの好みの明度
@@ -28,6 +28,8 @@ const C_SIMILAR = { min: 0.15, max: 0.19, boost: 1.8 }; // 同系色: 元の彩�
 // 平均彩度がこれ未満の画像（夜景・雪・霧）は色相が信用できないので動画IDから決める
 const ACHROMATIC = 0.012;
 const HUE_BINS = 24;
+// 文字はどの枠色でも白（ユーザー指定。枠が明るい黄・水色のときはコントラストが低くなる）
+const INK = 'rgb(255, 255, 255)';
 
 // --- sRGB <-> OKLab ---
 
@@ -84,17 +86,6 @@ function oklchToRgb(L, C, h) {
 }
 
 const css = (rgb) => `rgb(${rgb.join(', ')})`;
-
-// WCAGの相対輝度とコントラスト比（文字インクの選択用）
-function luminance(rgb) {
-  const [r, g, b] = rgb.map((c) => toLinear(c / 255));
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-}
-function contrast(a, b) {
-  const la = luminance(a);
-  const lb = luminance(b);
-  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
-}
 
 // --- 代表色 ---
 
@@ -188,11 +179,7 @@ function buildColors(dom, tone, videoId) {
     color = vividColor((dom.h + 180) % 360, C_VIVID, L_PREF);
   }
   const frame = oklchToRgb(color.L, color.C, color.h);
-  // 文字は枠と同じ色相に寄せた濃色か淡色の、コントラストが高いほう
-  const dark = oklchToRgb(0.22, 0.05, color.h);
-  const light = oklchToRgb(0.985, 0.015, color.h);
-  const ink = contrast(frame, dark) >= contrast(frame, light) ? dark : light;
-  return { frame: css(frame), ink: css(ink) };
+  return { frame: css(frame), ink: INK };
 }
 
 function loadThumb(videoId) {

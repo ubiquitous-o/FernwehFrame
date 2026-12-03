@@ -46,7 +46,7 @@ const SOFT = {
   under: 1,      // 動画を枠の下にもぐり込ませる量（枠の内縁から黒が覗かないように）
 };
 // 色が未取得のとき（通常は起きない）の枠色と文字色
-const SOFT_FALLBACK = { frame: 'rgb(255, 122, 51)', ink: 'rgb(38, 20, 8)' };
+const SOFT_FALLBACK = { frame: 'rgb(255, 122, 51)', ink: 'rgb(255, 255, 255)' };
 
 const INK_BLUE = 'rgba(33, 60, 122, 0.82)';   // 消印インク
 
