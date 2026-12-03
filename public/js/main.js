@@ -2,7 +2,7 @@
 // 窓のDOMは#window-templateからここで生成する（マークアップの単一ソース）。
 // 窓ごとに独立したプレイヤーを持ち、毎時 :00 / :20 / :40 にスタガー切替する。
 import { loadLayout, windowRects, applyBgBrightness } from './layout.js';
-import { FrameWindow, FONTS } from './frameWindow.js';
+import { FrameWindow, FONTS, DIGITAL_FONTS } from './frameWindow.js';
 import { initCalibration } from './calibration.js';
 import { initInput } from './input.js';
 
@@ -21,11 +21,13 @@ const PRELOAD_LEAD_MS = 2 * 60 * 1000;
 let ytApiReady = false;
 
 // --- キャプション用フォントのロード ---
-// FONTS（frameWindow.js）が唯一のソース。ここでcss2 URLを組み立てて注入する。
+// FONTSとDIGITAL_FONTS（frameWindow.js）が唯一のソース。ここでcss2 URLを組み立てて注入する。
+// 1つでも存在しない書体名が混ざるとリクエスト全体が400になり全書体が落ちるので注意
 const fontsLink = document.createElement('link');
 fontsLink.rel = 'stylesheet';
 fontsLink.href = 'https://fonts.googleapis.com/css2?'
-  + FONTS.map((f) => `family=${f.replaceAll(' ', '+')}`).join('&')
+  + [...new Set([...FONTS, ...DIGITAL_FONTS])]
+    .map((f) => `family=${f.replaceAll(' ', '+')}`).join('&')
   // lettersデザインの地名マスク専用書体（キャプションのローテには入れない）。
   // designs.jsのLETTER_FONTSと対で管理する
   + '&family=Climate+Crisis&family=Oi&family=Ultra'
