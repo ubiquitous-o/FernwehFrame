@@ -182,13 +182,10 @@ body.calibrating { cursor: default; }
 
 /* ソフトフレーム: 映像の上に柔らかい線の色枠が乗る。
    枠 = 内側が角丸の輪（.sf-ring）+ 文字の乗るタブ2つ（左上=タイトル、右下=地名と時刻）。
-   タブは文字の実寸なりに伸び、輪との付け根は内側にえぐった丸みでつなぐ（全部の角が丸い
-   一筆書きの形に見える）。寸法 --sf-* と色 --sf-color / --sf-ink はJSが窓ごとに設定する
+   タブは文字の実寸なりに伸び、輪との付け根は内側にえぐった丸みでつなぐ（映像の窓の
+   輪郭は全部の角が丸い一筆書きに見える）。はがきの外周は他のデザインと同じ直角。
+   寸法 --sf-* と色 --sf-color / --sf-ink はJSが窓ごとに設定する
    （designs.jsのSOFT、色はframeColor.jsが映像の代表色から作る） */
-.design-softframe .win-card {
-  border-radius: var(--sf-outer);
-  overflow: hidden;
-}
 
 /* 輪: 窓の形の箱の外側を、広げた影で塗りつぶす（はみ出しは.win-decorが切る） */
 .sf-ring {
