@@ -3,7 +3,7 @@
 // localStorageへ保存する。
 import {
   saveLayout, resetLayout, centerOrigin,
-  RODALM, POSTCARD, apertureMm, BG_BRIGHTNESS, clampCard, cardScale,
+  RODALM, POSTCARD, apertureMm, clampCard, cardScale,
   getPxPerMm, setDisplayWidthMm, getDisplayWidthMm,
 } from './layout.js';
 
@@ -64,7 +64,6 @@ export function initCalibration(ctx) {
       `TARGET: ${targetLabel()}`,
       `scale: ${L.scale.toFixed(3)} px/mm  (frame ${Math.round(RODALM.frameW * L.scale)}x${Math.round(RODALM.frameH * L.scale)}px)`,
       `origin: ${Math.round(L.originX)}, ${Math.round(L.originY)}`,
-      `bg brightness: ${L.bg.toFixed(2)}`,
       // はがきの実寸と比率。content = 文字・余白・装飾のスケール（148×100を1.00とする）
       `postcard: ${card.w}x${card.h}mm  ratio ${(card.w / card.h).toFixed(2)}`
         + `  content x${cardScale(card).toFixed(2)}${isDefault ? '  (hagaki)' : ''}`,
@@ -211,16 +210,6 @@ export function initCalibration(ctx) {
         if (selected === 'card') resizeCard(0, step);
         else if (selected !== 'all') { L.wins[selected].dh += step; refresh(); }
         return true;
-      case ',': case '<':
-      case '.': case '>': {
-        // 窓の生成り背景の明るさ（全窓共通。はがきの紙は変えない）
-        const dir = (e.key === ',' || e.key === '<') ? -1 : 1;
-        const d = big ? BG_BRIGHTNESS.bigStep : BG_BRIGHTNESS.step;
-        L.bg = Math.min(BG_BRIGHTNESS.max,
-          Math.max(BG_BRIGHTNESS.min, +(L.bg + dir * d).toFixed(2)));
-        refresh();
-        return true;
-      }
       case 'm': case 'M':
         showMonitorInput();
         return true;
