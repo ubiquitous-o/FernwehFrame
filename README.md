@@ -28,6 +28,9 @@ Based on [Fernweh](https://github.com/ubiquitous-o/Fernweh) — the video discov
     re-rolled on every switch so a window never shows the same design twice
     in a row
   → rendered area 180×130 mm, aperture 170×120 mm (5 mm bleed on all sides)
+  → the paper (the design's base color, texture and relief) fills the whole
+    rendered area, not just the card: enlarge the card to the aperture and
+    the bleed around it stays the same color
   → windows stacked vertically (frame in portrait orientation)
   → window 1 switches at :00, window 2 at :20, window 3 at :40
   → next video preloads in a hidden back slot ~1 min before each scheduled
@@ -75,7 +78,6 @@ The three on-screen rectangles default to RÖDALM's real dimensions in portrait 
 | Arrow keys | Move selection (`Shift` = ×10) — with the postcard selected, `←`/`→` = width, `↑`/`↓` = height |
 | `-` / `=` | Scale (whole frame) / width (window or postcard) |
 | `[` / `]` | Height (window or postcard) |
-| `,` / `.` | Background brightness — darken / brighten the off-white mat around the postcards (`Shift` = ×5; the postcard paper itself is unaffected) |
 | `M` | Enter the monitor's visible width in mm → true physical scale (windows become real 180×130 mm) |
 | `R` | Reset to defaults |
 | `C` / `Esc` | Save & exit |

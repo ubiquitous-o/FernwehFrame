@@ -7,10 +7,6 @@
   --text-primary: rgba(255, 255, 255, 0.92);
   /* すりガラスが曇り切る/晴れるまでの時間。JS(frameWindow.js)もこの値を読む */
   --frost-ms: 900ms;
-  /* 窓の生成り背景のRGB三つ組。基準色はlayout.jsのBG_WIN_RGBと対で管理し、
-     キャリブレーションの明るさ調整(, / .)がJSから係数を乗じて上書きする。
-     はがきの紙(.win-card)は対象外 */
-  --bg-win: 231, 223, 204;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -36,18 +32,21 @@ body.calibrating { cursor: default; }
 .frame-window {
   position: absolute;
   overflow: hidden;
-  background: rgb(var(--bg-win)); /* 窓全体は落ち着いた生成り。はがきはこの上に浮かぶ */
+  /* 紙はこの窓（描画領域180×130mm）全面に敷く。はがき(.win-card)の外＝額縁の開口から
+     はみ出す安全地帯も、はがきの地と同じ色・同じ紙が地続きになる（印刷の塗り足しと同じ）。
+     はがきを開口ぴったりに拡大して使うとき、位置が少しずれても縁に別の色が出ない。
+     地の色は --card-base。デザインが差し替える（blob=ポスターの地色、softframe=枠の色）。
+     multiplyでテクスチャに色を乗せる: この色を変えるだけで紙のトーンを調整できる
+     （ロード前・失敗時は無地色にフォールバック） */
+  background: var(--card-base, #f9f4e9) url('../img/paper.jpg') center / cover no-repeat;
+  background-blend-mode: multiply;
+  isolation: isolate; /* 紙の凹凸(.win-grain)の合成相手をこの窓の中に限る */
 }
 
 /* はがき実寸(148×100mm)のカード。位置・サイズはJSがmm定数から算出。
-   紙テクスチャを敷く（ロード前・失敗時は近い無地色にフォールバック） */
+   レイアウトの枠だけで、地は塗らない（紙は.frame-windowのもの） */
 .win-card {
   position: absolute;
-  /* multiplyでテクスチャに色を乗せる: この色を変えるだけで紙のトーンを調整できる */
-  background: #f9f4e9 url('../img/paper.jpg') center / cover no-repeat;
-  background-blend-mode: multiply;
-  box-shadow: 0 1px 6px rgba(60, 45, 30, 0.3);
-  isolation: isolate; /* 紙の凹凸(.win-grain)の合成相手をこのはがきの中に限る */
 }
 
 /* 動画のフチ自体をJS生成のミシン目パスでクリップする。
@@ -58,14 +57,14 @@ body.calibrating { cursor: default; }
   background: #000;
 }
 
-/* はがき全面に重ねる紙の凹凸。映像・文字・装飾（消印、縁、色面）のすべてに乗せて、
-   どれも同じ紙に刷ったように見せる。全デザイン共通。
+/* 窓全面（はがきと、その外の安全地帯）に重ねる紙の凹凸。映像・文字・装飾（消印、縁、
+   色面）のすべてに乗せて、どれも同じ紙に刷ったように見せる。全デザイン共通。
    paper-grain.jpg は paper.jpg から繊維の凹凸だけを抜き出したもの（グレースケール化 →
    半径14pxのぼかしを引いて大きなムラを捨てる → 中間グレー0.5を中心に約6倍へ増幅）。
    paper.jpg そのままは白地に淡い繊維で、乗算しても映像の上ではほぼ見えないうえ全体が
    暗くなる。0.5中心の画像を hard-light で重ねると、明るい繊維は下の絵を明るく・暗い谷は
    暗くするだけで全体の明るさは変わらず、夜景の黒の上にも繊維が出る。
-   紙面(.win-card)のテクスチャと同じ矩形・倍率なので、紙の繊維と凹凸の位置が一致する。
+   紙(.frame-window)のテクスチャと同じ矩形・倍率なので、紙の繊維と凹凸の位置が一致する。
    強さは --grain（不透明度）で調整する。
    z-indexはキャプション（softframeのz-index:1）とデバッグ表示の裏スロットより上 */
 .win-grain {
@@ -190,6 +189,13 @@ body.calibrating { cursor: default; }
   overflow: hidden;
 }
 
+/* はがきの外（安全地帯）も枠と同じ色で塗る。枠は紙テクスチャなしのベタ色
+   （凹凸は.win-grainが乗せる）なので、外側もテクスチャを敷かずに色を揃える */
+.frame-window.design-softframe {
+  --card-base: var(--sf-color);
+  background-image: none;
+}
+
 /* 輪: 窓の形の箱の外側を、広げた影で塗りつぶす（はみ出しは.win-decorが切る） */
 .sf-ring {
   position: absolute;
@@ -295,9 +301,10 @@ body.calibrating { cursor: default; }
 /* ブロブ: はがき全面を色地にし、動画は有機的な形の切り抜きでだけ見せるポスター風。
    地色 --poster-bg と文字色 --poster-ink はサムネイルの代表色からJS
    （thumbColor.js → frameWindow.js）が窓ごとに設定する。未設定時は既定の青＋淡い白。
-   紙テクスチャはmultiplyのまま色だけ差し替える */
-.design-blob .win-card {
-  background-color: var(--poster-bg, #2f43b8);
+   紙テクスチャはmultiplyのまま色だけ差し替える。紙は窓全面のものなので、
+   はがきの外（安全地帯）まで同じ色地が続く */
+.frame-window.design-blob {
+  --card-base: var(--poster-bg, #2f43b8);
 }
 
 /* キャプション枠ははがきの文字マージンの内側いっぱい（designs.js）。
@@ -397,7 +404,13 @@ body.debug .win-video:not(.win-front) { z-index: 1; }
 body.debug .win-video-box { clip-path: none !important; }
 
 /* --- キャリブレーション用ガイド（Cキー中のみ表示） --- */
-/* 緑=描画180×130（.frame-windowのoutline） / シアン=開口 / オレンジ=はがき(.win-card) */
+/* 白（選択中は緑）=描画180×130（.frame-window） / シアン=開口 / オレンジ=はがき(.win-card)。
+   3本とも窓の最前面（紙の凹凸・すりガラス・デザインの装飾より上）に重ねる:
+   要素自身のoutlineだと、softframeの枠やborderのひし形（.win-decor）の下に隠れる。
+   線の内外に暗い細線を添えて、白い紙の上でも、枠色がシアンやオレンジのsoftframeの
+   上でも見えるようにする（--cal-edge） */
+:root { --cal-edge: rgba(0, 0, 0, 0.55); }
+
 .cal-rect {
   position: absolute;
   display: none;
@@ -408,18 +421,27 @@ body.debug .win-video-box { clip-path: none !important; }
 
 body.calibrating .cal-rect { display: block; }
 
-.cal-aperture { border: 1px dashed rgba(80, 220, 255, 0.9); }
-
-body.calibrating .win-card {
-  outline: 1px dashed rgba(255, 170, 60, 0.9);
-  outline-offset: -1px;
+.cal-aperture {
+  border: 1px dashed rgba(80, 220, 255, 0.95);
+  box-shadow: 0 0 0 1px var(--cal-edge), inset 0 0 0 1px var(--cal-edge);
 }
+
+body.calibrating .frame-window::after,
+body.calibrating .win-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  box-sizing: border-box;
+  border-radius: inherit; /* softframeのはがきは外側が角丸 */
+  box-shadow: 0 0 0 1px var(--cal-edge), inset 0 0 0 1px var(--cal-edge);
+}
+
+body.calibrating .win-card::after { border: 1px dashed rgba(255, 170, 60, 0.95); }
 
 /* Pキーではがきサイズを調整中: 全窓のはがきを強調 */
-body.calibrating.cal-card .win-card {
-  outline: 2px solid var(--accent);
-  outline-offset: -2px;
-}
+body.calibrating.cal-card .win-card::after { border: 2px solid var(--accent); }
 
 /* --- キャリブレーションUI --- */
 .win-label {
@@ -436,20 +458,10 @@ body.calibrating.cal-card .win-card {
 
 body.calibrating .win-label { opacity: 1; }
 
-body.calibrating .frame-window {
-  outline: 1px dashed rgba(255, 255, 255, 0.5);
-  outline-offset: -1px;
-}
+body.calibrating .frame-window::after { border: 1px dashed rgba(255, 255, 255, 0.9); }
 
-body.calibrating .frame-window.cal-selected {
-  outline: 2px solid var(--accent);
-  outline-offset: -2px;
-}
-
-body.calibrating.cal-all .frame-window {
-  outline: 2px solid var(--accent);
-  outline-offset: -2px;
-}
+body.calibrating .frame-window.cal-selected::after,
+body.calibrating.cal-all .frame-window::after { border: 2px solid var(--accent); }
 
 /* 画面中央に固定。窓の位置に依存しない */
 #cal-help {
