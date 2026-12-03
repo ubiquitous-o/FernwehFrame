@@ -161,11 +161,32 @@ const LETTERS_X = 3;  // 左右
 //   1. 上下左右のマージンまでギリギリに引き伸ばす
 //   2. 2行以上のとき行間は0
 // canvasのmeasureText().actualBoundingBox*でインク（実際に描かれる形）の
-// 実寸を測り、各行のインクが自分の帯（幅W-2X × 行高）にぴったり一致する
-// transformを計算する。SVGテキストのgetBBox()は書体のem枠（内部余白込み）を
-// 返してしまい行間が空くため使わない。
+// 実寸を測り、インクが帯（幅W-2X × 行高）にぴったり一致するtransformを計算する。
+// SVGテキストのgetBBox()は書体のem枠（内部余白込み）を返してしまい行間が
+// 空くため使わない。
+//
+// 縦は「1文字ずつ」帯の上下に合わせる。行全体のインク枠で合わせると、
+// 丸い字（S・O・C・B等）のオーバーシュートぶん平らな字（E・H・I等）が帯に届かず、
+// 字ごとに高さが揃わない／行間が字によって空いたり詰まったりする
+// （Oiのように字ごとの高さがばらつく書体や、縦に大きく伸ばす1行のときに目立つ）。
+// 横は行全体で1つの縮尺（字間・カーニングは書体のまま）。
 // clipPathUnits=userSpaceOnUseなので座標は対象要素のpx（mm×p）。
 const measureCtx = document.createElement('canvas').getContext('2d');
+
+// 大文字高（H）に対してこの比以上の背がある字は、帯の上下いっぱいに伸ばす。
+// 未満（ハイフン・ピリオド・アポストロフィ等）は伸ばさず、Hが帯を埋める縮尺で
+// 本来の高さ位置に置く
+const LETTERS_FULL_RATIO = 0.7;
+// 行の継ぎ目を隣の行へこれだけ(px)重ねる。ぴったり突き合わせると
+// アンチエイリアスで髪の毛ほどの紙色の線が出るため
+const LETTERS_SEAM_PX = 0.5;
+
+// 1文字ずつに分ける（結合文字やサロゲートペアを割らない）
+function graphemes(s) {
+  return Intl.Segmenter
+    ? Array.from(new Intl.Segmenter().segment(s), (g) => g.segment)
+    : Array.from(s);
+}
 
 function lettersClipDefs(L, data, seed) {
   const { pxMm: p, k } = L;
@@ -180,18 +201,34 @@ function lettersClipDefs(L, data, seed) {
   const fontAttr = `'${FAMILY}', 'Arial Black', Arial, sans-serif`;
 
   measureCtx.font = `100px "${FAMILY}", "Arial Black", Arial, sans-serif`;
+  // 基準の大文字高（上下が平らな字）
+  const ref = measureCtx.measureText('H');
+  const refH = ref.actualBoundingBoxAscent + ref.actualBoundingBoxDescent;
   const texts = shown.map((t, i) => {
     const m = measureCtx.measureText(t);
     const inkW = m.actualBoundingBoxLeft + m.actualBoundingBoxRight;
-    const inkH = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
-    if (!inkW || !inkH) return '';
+    if (!inkW || !refH) return '';
     // 描画はx=0,y=0（ベースライン）: インクはx∈[-left, right], y∈[-ascent, descent]
     const sx = (targetW * p) / inkW;
-    const sy = (lh * p) / inkH;
-    const tx = X * p + sx * m.actualBoundingBoxLeft;
-    const ty = (M + lh * i) * p + sy * m.actualBoundingBoxAscent;
-    return `<text transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)}) scale(${sx.toFixed(3)} ${sy.toFixed(3)})"
-    font-family="${fontAttr}" font-size="100">${escapeHtml(t)}</text>`;
+    const top = (M + lh * i) * p;
+    const bandH = lh * p + (i < shown.length - 1 ? LETTERS_SEAM_PX : 0);
+    let prefix = '';
+    return graphemes(t).map((ch) => {
+      prefix += ch;
+      const g = measureCtx.measureText(ch);
+      const gW = g.actualBoundingBoxLeft + g.actualBoundingBoxRight;
+      const gH = g.actualBoundingBoxAscent + g.actualBoundingBoxDescent;
+      if (!(gW > 0) || !(gH > 0)) return ''; // 空白
+      // この字の原点x = ここまでの送り幅（カーニング込み） − この字単体の送り幅
+      const x = measureCtx.measureText(prefix).width - g.width;
+      const full = gH >= LETTERS_FULL_RATIO * refH;
+      const sy = bandH / (full ? gH : refH);
+      const asc = full ? g.actualBoundingBoxAscent : ref.actualBoundingBoxAscent;
+      const tx = X * p + sx * (m.actualBoundingBoxLeft + x);
+      const ty = top + sy * asc;
+      return `<text transform="translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${sx.toFixed(4)} ${sy.toFixed(4)})"
+    font-family="${fontAttr}" font-size="100">${escapeHtml(ch)}</text>`;
+    }).join('');
   }).join('');
   return `
   <svg width="0" height="0" style="position:absolute">
