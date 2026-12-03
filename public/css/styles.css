@@ -47,6 +47,7 @@ body.calibrating { cursor: default; }
   background: #f9f4e9 url('../img/paper.jpg') center / cover no-repeat;
   background-blend-mode: multiply;
   box-shadow: 0 1px 6px rgba(60, 45, 30, 0.3);
+  isolation: isolate; /* 紙の凹凸(.win-grain)の合成相手をこのはがきの中に限る */
 }
 
 /* 動画のフチ自体をJS生成のミシン目パスでクリップする。
@@ -55,6 +56,26 @@ body.calibrating { cursor: default; }
   position: absolute;
   overflow: hidden;
   background: #000;
+}
+
+/* はがき全面に重ねる紙の凹凸。映像・文字・装飾（消印、縁、色面）のすべてに乗せて、
+   どれも同じ紙に刷ったように見せる。全デザイン共通。
+   paper-grain.jpg は paper.jpg から繊維の凹凸だけを抜き出したもの（グレースケール化 →
+   半径14pxのぼかしを引いて大きなムラを捨てる → 中間グレー0.5を中心に約6倍へ増幅）。
+   paper.jpg そのままは白地に淡い繊維で、乗算しても映像の上ではほぼ見えないうえ全体が
+   暗くなる。0.5中心の画像を hard-light で重ねると、明るい繊維は下の絵を明るく・暗い谷は
+   暗くするだけで全体の明るさは変わらず、夜景の黒の上にも繊維が出る。
+   紙面(.win-card)のテクスチャと同じ矩形・倍率なので、紙の繊維と凹凸の位置が一致する。
+   強さは --grain（不透明度）で調整する。
+   z-indexはキャプション（softframeのz-index:1）とデバッグ表示の裏スロットより上 */
+.win-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: url('../img/paper-grain.jpg') center / cover no-repeat;
+  mix-blend-mode: hard-light;
+  opacity: var(--grain, 0.2);
 }
 
 /* 表裏2スロット構成。表(.win-front)だけ可視。裏はプリロード中のプレイヤーを
@@ -176,6 +197,113 @@ body.calibrating { cursor: default; }
   width: max-content;
   max-width: 100%;
 }
+
+/* ソフトフレーム: 映像の上に柔らかい線の色枠が乗る。
+   枠 = 内側が角丸の輪（.sf-ring）+ 文字の乗るタブ2つ（左上=タイトル、右下=地名と時刻）。
+   タブは文字の実寸なりに伸び、輪との付け根は内側にえぐった丸みでつなぐ（全部の角が丸い
+   一筆書きの形に見える）。寸法 --sf-* と色 --sf-color / --sf-ink はJSが窓ごとに設定する
+   （designs.jsのSOFT、色はframeColor.jsが映像の代表色から作る） */
+.design-softframe .win-card {
+  border-radius: var(--sf-outer);
+  overflow: hidden;
+}
+
+/* 輪: 窓の形の箱の外側を、広げた影で塗りつぶす（はみ出しは.win-decorが切る） */
+.sf-ring {
+  position: absolute;
+  inset: var(--sf-b);
+  border-radius: var(--sf-hole);
+  box-shadow: 0 0 0 calc(var(--sf-b) * 4) var(--sf-color);
+}
+
+/* キャプションははがき全面。枠（.win-decor）より上に出す */
+.design-softframe .win-caption {
+  display: block;
+  overflow: visible;
+  z-index: 1;
+  color: var(--sf-ink);
+  line-height: 1.25;
+}
+
+/* タブ: はがきの角から生える色面。輪の帯と重なる部分ごと塗るので継ぎ目が出ない。
+   最小寸法は「窓の角丸を覆い、かつ付け根のえぐり+角丸のS字が収まる」大きさ */
+.design-softframe .win-title,
+.design-softframe .win-meta {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  max-width: 72%;
+  min-width: calc(var(--sf-b) + max(var(--sf-hole), var(--sf-r) * 2));
+  min-height: calc(var(--sf-b) + max(var(--sf-hole), var(--sf-r) * 2));
+  background: var(--sf-color);
+}
+
+/* 文字は帯の内側に寄りすぎないよう、帯幅の半分ほどタブの中へ入れる */
+.design-softframe .win-title {
+  top: 0;
+  left: 0;
+  align-items: center;
+  overflow: visible; /* 付け根の丸み（疑似要素）を外へ出す。…省略は内側のspanが担う */
+  padding: calc(var(--sf-b) * 0.5 + var(--sf-py)) var(--sf-px)
+    var(--sf-py) calc(var(--sf-b) * 0.5 + var(--sf-px));
+  border-bottom-right-radius: var(--sf-r);
+}
+
+.design-softframe .win-title-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.design-softframe .win-meta {
+  right: 0;
+  bottom: 0;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.2em;
+  padding: var(--sf-py) calc(var(--sf-b) * 0.5 + var(--sf-px))
+    calc(var(--sf-b) * 0.5 + var(--sf-py)) var(--sf-px);
+  border-top-left-radius: var(--sf-r);
+}
+
+.design-softframe .win-location,
+.design-softframe .win-time {
+  max-width: 100%;
+  color: inherit;
+}
+
+/* 付け根のえぐり: タブと輪の帯がつくる入隅を、円を抜いた色面で埋める。
+   箱は1px大きくしてタブ・帯に重ね、サブピクセル位置でも隙間から映像が覗かないようにする。
+   グラデーションの境目に1pxの幅を持たせて縁をなめらかにする */
+.design-softframe .win-title::before,
+.design-softframe .win-title::after,
+.design-softframe .win-meta::before,
+.design-softframe .win-meta::after {
+  content: '';
+  position: absolute;
+  width: calc(var(--sf-r) + 1px);
+  height: calc(var(--sf-r) + 1px);
+  pointer-events: none;
+}
+
+/* 左上タブ: 映像は右下側。タブの右（上の帯沿い）と、タブの下（左の帯沿い） */
+.design-softframe .win-title::before,
+.design-softframe .win-title::after {
+  background: radial-gradient(circle at 100% 100%,
+    transparent calc(var(--sf-r) - 0.5px), var(--sf-color) calc(var(--sf-r) + 0.5px));
+}
+.design-softframe .win-title::before { left: calc(100% - 1px); top: calc(var(--sf-b) - 1px); }
+.design-softframe .win-title::after { top: calc(100% - 1px); left: calc(var(--sf-b) - 1px); }
+
+/* 右下タブ: 映像は左上側。タブの左（下の帯沿い）と、タブの上（右の帯沿い） */
+.design-softframe .win-meta::before,
+.design-softframe .win-meta::after {
+  background: radial-gradient(circle at 0 0,
+    transparent calc(var(--sf-r) - 0.5px), var(--sf-color) calc(var(--sf-r) + 0.5px));
+}
+.design-softframe .win-meta::before { right: calc(100% - 1px); bottom: calc(var(--sf-b) - 1px); }
+.design-softframe .win-meta::after { bottom: calc(100% - 1px); right: calc(var(--sf-b) - 1px); }
 
 /* --- すりガラス遷移 --- */
 /* 切替時にガラスが徐々に曇り、曇り切った下でロード、完了後にゆっくり晴れる。

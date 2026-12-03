@@ -32,13 +32,17 @@
       <!-- 表裏2スロット: 裏に次の動画をプリロードして切替時にswapする -->
       <div class="win-video-box"><div class="win-video win-front"></div><div class="win-video"></div></div>
       <div class="win-caption">
-        <div class="win-title"></div>
+        <!-- 文字は内側のspanに入れる: softframeは.win-title自体をタブ（色面）にして
+             外へ付け根の丸みを生やすため、省略(…)のクリップを内側に持たせる -->
+        <div class="win-title"><span class="win-title-text"></span></div>
         <div class="win-meta">
           <span class="win-location"></span>
           <span class="win-time"></span>
         </div>
       </div>
       <div class="win-decor"></div>
+      <!-- はがき全面に重ねる紙の凹凸。映像・文字・装飾のすべてを紙に刷ったように見せる -->
+      <div class="win-grain"></div>
     </div>
     <div class="cal-rect cal-aperture"></div>
     <div class="win-frost"></div>
