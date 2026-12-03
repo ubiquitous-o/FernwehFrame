@@ -40,7 +40,6 @@ const FULLBLEED_PAD = 4;
 const SOFT = {
   border: 4.5,   // 枠の帯幅
   hole: 7,       // 枠の内側（映像の窓）の角丸半径
-  outer: 5,      // はがき外周の角丸半径
   tab: 4,        // タブ（文字の乗る張り出し）の角丸と、枠との付け根のえぐりの半径
   padX: 4,       // タブ内の文字の左右余白
   padY: 2.6,     // タブ内の文字の上下余白
@@ -371,7 +370,6 @@ export function designLayout(name, L, data, seed) {
         vars: {
           '--sf-b': mm(SOFT.border),
           '--sf-hole': mm(SOFT.hole),
-          '--sf-outer': mm(SOFT.outer),
           '--sf-r': mm(SOFT.tab),
           '--sf-px': mm(SOFT.padX),
           '--sf-py': mm(SOFT.padY),
