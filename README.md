@@ -61,10 +61,10 @@ Each switch picks a random design for the window — never the same one twice in
 | `fullbleed` | Video across the card with a thin even margin; title top-left, time top-right, location bottom-right |
 | `letters` | The location name in huge Climate Crisis type, video visible only through the letters; no title or time |
 | `border` | Diamond-pattern border (same color rule as `blob`: the opposite of the thumbnail's dominant color), rounded video filling the inside, the place name in tilted ecru script across the lower part of the video (placed by its baseline, so descenders hang below instead of pushing the word up), sized to spill slightly past the video frame and tuck under the diamonds (never over them) — except short names, which stop growing at a fixed letter height so they do not cover the video; no title or time |
-| `blob` | Poster style: the card is a flat color and the video shows through a large organic blob, a random smooth shape per video that bends around the text (time + title top-left, place name bottom-right). The color is the opposite of the thumbnail's dominant color (hue rotated 180°, lightness inverted); text is pale white or soft black, whichever reads better |
-| `softframe` | A color frame laid over the video: square on the outside like the other cards, soft-cornered on the inside, with rounded tabs for the title (top-left) and location/time (bottom-right). The frame color is derived from the stream's thumbnail: either the complement of its dominant color, or the same hue made a little more vivid. Captions use only digital-looking typefaces (`DIGITAL_FONTS` in `frameWindow.js`) |
+| `blob` | Poster style: the card is a flat color and the video shows through a large organic blob, a random smooth shape per video that bends around the text (time + title top-left, place name bottom-right). The color is the opposite of the thumbnail's dominant color (hue rotated 180°, lightness inverted). The playing video itself cannot be read (cross-origin iframe), so the live thumbnail stands in for the current frame; it is fetched fresh at every switch, because the same camera looks different by day and by night; text is pale white or soft black, whichever reads better |
+| `softframe` | A color frame laid over the video: square on the outside like the other cards, soft-cornered on the inside, with rounded tabs for the title (top-left) and location/time (bottom-right). The frame color follows the same rule as `blob` and `border` (the opposite of the thumbnail's dominant color), and the caption text is white. Captions use only digital-looking typefaces (`DIGITAL_FONTS` in `frameWindow.js`) |
 
-**Preview mode:** append `?design=<name>` to the URL (e.g. `?design=airmail`) to pin all three windows to one design while tweaking it. Omit the parameter for the normal random rotation. For `softframe`, `&tone=opposite` or `&tone=similar` pins how the frame color is made (default: random per video).
+**Preview mode:** append `?design=<name>` to the URL (e.g. `?design=airmail`) to pin all three windows to one design while tweaking it. Omit the parameter for the normal random rotation.
 
 ## Calibration
 
@@ -135,7 +135,7 @@ fernwehframe/
 │   │   ├── layout.js             # RÖDALM mm geometry → px rects + persistence
 │   │   ├── frameWindow.js        # Per-window controller (player, postcard layout, caption, frost)
 │   │   ├── designs.js            # Postcard design variants (rects, clips, decor)
-│   │   ├── frameColor.js         # softframe: frame color from the thumbnail's dominant color
+│   │   ├── thumbColor.js         # blob / border / softframe: color from the thumbnail's dominant color
 │   │   ├── calibration.js        # Keyboard alignment mode
 │   │   ├── player.js             # YT.Player wrapper (slot-generic)
 │   │   ├── videoPool.js          # Shared pool, watched list, active-ID exclusion
