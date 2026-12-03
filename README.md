@@ -23,7 +23,8 @@ Based on [Fernweh](https://github.com/ubiquitous-o/Fernweh) — the video discov
   → each window is a "postcard": textured card, real hagaki-size (148×100 mm)
     by default; width/height adjustable in mm from calibration (P key), and
     the content (video fit, type, margins, decor) re-flows to the new ratio
-  → 6 postcard designs (stamp / airmail / fullbleed / letters / border / blob),
+  → 7 postcard designs (stamp / airmail / fullbleed / letters / softframe /
+    border / blob),
     re-rolled on every switch so a window never shows the same design twice
     in a row
   → rendered area 180×130 mm, aperture 170×120 mm (5 mm bleed on all sides)
@@ -58,8 +59,9 @@ Each switch picks a random design for the window — never the same one twice in
 | `letters` | The location name in huge Climate Crisis type, video visible only through the letters; no title or time |
 | `border` | Diamond-pattern border (same color rule as `blob`: the opposite of the thumbnail's dominant color), rounded video filling the inside, the place name in tilted ecru script across the video and spilling onto the border; no title or time |
 | `blob` | Poster style: the card is a flat color and the video shows through a large organic blob, a random smooth shape per video that bends around the text (time + title top-left, place name bottom-right). The color is the opposite of the thumbnail's dominant color (hue rotated 180°, lightness inverted); text is pale white or soft black, whichever reads better |
+| `softframe` | A soft-cornered color frame laid over the video, with rounded tabs for the title (top-left) and location/time (bottom-right). The frame color is derived from the stream's thumbnail: either the complement of its dominant color, or the same hue made a little more vivid. Captions use only digital-looking typefaces (`DIGITAL_FONTS` in `frameWindow.js`) |
 
-**Preview mode:** append `?design=<name>` to the URL (e.g. `?design=airmail`) to pin all three windows to one design while tweaking it. Omit the parameter for the normal random rotation.
+**Preview mode:** append `?design=<name>` to the URL (e.g. `?design=airmail`) to pin all three windows to one design while tweaking it. Omit the parameter for the normal random rotation. For `softframe`, `&tone=opposite` or `&tone=similar` pins how the frame color is made (default: random per video).
 
 ## Calibration
 
@@ -125,10 +127,13 @@ fernwehframe/
 │   ├── index.html                # 3 window containers + calibration UI
 │   ├── css/styles.css            # Postcard styling, calibration overlay
 │   ├── img/paper.jpg             # Postcard paper texture
+│   ├── img/paper-grain.jpg       # Paper relief only (derived from paper.jpg), blended over the whole card
 │   ├── js/
 │   │   ├── main.js               # Entry — 3 windows, staggered hourly rotation
 │   │   ├── layout.js             # RÖDALM mm geometry → px rects + persistence
 │   │   ├── frameWindow.js        # Per-window controller (player, postcard layout, caption, frost)
+│   │   ├── designs.js            # Postcard design variants (rects, clips, decor)
+│   │   ├── frameColor.js         # softframe: frame color from the thumbnail's dominant color
 │   │   ├── calibration.js        # Keyboard alignment mode
 │   │   ├── player.js             # YT.Player wrapper (slot-generic)
 │   │   ├── videoPool.js          # Shared pool, watched list, active-ID exclusion

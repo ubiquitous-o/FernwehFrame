@@ -14,6 +14,7 @@ export const DESIGNS = [
   'airmail',      // 赤青ストライプのエアメール
   'fullbleed',    // 全面写真 + 余白にキャプション
   'letters',      // 地名の極太文字マスク越しに動画が見える
+  'softframe',    // 映像の上に乗る柔らかい線の色枠（色は映像の代表色から作る）
   'border',       // ひし形の縁取り + 動画の上に筆記体の地名
   'blob',         // 色地を有機的な形に切り抜いたポスター風（地色はサムネイルの反対色）
 ];
@@ -33,6 +34,20 @@ const AIRMAIL_PAD = 7.5;
 const AIRMAIL_TEXT = 5;
 // フルブリードの紙マージン (mm, k=1)
 const FULLBLEED_PAD = 4;
+
+// ソフトフレーム (mm, k=1): 映像の上に乗る色枠。形はCSS（.design-softframe）が作り、
+// ここは寸法をCSS変数で渡すだけ
+const SOFT = {
+  border: 4.5,   // 枠の帯幅
+  hole: 7,       // 枠の内側（映像の窓）の角丸半径
+  outer: 5,      // はがき外周の角丸半径
+  tab: 4,        // タブ（文字の乗る張り出し）の角丸と、枠との付け根のえぐりの半径
+  padX: 4,       // タブ内の文字の左右余白
+  padY: 2.6,     // タブ内の文字の上下余白
+  under: 1,      // 動画を枠の下にもぐり込ませる量（枠の内縁から黒が覗かないように）
+};
+// 色が未取得のとき（通常は起きない）の枠色と文字色
+const SOFT_FALLBACK = { frame: 'rgb(255, 122, 51)', ink: 'rgb(38, 20, 8)' };
 
 const INK_BLUE = 'rgba(33, 60, 122, 0.82)';   // 消印インク
 
@@ -189,7 +204,7 @@ function lettersClipDefs(L, data, seed) {
 // デザインごとの矩形・クリップ。
 // 戻り値: { video, caption (px), clip (動画ボックスのclip-path値|null),
 //           videoInner (カバークロップ用の内側矩形|null),
-//           band (余白帯にキャプションを置くデザインの帯高さpx|null → CSS --band) }
+//           vars (窓のルート要素に渡すCSS変数 {名前: 値}|null。寸法や色をCSSへ渡す) }
 // lettersのclipは<clipPath>参照で、本体はrenderDecorが同じseedで埋める
 export function designLayout(name, L, data, seed) {
   const { pxMm: p, k } = L;
@@ -211,7 +226,7 @@ export function designLayout(name, L, data, seed) {
       caption: rectPx(p, left, top + vh + gap, vw, capH),
       clip: null,
       videoInner: null,
-      band: null,
+      vars: null,
     };
   };
 
@@ -235,7 +250,7 @@ export function designLayout(name, L, data, seed) {
         caption: rectPx(p, pad, pad, innerW, innerH),
         clip: null,
         videoInner: null,
-        band: null,
+        vars: null,
       };
     }
     case 'fullbleed': {
@@ -250,7 +265,7 @@ export function designLayout(name, L, data, seed) {
         caption: rectPx(p, pad, 0, vw, H),
         clip: null,
         videoInner: coverRect(p, vw, vh),
-        band: pad * p,
+        vars: { '--band': `${pad * p}px` },
       };
     }
     case 'letters': {
@@ -261,7 +276,7 @@ export function designLayout(name, L, data, seed) {
         caption: rectPx(p, 0, 0, W, H),
         videoInner: coverRect(p, W, H),
         clip: `url(#letters-clip-${seed})`,
-        band: null,
+        vars: null,
       };
     }
     case 'border': {
@@ -279,7 +294,7 @@ export function designLayout(name, L, data, seed) {
         caption: rectPx(p, x, y, vw, vh),
         clip: `inset(0 round ${(BORDER_RADIUS * k * p).toFixed(1)}px)`,
         videoInner: coverRect(p, vw, vh),
-        band: null,
+        vars: null,
       };
     }
     case 'blob': {
@@ -298,7 +313,34 @@ export function designLayout(name, L, data, seed) {
         caption: rectPx(p, tx, ty, W - 2 * tx, H - 2 * ty),
         clip: `path('${blobPath(L, data)}')`,
         videoInner: coverRect(p, vw, vh),
-        band: null,
+        vars: null,
+      };
+    }
+    case 'softframe': {
+      // 動画をはがきほぼ全面に敷き、その上に色枠を乗せる。枠・タブの形はCSSが
+      // 文字の実寸なりに作る（タイトル=左上のタブ、地名と時刻=右下のタブ）ので、
+      // ここは帯幅・角丸の寸法と色を渡すだけ。色はframeWindowが映像の代表色から
+      // 作って data.colors に入れる（frameColor.js）
+      const mm = (v) => `${v * k * p}px`;
+      const inset = Math.max(0, SOFT.border - SOFT.under) * k;
+      const vw = W - 2 * inset;
+      const vh = H - 2 * inset;
+      const colors = data?.colors || SOFT_FALLBACK;
+      return {
+        video: rectPx(p, inset, inset, vw, vh),
+        caption: rectPx(p, 0, 0, W, H),
+        clip: null,
+        videoInner: coverRect(p, vw, vh),
+        vars: {
+          '--sf-b': mm(SOFT.border),
+          '--sf-hole': mm(SOFT.hole),
+          '--sf-outer': mm(SOFT.outer),
+          '--sf-r': mm(SOFT.tab),
+          '--sf-px': mm(SOFT.padX),
+          '--sf-py': mm(SOFT.padY),
+          '--sf-color': colors.frame,
+          '--sf-ink': colors.ink,
+        },
       };
     }
     default:
@@ -704,6 +746,9 @@ export function renderDecor(name, L, data, seed, D) {
       return lettersClipDefs(L, data, seed);
     case 'airmail':
       return airmailSvg(L);
+    case 'softframe':
+      // 枠の輪（内側が角丸の窓）。タブはキャプション側の要素が担う（styles.css）
+      return '<div class="sf-ring"></div>';
     case 'border':
       return borderSvg(L, data, D.video);
     case 'blob':

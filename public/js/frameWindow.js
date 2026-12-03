@@ -8,6 +8,7 @@ import { createPlayer, destroyPlayer } from './player.js';
 import { fetchNext } from './videoPool.js';
 import { setRectPx, postcardLayout } from './layout.js';
 import { pickDesign, designLayout, renderDecor } from './designs.js';
+import { frameColors } from './frameColor.js';
 import { posterColors } from './thumbColor.js';
 
 // YT embedが切替時に出すタイトル/ロゴ等のintro UIが消えるまで曇りで覆う時間
@@ -40,7 +41,7 @@ function decodeEntities(s) {
 }
 
 // キャプション用フォント（Google Fonts）。ポストカード1枚 = 1書体、切替ごとにランダム。
-// このリストが唯一のソース：main.jsがここからcss2 URLを組み立てて<link>を注入する。
+// このリストとDIGITAL_FONTSが唯一のソース：main.jsがここからcss2 URLを組み立てて<link>を注入する。
 // Latin専用書体が多いため、日本語タイトルはフォールバック（Hiragino）で描画される。
 export const FONTS = [
   // Expressive / Innovative
@@ -72,10 +73,29 @@ export const FONTS = [
   'Audiowide',
 ];
 
-// 除外リスト（自窓の直前の書体＋他窓の現在の書体）を避けて選ぶ
-function pickFont(exclude) {
-  const pool = FONTS.filter((f) => !exclude.includes(f));
-  return pool[Math.floor(Math.random() * pool.length)];
+// softframeデザイン専用の書体: ドット・LCD・テクノ系の「デジタルっぽい」ものだけ。
+// FONTSと重なってよい（Bitcount / Audiowide）。main.jsがFONTSと合わせてロードする。
+// 3窓ともsoftframeでも被らず毎回変えられるよう、4書体以上を保つ
+export const DIGITAL_FONTS = [
+  'Bitcount',
+  'Audiowide',
+  'Orbitron',
+  'Oxanium',
+  'Share Tech Mono',
+  'VT323',
+  'Pixelify Sans',
+  'DotGothic16', // 日本語も入っているドット書体（日本語タイトルもドットで出る）
+];
+
+// デザインごとの書体リスト。ここにないデザインはFONTSから選ぶ
+const DESIGN_FONTS = { softframe: DIGITAL_FONTS };
+
+// デザインの書体リストから、除外リスト（自窓の直前の書体＋他窓の現在の書体）を避けて選ぶ
+function pickFont(design, exclude) {
+  const list = DESIGN_FONTS[design] || FONTS;
+  const pool = list.filter((f) => !exclude.includes(f));
+  const from = pool.length ? pool : list;
+  return from[Math.floor(Math.random() * from.length)];
 }
 
 export class FrameWindow {
@@ -88,6 +108,7 @@ export class FrameWindow {
     this.videoEls = [...rootEl.querySelectorAll('.win-video')];
     this.frontIdx = 0; // videoElsのうち今表になっているスロット
     this.titleEl = rootEl.querySelector('.win-title');
+    this.titleTextEl = rootEl.querySelector('.win-title-text');
     this.locationEl = rootEl.querySelector('.win-location');
     this.timeEl = rootEl.querySelector('.win-time');
     this.metaEl = rootEl.querySelector('.win-meta');
@@ -112,6 +133,7 @@ export class FrameWindow {
     this.retryTimer = null;
     this.frostOffTimer = null;
     this.designKey = null;    // クリップ/装飾の再生成を省くためのキー
+    this.designVars = [];     // 現在のデザインがルートに設定したCSS変数名
     this.lastL = null;        // 直近のpostcardLayout結果（デザイン切替時の再適用用）
   }
 
@@ -149,9 +171,11 @@ export class FrameWindow {
       }
     });
 
-    // 余白帯にキャプションを置くデザイン（fullbleed）の帯高さ。CSSが参照する
-    if (D.band) this.rootEl.style.setProperty('--band', `${D.band}px`);
-    else this.rootEl.style.removeProperty('--band');
+    // デザインがCSSへ渡す変数（fullbleed/lettersの帯高さ、softframeの寸法と色）。
+    // 前のデザインの変数は残さない
+    this.designVars.forEach((name) => this.rootEl.style.removeProperty(name));
+    this.designVars = Object.keys(D.vars || {});
+    this.designVars.forEach((name) => this.rootEl.style.setProperty(name, D.vars[name]));
 
     const key = `${this.design}|${L.card.w.toFixed(2)}x${L.card.h.toFixed(2)}|${this.current?.videoId || ''}`;
     if (key !== this.designKey) {
@@ -228,17 +252,17 @@ export class FrameWindow {
 
   clearCaption() {
     this.stopClock();
-    this.titleEl.textContent = '';
+    this.titleTextEl.textContent = '';
     this.locationEl.textContent = '';
     this.timeEl.textContent = '';
   }
 
   setCaption(data) {
     const exclude = [this.currentFont, ...this.getExcludeFonts()].filter(Boolean);
-    this.currentFont = pickFont(exclude);
+    this.currentFont = pickFont(this.design, exclude);
     console.log(`[win${this.index}] font: ${this.currentFont}`);
     this.captionEl.style.fontFamily = `'${this.currentFont}', 'Hiragino Sans', sans-serif`;
-    this.titleEl.textContent = data.title || '';
+    this.titleTextEl.textContent = data.title || '';
     this.titleEl.title = data.title || '';
     this.locationEl.textContent = data.locationName || 'Somewhere';
     this.startClock(data.timezone);
@@ -293,6 +317,7 @@ export class FrameWindow {
           try {
             const player = await createPlayer(this.backEl(), data.videoId, this.playerEvent);
             this.preload = { player, data, playingAt: performance.now() };
+            frameColors(data.videoId); // softframe用の枠色を先に取っておく（結果はキャッシュされる）
             console.log(`[win${this.index}] preloaded "${data.title}"`);
             return;
           } catch (err) {
@@ -370,14 +395,15 @@ export class FrameWindow {
     console.log(`[win${this.index}] ▶ "${data.title}" (${data.channel})`);
 
     // intro UIが消えるまで曇ったまま待ち、デザインとキャプションを整えてからゆっくり晴らす。
-    // その間にサムネイルの色解析も済ませる（blobの地色・文字色、borderのひし形の色）
+    // 待つあいだにsoftframe用の枠色をサムネイルから作る（失敗しても必ず何かの色で返る）
     const poster = posterColors(data.videoId);
-    await sleep(holdMs);
+    const [colors] = await Promise.all([frameColors(data.videoId), sleep(holdMs)]);
     this.setPoster(await Promise.race([poster, sleep(POSTER_WAIT_MS).then(() => null)]));
     this.decorData = {
       locationName: data.locationName,
       timezone: data.timezone,
       videoId: data.videoId, // lettersの書体選択（動画ごとに決定的）に使う
+      colors,                // softframeの枠色と文字色
     };
     this.setDesign(pickDesign([this.design, ...this.getExcludeDesigns()]));
     this.setCaption(data);
