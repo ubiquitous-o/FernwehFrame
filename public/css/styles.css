@@ -47,6 +47,7 @@ body.calibrating { cursor: default; }
   background: #f9f4e9 url('../img/paper.jpg') center / cover no-repeat;
   background-blend-mode: multiply;
   box-shadow: 0 1px 6px rgba(60, 45, 30, 0.3);
+  isolation: isolate; /* 紙の凹凸(.win-grain)の合成相手をこのはがきの中に限る */
 }
 
 /* 動画のフチ自体をJS生成のミシン目パスでクリップする。
@@ -55,26 +56,27 @@ body.calibrating { cursor: default; }
   position: absolute;
   overflow: hidden;
   background: #000;
-  isolation: isolate; /* 紙の凹凸(.win-grain)の合成相手をこの箱の中（映像）に限る */
 }
 
-/* 映像の上に重ねる紙の凹凸。映像も紙に刷ったように見せる。
+/* はがき全面に重ねる紙の凹凸。映像・文字・装飾（消印、縁、色面）のすべてに乗せて、
+   どれも同じ紙に刷ったように見せる。全デザイン共通。
    paper-grain.jpg は paper.jpg から繊維の凹凸だけを抜き出したもの（グレースケール化 →
    半径14pxのぼかしを引いて大きなムラを捨てる → 中間グレー0.5を中心に約6倍へ増幅）。
    paper.jpg そのままは白地に淡い繊維で、乗算しても映像の上ではほぼ見えないうえ全体が
-   暗くなる。0.5中心の画像を hard-light で重ねると、明るい繊維は映像を明るく・暗い谷は
+   暗くなる。0.5中心の画像を hard-light で重ねると、明るい繊維は下の絵を明るく・暗い谷は
    暗くするだけで全体の明るさは変わらず、夜景の黒の上にも繊維が出る。
-   強さは --grain（不透明度）で調整する。位置・サイズはJSが紙面と同じ矩形に合わせる */
-.win-grain,
-.sf-grain {
+   紙面(.win-card)のテクスチャと同じ矩形・倍率なので、紙の繊維と凹凸の位置が一致する。
+   強さは --grain（不透明度）で調整する。
+   z-indexはキャプション（softframeのz-index:1）とデバッグ表示の裏スロットより上 */
+.win-grain {
   position: absolute;
+  inset: 0;
+  z-index: 2;
   pointer-events: none;
   background: url('../img/paper-grain.jpg') center / cover no-repeat;
   mix-blend-mode: hard-light;
   opacity: var(--grain, 0.2);
 }
-
-.win-grain { z-index: 2; } /* デバッグ表示で手前に出る裏スロット(z-index:1)より上 */
 
 /* 表裏2スロット構成。表(.win-front)だけ可視。裏はプリロード中のプレイヤーを
    レンダリング状態のまま隠す（display:noneだと再生が止まりうるのでvisibility） */
@@ -213,12 +215,6 @@ body.calibrating { cursor: default; }
   border-radius: var(--sf-hole);
   box-shadow: 0 0 0 calc(var(--sf-b) * 4) var(--sf-color);
 }
-
-/* このデザインは紙の地が見えない（全面が枠と映像）ので、紙の凹凸は映像だけでなく
-   はがき全面に重ねる: 枠の色面と文字も紙に刷った質感になる。
-   キャプション(z-index:1)より後ろのDOMで同じz-indexなので、文字の上にも乗る */
-.design-softframe .win-grain { display: none; }
-.sf-grain { inset: 0; z-index: 1; }
 
 /* キャプションははがき全面。枠（.win-decor）より上に出す */
 .design-softframe .win-caption {
