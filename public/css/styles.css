@@ -40,7 +40,7 @@ body.calibrating { cursor: default; }
      （ロード前・失敗時は無地色にフォールバック） */
   background: var(--card-base, #f9f4e9) url('../img/paper.jpg') center / cover no-repeat;
   background-blend-mode: multiply;
-  isolation: isolate; /* 紙の凹凸(.win-grain)の合成相手をこの窓の中に限る */
+  isolation: isolate; /* 中のz-index（キャプション、紙の凹凸）をこの窓の中で完結させる */
 }
 
 /* はがき実寸(148×100mm)のカード。位置・サイズはJSがmm定数から算出。
@@ -64,6 +64,13 @@ body.calibrating { cursor: default; }
    paper.jpg そのままは白地に淡い繊維で、乗算しても映像の上ではほぼ見えないうえ全体が
    暗くなる。0.5中心の画像を hard-light で重ねると、明るい繊維は下の絵を明るく・暗い谷は
    暗くするだけで全体の明るさは変わらず、夜景の黒の上にも繊維が出る。
+   ただし mix-blend-mode は使わない。下の映像は毎フレーム変わるので、合成モードがあると
+   窓全面の合成を毎フレームやり直すことになり、非力なGPUでは重い（実機でファンが回る）。
+   paper-grain.webp は paper-grain.jpg の hard-light を、ふつうの透過合成に置き換えたもの:
+   グレー値 s に対して、s<0.5 は黒・s>0.5 は白、アルファは |2s-1|。
+   hard-light を不透明度 o で重ねた結果は、s<0.5 で d(1-o(1-2s))、s>0.5 で d+o(1-d)(2s-1)。
+   これは黒/白をアルファ o|2s-1| で通常合成した結果と式の上で同じになる（検算済み、差0）。
+   paper-grain.jpg は元データとして残してある。
    紙(.frame-window)のテクスチャと同じ矩形・倍率なので、紙の繊維と凹凸の位置が一致する。
    強さは --grain（不透明度）で調整する。
    z-indexはキャプション（softframeのz-index:1）とデバッグ表示の裏スロットより上 */
@@ -72,8 +79,7 @@ body.calibrating { cursor: default; }
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background: url('../img/paper-grain.jpg') center / cover no-repeat;
-  mix-blend-mode: hard-light;
+  background: url('../img/paper-grain.webp') center / cover no-repeat;
   opacity: var(--grain, 0.2);
 }
 
