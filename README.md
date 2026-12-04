@@ -129,7 +129,8 @@ fernwehframe/
 │   ├── index.html                # 3 window containers + calibration UI
 │   ├── css/styles.css            # Postcard styling, calibration overlay
 │   ├── img/paper.jpg             # Postcard paper texture
-│   ├── img/paper-grain.jpg       # Paper relief only (derived from paper.jpg), blended over the whole card
+│   ├── img/paper-grain.webp      # Paper relief only, laid over the whole card as a plain transparent image (no blend mode)
+│   ├── img/paper-grain.jpg       # Source of paper-grain.webp (derived from paper.jpg)
 │   ├── js/
 │   │   ├── main.js               # Entry — 3 windows, staggered hourly rotation
 │   │   ├── layout.js             # RÖDALM mm geometry → px rects + persistence
