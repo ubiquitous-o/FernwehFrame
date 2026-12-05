@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.retry1.outputs.page_url || steps.retry2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -32,5 +32,32 @@ jobs:
         with:
           path: public
 
+      # GitHub Pages sometimes rejects a deployment with "Deployment failed, try
+      # again later." even though the artifact is fine (about 1 in 10 runs here).
+      # A failed deploy leaves the site on the old videos.json until the next
+      # fetch, so try again in the same job, up to 3 times in all.
+      # The retries must stay in this job: re-running the job from the Actions
+      # page uploads a second "github-pages" artifact, and deploy-pages then
+      # refuses with "Multiple artifacts named github-pages".
       - id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: Wait before the 2nd attempt
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+
+      - id: retry1
+        name: Deploy (2nd attempt)
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: Wait before the 3rd attempt
+        if: steps.retry1.outcome == 'failure'
+        run: sleep 180
+
+      - id: retry2
+        name: Deploy (3rd attempt)
+        if: steps.retry1.outcome == 'failure'
         uses: actions/deploy-pages@v4
