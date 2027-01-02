@@ -1,5 +1,917 @@
 [
   {
+    "videoId": "_Nrt155MExU",
+    "title": "Cámara en vivo y en directo - Live and direct camera desde Santiago Chile + música chill",
+    "channel": "Santiago Skyline Live",
+    "thumbnail": "https://i.ytimg.com/vi/_Nrt155MExU/hqdefault.jpg",
+    "query": "cámara en vivo Cartagena",
+    "location": [
+      -33.4376995,
+      -70.6510671
+    ],
+    "locationName": "Santiago, Chile",
+    "timezone": "America/Santiago",
+    "region": "south-america",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:05.759Z"
+  },
+  {
+    "videoId": "loHbMM9JfCs",
+    "title": "🌴 Mambo Beach | Curaçao | LIVE Cam",
+    "channel": "SHOWME Caribbean",
+    "thumbnail": "https://i.ytimg.com/vi/loHbMM9JfCs/hqdefault.jpg",
+    "query": "cámara en vivo Cartagena",
+    "location": [
+      12.1066695,
+      -68.9351307
+    ],
+    "locationName": "Willemstad, Curaçao",
+    "timezone": "America/Puerto_Rico",
+    "region": "central-america-caribbean",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:05.760Z"
+  },
+  {
+    "videoId": "S-idVvyEN6g",
+    "title": "Ledrium - Peñalolen Sur, Chile, Live cam, en vivo, en directo",
+    "channel": "Ledrium",
+    "thumbnail": "https://i.ytimg.com/vi/S-idVvyEN6g/hqdefault.jpg",
+    "query": "cámara en vivo Cartagena",
+    "location": [
+      -33.4376995,
+      -70.6510671
+    ],
+    "locationName": "Santiago, Chile",
+    "timezone": "America/Santiago",
+    "region": "south-america",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:05.760Z"
+  },
+  {
+    "videoId": "QaIkZJ9vIUg",
+    "title": "Marejadas UV || Pichilemu || Chile en vivo",
+    "channel": "Marejadas UV",
+    "thumbnail": "https://i.ytimg.com/vi/QaIkZJ9vIUg/hqdefault.jpg",
+    "query": "cámara en vivo Cartagena",
+    "location": [
+      -34.3851693,
+      -72.0046606
+    ],
+    "locationName": "Pichilemu, Chile",
+    "timezone": "America/Santiago",
+    "region": "south-america",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.318Z"
+  },
+  {
+    "videoId": "RhdmP5017VM",
+    "title": "CONCECAM - Concepción Centro, Chile - Cámara Ultra HD en vivo y en directo, live cam",
+    "channel": "ConceCam",
+    "thumbnail": "https://i.ytimg.com/vi/RhdmP5017VM/hqdefault.jpg",
+    "query": "cámara en vivo Cartagena",
+    "location": [
+      -36.8270698,
+      -73.0502064
+    ],
+    "locationName": "Concepción, Chile",
+    "timezone": "America/Santiago",
+    "region": "south-america",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.318Z"
+  },
+  {
+    "videoId": "HYAfFvdRvdA",
+    "title": "LIVE Webcam – Las Palmas Port",
+    "channel": "WingCam",
+    "thumbnail": "https://i.ytimg.com/vi/HYAfFvdRvdA/hqdefault.jpg",
+    "query": "cámara en vivo Cartagena",
+    "location": [
+      28.1288694,
+      -15.4349015
+    ],
+    "locationName": "Las Palmas, Spain",
+    "timezone": "Atlantic/Canary",
+    "region": "southern-europe",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.318Z"
+  },
+  {
+    "videoId": "lyOv8e_6Bw0",
+    "title": "부산 광안대교 상부 실시간 교통정보 釜山 廣安大橋 Gwangandaegyo LIVE CAM ライブカメラ Busan Diamond Bridge",
+    "channel": "광안대교",
+    "thumbnail": "https://i.ytimg.com/vi/lyOv8e_6Bw0/hqdefault.jpg",
+    "query": "실시간 카메라 부산",
+    "location": [
+      35.1799528,
+      129.0752365
+    ],
+    "locationName": "Busan, South Korea",
+    "timezone": "Asia/Seoul",
+    "region": "korea",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.318Z"
+  },
+  {
+    "videoId": "uRTWY4kY9r8",
+    "title": "부산 광안대교 실시간 교통정보 釜山 廣安大橋 Gwangandaegyo LIVE CAM ライブカメラ Busan Diamond Bridge",
+    "channel": "광안대교",
+    "thumbnail": "https://i.ytimg.com/vi/uRTWY4kY9r8/hqdefault.jpg",
+    "query": "실시간 카메라 부산",
+    "location": [
+      35.1799528,
+      129.0752365
+    ],
+    "locationName": "Busan, South Korea",
+    "timezone": "Asia/Seoul",
+    "region": "korea",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.318Z"
+  },
+  {
+    "videoId": "D06mQkm0sgs",
+    "title": "부산 광안대교 실시간 교통정보 釜山 廣安大橋 Gwangandaegyo LIVE CAM ライブカメラ Busan Diamond Bridge",
+    "channel": "광안대교",
+    "thumbnail": "https://i.ytimg.com/vi/D06mQkm0sgs/hqdefault.jpg",
+    "query": "실시간 카메라 부산",
+    "location": [
+      35.1799528,
+      129.0752365
+    ],
+    "locationName": "Busan, South Korea",
+    "timezone": "Asia/Seoul",
+    "region": "korea",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.318Z"
+  },
+  {
+    "videoId": "UmHlvx7Tspc",
+    "title": "🔴광안리 실시간 라이브캠 4K UHD | 광안대교 24시간 생중계 | Busan Gwangalli Live Cam",
+    "channel": "Busan Live Cam - Gwangan Bridge",
+    "thumbnail": "https://i.ytimg.com/vi/UmHlvx7Tspc/hqdefault.jpg",
+    "query": "실시간 카메라 부산",
+    "location": [
+      35.1799528,
+      129.0752365
+    ],
+    "locationName": "Busan, South Korea",
+    "timezone": "Asia/Seoul",
+    "region": "korea",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.318Z"
+  },
+  {
+    "videoId": "r06QHbh05qM",
+    "title": "포항실시간 호미곶광장라이브 Live Cam I \"Homigot Sunrise Square\", Pohang,Korea I 포항호미곶해맞이광장 포항일출 포항바다 포항호미곶일출 상생의손",
+    "channel": "GiGAeyes Live TV",
+    "thumbnail": "https://i.ytimg.com/vi/r06QHbh05qM/hqdefault.jpg",
+    "query": "실시간 카메라 부산",
+    "location": [
+      36.0189315,
+      129.3429384
+    ],
+    "locationName": "Pohang, South Korea",
+    "timezone": "Asia/Seoul",
+    "region": "korea",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.318Z"
+  },
+  {
+    "videoId": "jF8-FvIj4-E",
+    "title": "[실시간 한강] 로파이 🎧 공부·집중·휴식을 위한 음악",
+    "channel": "Seoul Vibes",
+    "thumbnail": "https://i.ytimg.com/vi/jF8-FvIj4-E/hqdefault.jpg",
+    "query": "실시간 카메라 부산",
+    "location": [
+      37.5666791,
+      126.9782914
+    ],
+    "locationName": "Seoul, South Korea",
+    "timezone": "Asia/Seoul",
+    "region": "korea",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.318Z"
+  },
+  {
+    "videoId": "pdOv8BFAI4Q",
+    "title": "[실시간 한강] 피아노 🎹 힐링·명상·수면을 위한 음악",
+    "channel": "Seoul Vibes",
+    "thumbnail": "https://i.ytimg.com/vi/pdOv8BFAI4Q/hqdefault.jpg",
+    "query": "실시간 카메라 부산",
+    "location": [
+      37.5666791,
+      126.9782914
+    ],
+    "locationName": "Seoul, South Korea",
+    "timezone": "Asia/Seoul",
+    "region": "korea",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.318Z"
+  },
+  {
+    "videoId": "AKcsJqkcRP0",
+    "title": "서울실시간 석촌호수라이브 Live Cam I Seoul, \"Seokchon Lake\", Seoul,Korea I 서울관광지 서울호수 잠실롯데몰 송리단길 잠실소피텔",
+    "channel": "GiGAeyes Live TV",
+    "thumbnail": "https://i.ytimg.com/vi/AKcsJqkcRP0/hqdefault.jpg",
+    "query": "실시간 카메라 부산",
+    "location": [
+      37.5666791,
+      126.9782914
+    ],
+    "locationName": "Seoul, South Korea",
+    "timezone": "Asia/Seoul",
+    "region": "korea",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.318Z"
+  },
+  {
+    "videoId": "YdIEGiAV9hU",
+    "title": "강릉실시간 강문해변 Live Cam I \"Gangmoon beach\", Gangwondo, Korea I 강릉바다 바다실시간 여행지 강원도일출 강릉일출",
+    "channel": "GiGAeyes Live TV",
+    "thumbnail": "https://i.ytimg.com/vi/YdIEGiAV9hU/hqdefault.jpg",
+    "query": "실시간 카메라 부산",
+    "location": [
+      37.7525313,
+      128.8759523
+    ],
+    "locationName": "Gangneung, South Korea",
+    "timezone": "Asia/Seoul",
+    "region": "korea",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.318Z"
+  },
+  {
+    "videoId": "7iAc4OkRt9k",
+    "title": "[실시간 라이브] 서울 힐링 노원 우이천 돌다리 경치(LiveCam_Healing_Nowon_Seoul_Korea 4K LIVE CAM Uycheon Stone Bridge )",
+    "channel": "HEALING NOWON LIVE",
+    "thumbnail": "https://i.ytimg.com/vi/7iAc4OkRt9k/hqdefault.jpg",
+    "query": "실시간 카메라 부산",
+    "location": [
+      37.5666791,
+      126.9782914
+    ],
+    "locationName": "Seoul, South Korea",
+    "timezone": "Asia/Seoul",
+    "region": "korea",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.318Z"
+  },
+  {
+    "videoId": "qi0mY6zVQnY",
+    "title": "Live Cam in The Lower Keys",
+    "channel": "Viva The Keys",
+    "thumbnail": "https://i.ytimg.com/vi/qi0mY6zVQnY/hqdefault.jpg",
+    "query": "webcam live Florida Keys",
+    "location": [
+      24.6736205,
+      -81.4981792
+    ],
+    "locationName": "Florida Keys, Florida",
+    "timezone": "America/New_York",
+    "region": "usa",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.318Z"
+  },
+  {
+    "videoId": "lcVm-Izrpa0",
+    "title": "[LIVE] Irish Kevin's Duval Street",
+    "channel": "Seek Florida Keys",
+    "thumbnail": "https://i.ytimg.com/vi/lcVm-Izrpa0/hqdefault.jpg",
+    "query": "webcam live Florida Keys",
+    "location": [
+      24.5548262,
+      -81.8020722
+    ],
+    "locationName": "Key West, Florida",
+    "timezone": "America/New_York",
+    "region": "usa",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.318Z"
+  },
+  {
+    "videoId": "zfSst64NFcE",
+    "title": "Tarpon Feeding Dock at Robbie's Marina in Islamorada - LIVE",
+    "channel": "Robbie's of Islamorada",
+    "thumbnail": "https://i.ytimg.com/vi/zfSst64NFcE/hqdefault.jpg",
+    "query": "webcam live Florida Keys",
+    "location": [
+      24.9236561,
+      -80.6291479
+    ],
+    "locationName": "Islamorada, Florida",
+    "timezone": "America/New_York",
+    "region": "usa",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.318Z"
+  },
+  {
+    "videoId": "5pFDytRb4Qc",
+    "title": "🔴 LIVE Lazy Days Islamorada Florida",
+    "channel": "Lazy Days Islamorada",
+    "thumbnail": "https://i.ytimg.com/vi/5pFDytRb4Qc/hqdefault.jpg",
+    "query": "webcam live Florida Keys",
+    "location": [
+      24.9236561,
+      -80.6291479
+    ],
+    "locationName": "Islamorada, Florida",
+    "timezone": "America/New_York",
+    "region": "usa",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.318Z"
+  },
+  {
+    "videoId": "Y5ypYTZs-7o",
+    "title": "Key West Bight Marina Live WebCam - Key West, Florida Keys",
+    "channel": "FloridaKeysTV",
+    "thumbnail": "https://i.ytimg.com/vi/Y5ypYTZs-7o/hqdefault.jpg",
+    "query": "webcam live Florida Keys",
+    "location": [
+      24.5548262,
+      -81.8020722
+    ],
+    "locationName": "Key West, Florida",
+    "timezone": "America/New_York",
+    "region": "usa",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.318Z"
+  },
+  {
+    "videoId": "S605ycm0Vlk",
+    "title": "Hogs Breath Mini Bar Cam",
+    "channel": "Hogs Breath Saloon Key West",
+    "thumbnail": "https://i.ytimg.com/vi/S605ycm0Vlk/hqdefault.jpg",
+    "query": "webcam live Florida Keys",
+    "location": [
+      24.5548262,
+      -81.8020722
+    ],
+    "locationName": "Key West, Florida",
+    "timezone": "America/New_York",
+    "region": "usa",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.318Z"
+  },
+  {
+    "videoId": "W01huIwqSEo",
+    "title": "Jewfish Creek Bridge, Live WebCam - Key Largo, Florida Keys",
+    "channel": "FloridaKeysTV",
+    "thumbnail": "https://i.ytimg.com/vi/W01huIwqSEo/hqdefault.jpg",
+    "query": "webcam live Florida Keys",
+    "location": [
+      25.109291,
+      -80.424016
+    ],
+    "locationName": "Key Largo, Florida",
+    "timezone": "America/New_York",
+    "region": "usa",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.318Z"
+  },
+  {
+    "videoId": "SXMC-MzSncI",
+    "title": "[LIVE] Sunset Grille Live Webcam",
+    "channel": "Seek Florida Keys",
+    "thumbnail": "https://i.ytimg.com/vi/SXMC-MzSncI/hqdefault.jpg",
+    "query": "webcam live Florida Keys",
+    "location": [
+      24.7137524,
+      -81.0903512
+    ],
+    "locationName": "Marathon, Florida",
+    "timezone": "America/New_York",
+    "region": "usa",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.318Z"
+  },
+  {
+    "videoId": "_RxQuhI8_TY",
+    "title": "Bahia Honda Live WebCam - Big Pine Key, Florida Keys",
+    "channel": "FloridaKeysTV",
+    "thumbnail": "https://i.ytimg.com/vi/_RxQuhI8_TY/hqdefault.jpg",
+    "query": "webcam live Florida Keys",
+    "location": [
+      24.6698652,
+      -81.353969
+    ],
+    "locationName": "Big Pine Key, Florida",
+    "timezone": "America/New_York",
+    "region": "usa",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.318Z"
+  },
+  {
+    "videoId": "ncDrUEgiQSA",
+    "title": "[LIVE] Pigeon Key, Marathon Florida",
+    "channel": "Seek Middle Keys",
+    "thumbnail": "https://i.ytimg.com/vi/ncDrUEgiQSA/hqdefault.jpg",
+    "query": "webcam live Florida Keys",
+    "location": [
+      24.7137524,
+      -81.0903512
+    ],
+    "locationName": "Marathon, Florida",
+    "timezone": "America/New_York",
+    "region": "usa",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.318Z"
+  },
+  {
+    "videoId": "GYEdeLtxz6c",
+    "title": "Live Duval Street, Key West, Florida - outside Sloppy Joe's Bar",
+    "channel": "Progressive Integrated Marketing Communications",
+    "thumbnail": "https://i.ytimg.com/vi/GYEdeLtxz6c/hqdefault.jpg",
+    "query": "webcam live Florida Keys",
+    "location": [
+      24.5548262,
+      -81.8020722
+    ],
+    "locationName": "Key West, Florida",
+    "timezone": "America/New_York",
+    "region": "usa",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.318Z"
+  },
+  {
+    "videoId": "lxaM_gmYz_o",
+    "title": "Fort Zachary Taylor Beach - Key West, Florida - Live Cam",
+    "channel": "Florida Live",
+    "thumbnail": "https://i.ytimg.com/vi/lxaM_gmYz_o/hqdefault.jpg",
+    "query": "webcam live Florida Keys",
+    "location": [
+      24.5548262,
+      -81.8020722
+    ],
+    "locationName": "Key West, Florida",
+    "timezone": "America/New_York",
+    "region": "usa",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.318Z"
+  },
+  {
+    "videoId": "bnp-e484Ksc",
+    "title": "Sacré-Cœur de Montmartre - Live Webcam 24/7 | PARIS TV",
+    "channel": "PARIS TV",
+    "thumbnail": "https://i.ytimg.com/vi/bnp-e484Ksc/hqdefault.jpg",
+    "query": "webcam live Paris",
+    "location": [
+      48.8534951,
+      2.3483915
+    ],
+    "locationName": "Paris, France",
+    "timezone": "Europe/Paris",
+    "region": "western-europe",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.318Z"
+  },
+  {
+    "videoId": "sr3VMDzgZoc",
+    "title": "🔴 Webcam | En direct d'Athis-Mons (Essonne, France)",
+    "channel": "Ville d'Athis-Mons",
+    "thumbnail": "https://i.ytimg.com/vi/sr3VMDzgZoc/hqdefault.jpg",
+    "query": "webcam live Paris",
+    "location": [
+      48.7079878,
+      2.3888044
+    ],
+    "locationName": "Athis-Mons, France",
+    "timezone": "Europe/Paris",
+    "region": "western-europe",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.318Z"
+  },
+  {
+    "videoId": "SLVgkWuNFog",
+    "title": "🔴 WEBCAM MEUDON EN DIRECT – OBSERVATOIRE DE PARIS & GRANDE COUPOLE | LIVE 24H/24 🔭🌌",
+    "channel": "Webcams Touristiques",
+    "thumbnail": "https://i.ytimg.com/vi/SLVgkWuNFog/hqdefault.jpg",
+    "query": "webcam live Paris",
+    "location": [
+      48.8126688,
+      2.2385432
+    ],
+    "locationName": "Meudon, France",
+    "timezone": "Europe/Paris",
+    "region": "western-europe",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.318Z"
+  },
+  {
+    "videoId": "Fr-gaKtiRb0",
+    "title": "🌊 SAINT-GERMAIN-SUR-AY EN DIRECT – Webcam LIVE plage, mer & météo en Normandie",
+    "channel": "🔴 Les webcams de la Baie du Mont-Saint-Michel",
+    "thumbnail": "https://i.ytimg.com/vi/Fr-gaKtiRb0/hqdefault.jpg",
+    "query": "webcam live Paris",
+    "location": [
+      49.2353152,
+      -1.5951475
+    ],
+    "locationName": "Saint-Germain-sur-Ay, France",
+    "timezone": "Europe/Paris",
+    "region": "western-europe",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.318Z"
+  },
+  {
+    "videoId": "QI-PPEW2Bgc",
+    "title": "Live Webcam - Vue de Paris avec la Tour Eiffel et la Tour Montparnasse",
+    "channel": "Paris75Webcam",
+    "thumbnail": "https://i.ytimg.com/vi/QI-PPEW2Bgc/hqdefault.jpg",
+    "query": "webcam live Paris",
+    "location": [
+      48.8534951,
+      2.3483915
+    ],
+    "locationName": "Paris, France",
+    "timezone": "Europe/Paris",
+    "region": "western-europe",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.318Z"
+  },
+  {
+    "videoId": "VAS9A0LRGHA",
+    "title": "Webcam am Marienplatz",
+    "channel": "LUDWIG BECK",
+    "thumbnail": "https://i.ytimg.com/vi/VAS9A0LRGHA/hqdefault.jpg",
+    "query": "webcam live Paris",
+    "location": [
+      48.1371079,
+      11.5753822
+    ],
+    "locationName": "Munich, Germany",
+    "timezone": "Europe/Berlin",
+    "region": "western-europe",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.318Z"
+  },
+  {
+    "videoId": "Abr7V_AsEMA",
+    "title": "The Brian Boru Pub Live Webcam Dublin Ireland",
+    "channel": "LivefromIreland - Live Streaming Webcams",
+    "thumbnail": "https://i.ytimg.com/vi/Abr7V_AsEMA/hqdefault.jpg",
+    "query": "webcam live Paris",
+    "location": [
+      53.3493795,
+      -6.2605593
+    ],
+    "locationName": "Dublin, Ireland",
+    "timezone": "Europe/London",
+    "region": "western-europe",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.318Z"
+  },
+  {
+    "videoId": "r8N6IsoIkTk",
+    "title": "🔴 4K Live Webcam on Grand Canal, Venice - Live Stream from Ristorante Trattoria Povoledo",
+    "channel": "I Love You Venice",
+    "thumbnail": "https://i.ytimg.com/vi/r8N6IsoIkTk/hqdefault.jpg",
+    "query": "webcam live Paris",
+    "location": [
+      45.4371908,
+      12.3345898
+    ],
+    "locationName": "Venice, Italy",
+    "timezone": "Europe/Rome",
+    "region": "southern-europe",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.319Z"
+  },
+  {
+    "videoId": "a1mcaV3Sf9U",
+    "title": "🔴 LIVE 24/7  Rolling Cam Venice - Live Cam in Venice Italy - Livecam en direct #venice",
+    "channel": "I Love You Venice",
+    "thumbnail": "https://i.ytimg.com/vi/a1mcaV3Sf9U/hqdefault.jpg",
+    "query": "webcam live Paris",
+    "location": [
+      45.4371908,
+      12.3345898
+    ],
+    "locationName": "Venice, Italy",
+    "timezone": "Europe/Rome",
+    "region": "southern-europe",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.319Z"
+  },
+  {
+    "videoId": "3nyPER2kzqk",
+    "title": "EarthCam Live: Dublin, Ireland",
+    "channel": "EarthCam",
+    "thumbnail": "https://i.ytimg.com/vi/3nyPER2kzqk/hqdefault.jpg",
+    "query": "webcam live Paris",
+    "location": [
+      53.3493795,
+      -6.2605593
+    ],
+    "locationName": "Dublin, Ireland",
+    "timezone": "Europe/London",
+    "region": "western-europe",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.319Z"
+  },
+  {
+    "videoId": "UHlDzWrBEPI",
+    "title": "Carte de Surveillance EN DIRECT · La Ville de l'Amour · Paris en France",
+    "channel": "Surveillance Map Foundation",
+    "thumbnail": "https://i.ytimg.com/vi/UHlDzWrBEPI/hqdefault.jpg",
+    "query": "webcam live Paris",
+    "location": [
+      48.8534951,
+      2.3483915
+    ],
+    "locationName": "Paris, France",
+    "timezone": "Europe/Paris",
+    "region": "western-europe",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.319Z"
+  },
+  {
+    "videoId": "hoN9su9T-G4",
+    "title": "Webcam Saint-Véran - Centre Village",
+    "channel": "🔴 Vision-Environnement - Webcams LIVE",
+    "thumbnail": "https://i.ytimg.com/vi/hoN9su9T-G4/hqdefault.jpg",
+    "query": "webcam live Paris",
+    "location": [
+      44.7004182,
+      6.8681631
+    ],
+    "locationName": "Saint-Véran, France",
+    "timezone": "Europe/Paris",
+    "region": "western-europe",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.319Z"
+  },
+  {
+    "videoId": "wHWL7lDnChY",
+    "title": "Webcam Le Havre - Port et MUMA",
+    "channel": "🔴 Vision-Environnement - Webcams LIVE",
+    "thumbnail": "https://i.ytimg.com/vi/wHWL7lDnChY/hqdefault.jpg",
+    "query": "webcam live Paris",
+    "location": [
+      49.4938975,
+      0.1079732
+    ],
+    "locationName": "Le Havre, France",
+    "timezone": "Europe/Paris",
+    "region": "western-europe",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.319Z"
+  },
+  {
+    "videoId": "RK3qMhzILeA",
+    "title": "LIVE PTZ St. Petersburg Hotel Indigo. Смотровая площадка отеля Индиго Санкт-Петербург онлайн",
+    "channel": "Mobotix Webcams Russia Live",
+    "thumbnail": "https://i.ytimg.com/vi/RK3qMhzILeA/hqdefault.jpg",
+    "query": "веб камера онлайн Санкт-Петербург",
+    "location": [
+      59.9606739,
+      30.1586551
+    ],
+    "locationName": "Saint Petersburg, Russia",
+    "timezone": "Europe/Moscow",
+    "region": "russia-central-asia",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.319Z"
+  },
+  {
+    "videoId": "LO_YkXikm1g",
+    "title": "4K LIVE St. Petersburg Nevskiy ave. Sadovaya Невский проспект Садовая улица Санкт-Петербург онлайн",
+    "channel": "Mobotix Webcams Russia | Marathon to 100k",
+    "thumbnail": "https://i.ytimg.com/vi/LO_YkXikm1g/hqdefault.jpg",
+    "query": "веб камера онлайн Санкт-Петербург",
+    "location": [
+      59.9606739,
+      30.1586551
+    ],
+    "locationName": "Saint Petersburg, Russia",
+    "timezone": "Europe/Moscow",
+    "region": "russia-central-asia",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.319Z"
+  },
+  {
+    "videoId": "byKS0r0Skn0",
+    "title": "LIVE CAMERA Griboedov Canal St. Petersburg Russia. Канал Грибоедова Санкт-Петербург",
+    "channel": "Mobotix Webcams Russia Live",
+    "thumbnail": "https://i.ytimg.com/vi/byKS0r0Skn0/hqdefault.jpg",
+    "query": "веб камера онлайн Санкт-Петербург",
+    "location": [
+      59.9606739,
+      30.1586551
+    ],
+    "locationName": "Saint Petersburg, Russia",
+    "timezone": "Europe/Moscow",
+    "region": "russia-central-asia",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.319Z"
+  },
+  {
+    "videoId": "RDchI1SLh4Q",
+    "title": "LIVE St. Petersburg Nevskiy ave. Sadovaya str. Невский проспект Садовая улица Санкт-Петербург онлайн",
+    "channel": "Алёна Юнусова",
+    "thumbnail": "https://i.ytimg.com/vi/RDchI1SLh4Q/hqdefault.jpg",
+    "query": "веб камера онлайн Санкт-Петербург",
+    "location": [
+      59.9606739,
+      30.1586551
+    ],
+    "locationName": "Saint Petersburg, Russia",
+    "timezone": "Europe/Moscow",
+    "region": "russia-central-asia",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.319Z"
+  },
+  {
+    "videoId": "CjtIYbmVfck",
+    "title": "Ex 4K video LIVE CAMERA Saint Petersburg, Russia. Palace Bridge Дворцовый мост, навигация на Неве",
+    "channel": "Mobotix Webcams Russia | Marathon to 100k",
+    "thumbnail": "https://i.ytimg.com/vi/CjtIYbmVfck/hqdefault.jpg",
+    "query": "веб камера онлайн Санкт-Петербург",
+    "location": [
+      59.9606739,
+      30.1586551
+    ],
+    "locationName": "Saint Petersburg, Russia",
+    "timezone": "Europe/Moscow",
+    "region": "russia-central-asia",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.319Z"
+  },
+  {
+    "videoId": "n8lmPY3dEfA",
+    "title": "Vietnam Nha Trang live camera online / 나트랑 / Вьетнам Нячанг онлайн камера. ЖК Океанус",
+    "channel": "Аренда в Нячанге",
+    "thumbnail": "https://i.ytimg.com/vi/n8lmPY3dEfA/hqdefault.jpg",
+    "query": "веб камера онлайн Санкт-Петербург",
+    "location": [
+      12.2084991,
+      109.2871204
+    ],
+    "locationName": "Nha Trang, Vietnam",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "region": "southeast-asia",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.319Z"
+  },
+  {
+    "videoId": "yhqeaqVVxlc",
+    "title": "Медный Всадник, Сенатская площадь, Санкт-Петербург, Bronze Horseman, Senate Square, St.Petersburg",
+    "channel": "Cams SPB",
+    "thumbnail": "https://i.ytimg.com/vi/yhqeaqVVxlc/hqdefault.jpg",
+    "query": "веб камера онлайн Санкт-Петербург",
+    "location": [
+      59.9606739,
+      30.1586551
+    ],
+    "locationName": "Saint Petersburg, Russia",
+    "timezone": "Europe/Moscow",
+    "region": "russia-central-asia",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.319Z"
+  },
+  {
+    "videoId": "n3uc6vJva4I",
+    "title": "🔴 Russia Petersburg live camera stream😍😍",
+    "channel": "Saint Petersburg Live Camera",
+    "thumbnail": "https://i.ytimg.com/vi/n3uc6vJva4I/hqdefault.jpg",
+    "query": "веб камера онлайн Санкт-Петербург",
+    "location": [
+      59.9606739,
+      30.1586551
+    ],
+    "locationName": "Saint Petersburg, Russia",
+    "timezone": "Europe/Moscow",
+    "region": "russia-central-asia",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.319Z"
+  },
+  {
+    "videoId": "SbDfJLtMEww",
+    "title": "Петроградка, Центр Санкт-Петербург. Petrogradka, St.Petersburg , Centre",
+    "channel": "Cams SPB",
+    "thumbnail": "https://i.ytimg.com/vi/SbDfJLtMEww/hqdefault.jpg",
+    "query": "веб камера онлайн Санкт-Петербург",
+    "location": [
+      59.9606739,
+      30.1586551
+    ],
+    "locationName": "Saint Petersburg, Russia",
+    "timezone": "Europe/Moscow",
+    "region": "russia-central-asia",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.319Z"
+  },
+  {
+    "videoId": "N7Qr7B43jig",
+    "title": "Камера Соликамск (Боровск), Россия, Пермский край / Сamera Solikamsk, Russia with feeder and chatbot",
+    "channel": "Nik CCTV",
+    "thumbnail": "https://i.ytimg.com/vi/N7Qr7B43jig/hqdefault.jpg",
+    "query": "веб камера онлайн Санкт-Петербург",
+    "location": [
+      59.6493177,
+      56.7706247
+    ],
+    "locationName": "Solikamsk, Russia",
+    "timezone": "Asia/Yekaterinburg",
+    "region": "russia-central-asia",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.319Z"
+  },
+  {
+    "videoId": "0fbaX1sbZ9E",
+    "title": "Онлайн камера 2 ( 24/7 )РОССИЯ  г. Ленск .  Online camera 2 (24/7 ) RUSSIA  Lensk",
+    "channel": "LarryRos",
+    "thumbnail": "https://i.ytimg.com/vi/0fbaX1sbZ9E/hqdefault.jpg",
+    "query": "веб камера онлайн Санкт-Петербург",
+    "location": [
+      60.7145488,
+      114.9172123
+    ],
+    "locationName": "Lensk, Russia",
+    "timezone": "Asia/Yakutsk",
+    "region": "russia-central-asia",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.319Z"
+  },
+  {
+    "videoId": "Xp21fIl3LdA",
+    "title": "[LIVE] Санкт-Петербург: стройка метро \"Богатырская\" (St.Petersburg: Building of new subway station).",
+    "channel": "Bu2rinE",
+    "thumbnail": "https://i.ytimg.com/vi/Xp21fIl3LdA/hqdefault.jpg",
+    "query": "веб камера онлайн Санкт-Петербург",
+    "location": [
+      59.9606739,
+      30.1586551
+    ],
+    "locationName": "Saint Petersburg, Russia",
+    "timezone": "Europe/Moscow",
+    "region": "russia-central-asia",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.319Z"
+  },
+  {
+    "videoId": "60RlFgapzY0",
+    "title": "г. Ульяновск, проспект Генерала Тюленева",
+    "channel": "Ульяновск Online",
+    "thumbnail": "https://i.ytimg.com/vi/60RlFgapzY0/hqdefault.jpg",
+    "query": "веб камера онлайн Санкт-Петербург",
+    "location": [
+      54.3150278,
+      48.403373
+    ],
+    "locationName": "Ulyanovsk, Russia",
+    "timezone": "Europe/Ulyanovsk",
+    "region": "russia-central-asia",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.319Z"
+  },
+  {
+    "videoId": "P9gFih_9T6k",
+    "title": "🐠 Curaçao Sea Aquarium | Underwater LIVE Cam",
+    "channel": "SHOWME Caribbean",
+    "thumbnail": "https://i.ytimg.com/vi/P9gFih_9T6k/hqdefault.jpg",
+    "query": "webcam live aquarium",
+    "location": [
+      12.1066695,
+      -68.9351307
+    ],
+    "locationName": "Willemstad, Curacao",
+    "timezone": "America/Puerto_Rico",
+    "region": "central-america-caribbean",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.319Z"
+  },
+  {
+    "videoId": "9mg9PoFEX2U",
+    "title": "Sea Otter Cam | Vancouver Aquarium",
+    "channel": "Vancouver Aquarium",
+    "thumbnail": "https://i.ytimg.com/vi/9mg9PoFEX2U/hqdefault.jpg",
+    "query": "webcam live aquarium",
+    "location": [
+      49.2608724,
+      -123.113952
+    ],
+    "locationName": "Vancouver, Canada",
+    "timezone": "America/Vancouver",
+    "region": "canada",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.319Z"
+  },
+  {
+    "videoId": "_KXHUb0wFRE",
+    "title": "Sea Otter Cam 2 | Vancouver Aquarium",
+    "channel": "Vancouver Aquarium",
+    "thumbnail": "https://i.ytimg.com/vi/_KXHUb0wFRE/hqdefault.jpg",
+    "query": "webcam live aquarium",
+    "location": [
+      49.2608724,
+      -123.113952
+    ],
+    "locationName": "Vancouver, Canada",
+    "timezone": "America/Vancouver",
+    "region": "canada",
+    "kind": "camera",
+    "fetchedAt": "2027-01-02T08:37:07.319Z"
+  },
+  {
     "videoId": "8614vtUD79E",
     "title": "🔴【上海即時影像】東方明珠 24小時高清直播｜黃浦江與外白渡橋全景｜Shanghai Live Stream",
     "channel": "Brainrolling Workshop",
@@ -48,38 +960,6 @@
     "fetchedAt": "2027-01-02T06:05:11.373Z"
   },
   {
-    "videoId": "-_WRIkACBzo",
-    "title": "Cincinnati Skyline LIVE | Ohio River, Brent Spence Bridge, from Covington, Kentucky",
-    "channel": "Aaron Preslin",
-    "thumbnail": "https://i.ytimg.com/vi/-_WRIkACBzo/hqdefault.jpg",
-    "query": "即時影像 skyline",
-    "location": [
-      39.0831712,
-      -84.5107548
-    ],
-    "locationName": "Covington, Kentucky",
-    "timezone": "America/New_York",
-    "region": "usa",
-    "kind": "camera",
-    "fetchedAt": "2027-01-02T06:05:11.374Z"
-  },
-  {
-    "videoId": "5OQkDgsIhHk",
-    "title": "Downtown Los Angeles 57th Floor Live 24/7 | 4K Skyline Cam, Sunsets & City Lights",
-    "channel": "FaireFilm",
-    "thumbnail": "https://i.ytimg.com/vi/5OQkDgsIhHk/hqdefault.jpg",
-    "query": "即時影像 skyline",
-    "location": [
-      34.0536909,
-      -118.242766
-    ],
-    "locationName": "Los Angeles, California",
-    "timezone": "America/Los_Angeles",
-    "region": "usa",
-    "kind": "camera",
-    "fetchedAt": "2027-01-02T06:05:11.374Z"
-  },
-  {
     "videoId": "Ndo_8RuefH4",
     "title": "【Taipei Live Cam】大稻埕碼頭 - 4K即時影像 | Taipei Dadaocheng Wharf | 台北大稲埕埠頭",
     "channel": "Taipei Travel Live Cam  台北觀光即時影像 ",
@@ -92,22 +972,6 @@
     "locationName": "Taipei, Taiwan",
     "timezone": "Asia/Taipei",
     "region": "greater-china",
-    "kind": "camera",
-    "fetchedAt": "2027-01-02T06:05:11.374Z"
-  },
-  {
-    "videoId": "NGkc-2iuhCw",
-    "title": "Miami LIVE Cam | MacArthur Causeway, Biscayne Bay & Miami Skyline 24/7",
-    "channel": "Ozolio Live",
-    "thumbnail": "https://i.ytimg.com/vi/NGkc-2iuhCw/hqdefault.jpg",
-    "query": "即時影像 skyline",
-    "location": [
-      25.7741566,
-      -80.1935973
-    ],
-    "locationName": "Miami, Florida",
-    "timezone": "America/New_York",
-    "region": "usa",
     "kind": "camera",
     "fetchedAt": "2027-01-02T06:05:11.374Z"
   },
@@ -128,179 +992,6 @@
     "fetchedAt": "2027-01-02T06:05:11.374Z"
   },
   {
-    "videoId": "4yNO6-W-n2A",
-    "title": "Sugarloaf Webcam - Top of Skyline",
-    "channel": "Sugarloaf",
-    "thumbnail": "https://i.ytimg.com/vi/4yNO6-W-n2A/hqdefault.jpg",
-    "query": "即時影像 skyline",
-    "location": null,
-    "locationName": null,
-    "timezone": null,
-    "region": "greater-china",
-    "kind": "camera",
-    "fetchedAt": "2027-01-02T06:05:11.377Z"
-  },
-  {
-    "videoId": "wUQc3RoLAPs",
-    "title": "Houston, Texas | 24/7 Live Downtown Skyline Camera",
-    "channel": "ABC13 Houston",
-    "thumbnail": "https://i.ytimg.com/vi/wUQc3RoLAPs/hqdefault.jpg",
-    "query": "即時影像 skyline",
-    "location": [
-      29.7589382,
-      -95.3676974
-    ],
-    "locationName": "Houston, Texas",
-    "timezone": "America/Chicago",
-    "region": "usa",
-    "kind": "camera",
-    "fetchedAt": "2027-01-02T06:05:11.377Z"
-  },
-  {
-    "videoId": "BSWhGNXxT9A",
-    "title": "🔴 Mersea Restaurant LIVE Bay View · San Francisco Skyline, Golden Gate & Luxury Waterfront 🌉",
-    "channel": "Teleport.camera",
-    "thumbnail": "https://i.ytimg.com/vi/BSWhGNXxT9A/hqdefault.jpg",
-    "query": "即時影像 skyline",
-    "location": [
-      37.7879363,
-      -122.4075201
-    ],
-    "locationName": "San Francisco, California",
-    "timezone": "America/Los_Angeles",
-    "region": "usa",
-    "kind": "camera",
-    "fetchedAt": "2027-01-02T06:05:11.377Z"
-  },
-  {
-    "videoId": "1k6N-KC--K4",
-    "title": "🔴 NYC Live Cam 24/7 | Manhattan Skyline from Queens (Real-Time Weather)",
-    "channel": "RomNYC",
-    "thumbnail": "https://i.ytimg.com/vi/1k6N-KC--K4/hqdefault.jpg",
-    "query": "即時影像 skyline",
-    "location": [
-      40.7127281,
-      -74.0060152
-    ],
-    "locationName": "New York, New York",
-    "timezone": "America/New_York",
-    "region": "usa",
-    "kind": "camera",
-    "fetchedAt": "2027-01-02T06:05:11.377Z"
-  },
-  {
-    "videoId": "N4NG6tkHMl4",
-    "title": "Boyd's Campground Webcam | Key West webcam, camping cam for Boyd's campground, keys cams, webcam",
-    "channel": "Party In Key West",
-    "thumbnail": "https://i.ytimg.com/vi/N4NG6tkHMl4/hqdefault.jpg",
-    "query": "live webcam Florida Keys",
-    "location": [
-      24.5548262,
-      -81.8020722
-    ],
-    "locationName": "Key West, Florida",
-    "timezone": "America/New_York",
-    "region": "usa",
-    "kind": "camera",
-    "fetchedAt": "2027-01-02T06:05:11.377Z"
-  },
-  {
-    "videoId": "k84UIGXFoXI",
-    "title": "College of The Florida Keys | Key West Webcam, Keys Cams, Live Webcams in Key West, KeysCams.com",
-    "channel": "Party In Key West",
-    "thumbnail": "https://i.ytimg.com/vi/k84UIGXFoXI/hqdefault.jpg",
-    "query": "live webcam Florida Keys",
-    "location": [
-      24.5548262,
-      -81.8020722
-    ],
-    "locationName": "Key West, Florida",
-    "timezone": "America/New_York",
-    "region": "usa",
-    "kind": "camera",
-    "fetchedAt": "2027-01-02T06:05:11.377Z"
-  },
-  {
-    "videoId": "r4ZqHEGLWZg",
-    "title": "LIVE Dock Cam 24/7 | Bud n' Mary's Marina, Islamorada FL",
-    "channel": "Bud n' Mary's Marina",
-    "thumbnail": "https://i.ytimg.com/vi/r4ZqHEGLWZg/hqdefault.jpg",
-    "query": "live webcam Florida Keys",
-    "location": [
-      24.9236561,
-      -80.6291479
-    ],
-    "locationName": "Islamorada, Florida",
-    "timezone": "America/New_York",
-    "region": "usa",
-    "kind": "camera",
-    "fetchedAt": "2027-01-02T06:05:11.378Z"
-  },
-  {
-    "videoId": "XMkYRPGr600",
-    "title": "🔴 LIVE Cruise Port Key West",
-    "channel": "BLC Streams",
-    "thumbnail": "https://i.ytimg.com/vi/XMkYRPGr600/hqdefault.jpg",
-    "query": "live webcam Florida Keys",
-    "location": [
-      24.5548262,
-      -81.8020722
-    ],
-    "locationName": "Key West, Florida",
-    "timezone": "America/New_York",
-    "region": "usa",
-    "kind": "camera",
-    "fetchedAt": "2027-01-02T06:05:11.378Z"
-  },
-  {
-    "videoId": "GEFqfaHFveM",
-    "title": "🦀 Hermit Crab Cam LIVE 24/7 – Key Largo Florida Keys Wildlife",
-    "channel": "Crustacean Plantation Inc.",
-    "thumbnail": "https://i.ytimg.com/vi/GEFqfaHFveM/hqdefault.jpg",
-    "query": "live webcam Florida Keys",
-    "location": [
-      25.109291,
-      -80.424016
-    ],
-    "locationName": "Key Largo, Florida",
-    "timezone": "America/New_York",
-    "region": "usa",
-    "kind": "camera",
-    "fetchedAt": "2027-01-02T06:05:11.378Z"
-  },
-  {
-    "videoId": "8XeDKZCR9GQ",
-    "title": "Live from the Southernmost Point in the USA!  Key West, FL",
-    "channel": "Progressive Integrated Marketing Communications",
-    "thumbnail": "https://i.ytimg.com/vi/8XeDKZCR9GQ/hqdefault.jpg",
-    "query": "live webcam Florida Keys",
-    "location": [
-      24.5548262,
-      -81.8020722
-    ],
-    "locationName": "Key West, Florida",
-    "timezone": "America/New_York",
-    "region": "usa",
-    "kind": "camera",
-    "fetchedAt": "2027-01-02T06:05:11.378Z"
-  },
-  {
-    "videoId": "83sCcioKwWk",
-    "title": "Tower Bridge Live Webcam, London | View from The Harpy Houseboat",
-    "channel": "Beach Life Cams",
-    "thumbnail": "https://i.ytimg.com/vi/83sCcioKwWk/hqdefault.jpg",
-    "query": "cámara en directo bridge",
-    "location": [
-      51.5074456,
-      -0.1277653
-    ],
-    "locationName": "London, England",
-    "timezone": "Europe/London",
-    "region": "western-europe",
-    "kind": "camera",
-    "fetchedAt": "2027-01-02T06:05:11.380Z"
-  },
-  {
     "videoId": "9r4CJfpflmA",
     "title": "🔴 4K Live Webcam on Scalzi bridge, Venice - Live Stream from the new 4**** Hotel U-Visionary Venice",
     "channel": "I Love You Venice",
@@ -315,54 +1006,6 @@
     "region": "southern-europe",
     "kind": "camera",
     "fetchedAt": "2027-01-02T06:05:11.380Z"
-  },
-  {
-    "videoId": "GQbUdGhHw_o",
-    "title": "🔴 4K View of the Ponte delle Guglie and Strada Nova - Live Stream from Hotel Marte Venice",
-    "channel": "I Love You Venice",
-    "thumbnail": "https://i.ytimg.com/vi/GQbUdGhHw_o/hqdefault.jpg",
-    "query": "cámara en directo bridge",
-    "location": [
-      45.4371908,
-      12.3345898
-    ],
-    "locationName": "Venice, Italy",
-    "timezone": "Europe/Rome",
-    "region": "southern-europe",
-    "kind": "camera",
-    "fetchedAt": "2027-01-02T06:05:11.380Z"
-  },
-  {
-    "videoId": "mt7uE-n0YPI",
-    "title": "🔴 4K Live Cam of Ponte delle Guglie Venice - View from Hotel Leone Venezia  - Live stream ライブカメラ",
-    "channel": "I Love You Venice",
-    "thumbnail": "https://i.ytimg.com/vi/mt7uE-n0YPI/hqdefault.jpg",
-    "query": "cámara en directo bridge",
-    "location": [
-      45.4371908,
-      12.3345898
-    ],
-    "locationName": "Venice, Italy",
-    "timezone": "Europe/Rome",
-    "region": "southern-europe",
-    "kind": "camera",
-    "fetchedAt": "2027-01-02T06:05:11.380Z"
-  },
-  {
-    "videoId": "zMCea32gpmg",
-    "title": "EarthCam Live:  Abbey Road Crossing (London, England)",
-    "channel": "EarthCam",
-    "thumbnail": "https://i.ytimg.com/vi/zMCea32gpmg/hqdefault.jpg",
-    "query": "cámara en directo bridge",
-    "location": [
-      51.5074456,
-      -0.1277653
-    ],
-    "locationName": "London, England",
-    "timezone": "Europe/London",
-    "region": "western-europe",
-    "kind": "camera",
-    "fetchedAt": "2027-01-02T06:05:11.381Z"
   },
   {
     "videoId": "GC5RY3zipa4",
@@ -443,150 +1086,6 @@
     "region": "middle-east",
     "kind": "camera",
     "fetchedAt": "2027-01-02T06:05:12.896Z"
-  },
-  {
-    "videoId": "Gd9d4q6WvUY",
-    "title": "Now4Rent.NL | Amsterdam De Dam | Pan Tilt Zoom Camera | Ultra HD (4K)",
-    "channel": "Now4Rent",
-    "thumbnail": "https://i.ytimg.com/vi/Gd9d4q6WvUY/hqdefault.jpg",
-    "query": "livecam Amsterdam",
-    "location": [
-      52.3730796,
-      4.8924534
-    ],
-    "locationName": "Amsterdam, Netherlands",
-    "timezone": "Europe/Brussels",
-    "region": "western-europe",
-    "kind": "camera",
-    "fetchedAt": "2027-01-02T06:05:12.896Z"
-  },
-  {
-    "videoId": "1phWWCgzXgM",
-    "title": "Amsterdam - Stationseiland - Centraal station (4G mobile connection)",
-    "channel": "Bouwwebcam - live stream & timelapse video",
-    "thumbnail": "https://i.ytimg.com/vi/1phWWCgzXgM/hqdefault.jpg",
-    "query": "livecam Amsterdam",
-    "location": [
-      52.3730796,
-      4.8924534
-    ],
-    "locationName": "Amsterdam, Netherlands",
-    "timezone": "Europe/Brussels",
-    "region": "western-europe",
-    "kind": "camera",
-    "fetchedAt": "2027-01-02T06:05:12.896Z"
-  },
-  {
-    "videoId": "FHJH2yMe6Hw",
-    "title": "Station Amsterdam Centraal - De Vijf Bruggen, camera 2 | Livestream ProRail",
-    "channel": "ProRail",
-    "thumbnail": "https://i.ytimg.com/vi/FHJH2yMe6Hw/hqdefault.jpg",
-    "query": "livecam Amsterdam",
-    "location": [
-      52.3730796,
-      4.8924534
-    ],
-    "locationName": "Amsterdam, Netherlands",
-    "timezone": "Europe/Brussels",
-    "region": "western-europe",
-    "kind": "camera",
-    "fetchedAt": "2027-01-02T06:05:12.896Z"
-  },
-  {
-    "videoId": "9Pm6Ji6tm7s",
-    "title": "Movenpick Hotel Livestream Panoramic Rooftop View - Amsterdam Central Station",
-    "channel": "Mövenpick Hotel Amsterdam City Centre",
-    "thumbnail": "https://i.ytimg.com/vi/9Pm6Ji6tm7s/hqdefault.jpg",
-    "query": "livecam Amsterdam",
-    "location": [
-      52.3730796,
-      4.8924534
-    ],
-    "locationName": "Amsterdam, Netherlands",
-    "timezone": "Europe/Brussels",
-    "region": "western-europe",
-    "kind": "camera",
-    "fetchedAt": "2027-01-02T06:05:12.897Z"
-  },
-  {
-    "videoId": "qdDuqfzEhjQ",
-    "title": "Movenpick Hotel Livestream Panoramic Rooftop View - IJ-Haven Javakade",
-    "channel": "Mövenpick Hotel Amsterdam City Centre",
-    "thumbnail": "https://i.ytimg.com/vi/qdDuqfzEhjQ/hqdefault.jpg",
-    "query": "livecam Amsterdam",
-    "location": [
-      52.3730796,
-      4.8924534
-    ],
-    "locationName": "Amsterdam, Netherlands",
-    "timezone": "Europe/Brussels",
-    "region": "western-europe",
-    "kind": "camera",
-    "fetchedAt": "2027-01-02T06:05:12.897Z"
-  },
-  {
-    "videoId": "2tgHBRFHMm8",
-    "title": "Amsterdam De Vijf Bruggen camera 1",
-    "channel": "ProRail",
-    "thumbnail": "https://i.ytimg.com/vi/2tgHBRFHMm8/hqdefault.jpg",
-    "query": "livecam Amsterdam",
-    "location": [
-      52.3730796,
-      4.8924534
-    ],
-    "locationName": "Amsterdam, Netherlands",
-    "timezone": "Europe/Brussels",
-    "region": "western-europe",
-    "kind": "camera",
-    "fetchedAt": "2027-01-02T06:05:12.897Z"
-  },
-  {
-    "videoId": "SiZDZcvRZD4",
-    "title": "🔴 Amsterdam Schiphol Airport LIVE · Departures & Arrivals Board + Runway Radar 24/7 ✈️ AMS",
-    "channel": "SkyRadar 24",
-    "thumbnail": "https://i.ytimg.com/vi/SiZDZcvRZD4/hqdefault.jpg",
-    "query": "livecam Amsterdam",
-    "location": [
-      52.3730796,
-      4.8924534
-    ],
-    "locationName": "Amsterdam, Netherlands",
-    "timezone": "Europe/Brussels",
-    "region": "western-europe",
-    "kind": "camera",
-    "fetchedAt": "2027-01-02T06:05:12.897Z"
-  },
-  {
-    "videoId": "g2lAhHAA1zw",
-    "title": "IJmuiden Port Live Webcam - the gateway to Amsterdam",
-    "channel": "SHIPM8",
-    "thumbnail": "https://i.ytimg.com/vi/g2lAhHAA1zw/hqdefault.jpg",
-    "query": "livecam Amsterdam",
-    "location": [
-      52.4574139,
-      4.6116211
-    ],
-    "locationName": "IJmuiden, Netherlands",
-    "timezone": "Europe/Brussels",
-    "region": "western-europe",
-    "kind": "camera",
-    "fetchedAt": "2027-01-02T06:05:12.897Z"
-  },
-  {
-    "videoId": "TYai2Jk0HP4",
-    "title": "WebCam.NL | damrakbeursplein.amsterdam | live ultraHD PTZ camera Beurs van Berlage, Amsterdam.",
-    "channel": "WebCam NL",
-    "thumbnail": "https://i.ytimg.com/vi/TYai2Jk0HP4/hqdefault.jpg",
-    "query": "livecam Amsterdam",
-    "location": [
-      52.3730796,
-      4.8924534
-    ],
-    "locationName": "Amsterdam, Netherlands",
-    "timezone": "Europe/Brussels",
-    "region": "western-europe",
-    "kind": "camera",
-    "fetchedAt": "2027-01-02T06:05:12.897Z"
   },
   {
     "videoId": "YonXVFE9C3g",
@@ -1325,22 +1824,6 @@
     "fetchedAt": "2027-01-02T02:06:08.806Z"
   },
   {
-    "videoId": "7HUq394ADVY",
-    "title": "🔴LIVE Heavy rain and thunderstorms in beautiful small villages||Indonesian Village atmosphere",
-    "channel": "indoculture",
-    "thumbnail": "https://i.ytimg.com/vi/7HUq394ADVY/hqdefault.jpg",
-    "query": "live camera japan countryside",
-    "location": [
-      -6.21,
-      106.85
-    ],
-    "locationName": "Indonesia",
-    "timezone": "Asia/Jakarta",
-    "region": "southeast-asia",
-    "kind": "camera",
-    "fetchedAt": "2027-01-02T02:06:08.807Z"
-  },
-  {
     "videoId": "8VpmPrUFrJ8",
     "title": "LAPLAND 4K ❄️ | Winter Wonderland, Santa Claus Village, Frozen Lakes & Northern Lights",
     "channel": "Roadside Reverie",
@@ -1533,54 +2016,6 @@
     "fetchedAt": "2027-01-02T02:06:11.697Z"
   },
   {
-    "videoId": "A-aYQjV2AJ4",
-    "title": "🔴 Vancouver Live Cam | Yaletown Multi-Cam, Seawall, Skyline & Construction",
-    "channel": "Vancouver Yaletown Live",
-    "thumbnail": "https://i.ytimg.com/vi/A-aYQjV2AJ4/hqdefault.jpg",
-    "query": "live view Nova Scotia",
-    "location": [
-      49.2608724,
-      -123.113952
-    ],
-    "locationName": "Vancouver, Canada",
-    "timezone": "America/Vancouver",
-    "region": "canada",
-    "kind": "camera",
-    "fetchedAt": "2027-01-02T02:06:11.697Z"
-  },
-  {
-    "videoId": "dhVzWNos718",
-    "title": "LIVE CAMERA Метро Пионерская и ТЦ Голливуд перекресток пр. Испытателей и Коломяжского пр. Петербург",
-    "channel": "Mobotix Webcams Russia | Marathon to 100k",
-    "thumbnail": "https://i.ytimg.com/vi/dhVzWNos718/hqdefault.jpg",
-    "query": "веб камера онлайн Москва",
-    "location": [
-      59.9606739,
-      30.1586551
-    ],
-    "locationName": "Saint Petersburg, Russia",
-    "timezone": "Europe/Moscow",
-    "region": "russia-central-asia",
-    "kind": "camera",
-    "fetchedAt": "2027-01-02T02:06:13.068Z"
-  },
-  {
-    "videoId": "_ZXMjk5K0_s",
-    "title": "🌴 Eagle Beach | Costa Linda Beach Resort | Aruba | LIVE Cam",
-    "channel": "SHOWME Caribbean",
-    "thumbnail": "https://i.ytimg.com/vi/_ZXMjk5K0_s/hqdefault.jpg",
-    "query": "en vivo webcam Cartagena",
-    "location": [
-      12.5013629,
-      -69.9618475
-    ],
-    "locationName": "Aruba",
-    "timezone": "America/Puerto_Rico",
-    "region": "central-america-caribbean",
-    "kind": "camera",
-    "fetchedAt": "2027-01-02T02:06:13.068Z"
-  },
-  {
     "videoId": "AAlo3eCPVbk",
     "title": "LIVE 🔴 WEBCAM from LANZAROTE AIRPORT GCRR- (Canary Islands, Spain)",
     "channel": "LanzaroteWebcam",
@@ -1609,22 +2044,6 @@
     "locationName": "Palma, Spain",
     "timezone": "Europe/Madrid",
     "region": "southern-europe",
-    "kind": "camera",
-    "fetchedAt": "2027-01-02T02:06:13.068Z"
-  },
-  {
-    "videoId": "iSeH45R-8R0",
-    "title": "✈️  Maho Beach St Maarten | Princess Juliana Airport Beach 24/7 | Tortuga Cam",
-    "channel": "SHOWME Caribbean",
-    "thumbnail": "https://i.ytimg.com/vi/iSeH45R-8R0/hqdefault.jpg",
-    "query": "en vivo webcam Cartagena",
-    "location": [
-      18.0423736,
-      -63.0549948
-    ],
-    "locationName": "Sint Maarten",
-    "timezone": "America/Puerto_Rico",
-    "region": "central-america-caribbean",
     "kind": "camera",
     "fetchedAt": "2027-01-02T02:06:13.068Z"
   },
@@ -1741,22 +2160,6 @@
     "fetchedAt": "2027-01-01T23:34:40.763Z"
   },
   {
-    "videoId": "m_EmGDe_P84",
-    "title": "부산 광안대교  (BUSAN LIVE CAM) 釜山 廣安大橋 Gwangandaegyo ライブカメラ Diamond Bridge 광안리 廣安里海水浴場 Gwangalli Beach",
-    "channel": "광안대교",
-    "thumbnail": "https://i.ytimg.com/vi/m_EmGDe_P84/hqdefault.jpg",
-    "query": "live camera korea 부산",
-    "location": [
-      35.1799528,
-      129.0752365
-    ],
-    "locationName": "Busan, South Korea",
-    "timezone": "Asia/Seoul",
-    "region": "korea",
-    "kind": "camera",
-    "fetchedAt": "2027-01-01T23:34:40.763Z"
-  },
-  {
     "videoId": "veNquzwc_TY",
     "title": "[실시간 해운대해수욕장] Haeundae Beach 4K Live Cam, Cámara en vivo 4K de la playa de Haeundae",
     "channel": "Busan Haeundae Live [부산 해운대 라이브]",
@@ -1771,54 +2174,6 @@
     "region": "korea",
     "kind": "camera",
     "fetchedAt": "2027-01-01T23:34:40.763Z"
-  },
-  {
-    "videoId": "UYUDqPD8uCM",
-    "title": "부산실시간 광안대교 Live Cam l \"Gwangandaegyo Bridge\", Busan,Korea l 부산야경뷰 광안리해변 부산바다 바다라이브 한국바다 Oceanview",
-    "channel": "GiGAeyes Live TV",
-    "thumbnail": "https://i.ytimg.com/vi/UYUDqPD8uCM/hqdefault.jpg",
-    "query": "live camera korea 부산",
-    "location": [
-      35.1799528,
-      129.0752365
-    ],
-    "locationName": "Busan, South Korea",
-    "timezone": "Asia/Seoul",
-    "region": "korea",
-    "kind": "camera",
-    "fetchedAt": "2027-01-01T23:34:40.763Z"
-  },
-  {
-    "videoId": "OSTJPiDg6GM",
-    "title": "부산 광안대교 실시간 교통정보 釜山 廣安大橋 Gwangandaegyo LIVE CAM ライブカメラ Busan Diamond Bridge",
-    "channel": "광안대교",
-    "thumbnail": "https://i.ytimg.com/vi/OSTJPiDg6GM/hqdefault.jpg",
-    "query": "live camera korea 부산",
-    "location": [
-      35.1799528,
-      129.0752365
-    ],
-    "locationName": "Busan, South Korea",
-    "timezone": "Asia/Seoul",
-    "region": "korea",
-    "kind": "camera",
-    "fetchedAt": "2027-01-01T23:34:40.764Z"
-  },
-  {
-    "videoId": "IDuJuDC6r4o",
-    "title": "부산 광안대교 하부 실시간 교통정보 釜山 廣安大橋 Gwangandaegyo LIVE CAM ライブカメラ Busan Diamond Bridge",
-    "channel": "광안대교",
-    "thumbnail": "https://i.ytimg.com/vi/IDuJuDC6r4o/hqdefault.jpg",
-    "query": "live camera korea 부산",
-    "location": [
-      35.1799528,
-      129.0752365
-    ],
-    "locationName": "Busan, South Korea",
-    "timezone": "Asia/Seoul",
-    "region": "korea",
-    "kind": "camera",
-    "fetchedAt": "2027-01-01T23:34:40.764Z"
   },
   {
     "videoId": "Fp7l8XASb9Y",
@@ -2186,22 +2541,6 @@
     "fetchedAt": "2027-01-01T19:19:49.170Z"
   },
   {
-    "videoId": "U2hp0tRcOUU",
-    "title": "LIVE 🔴 WEBCAM from Lanzarote Cruise Ship Dock - (Canary Islands, Spain)",
-    "channel": "LanzaroteWebcam",
-    "thumbnail": "https://i.ytimg.com/vi/U2hp0tRcOUU/hqdefault.jpg",
-    "query": "câmera ao vivo Cartagena",
-    "location": [
-      29.0397081,
-      -13.6362916
-    ],
-    "locationName": "Lanzarote, Spain",
-    "timezone": "Atlantic/Canary",
-    "region": "southern-europe",
-    "kind": "camera",
-    "fetchedAt": "2027-01-01T19:19:49.170Z"
-  },
-  {
     "videoId": "C6x5KQnE3Nc",
     "title": "San Antonio  En Vivo",
     "channel": "sanantonioimagen",
@@ -2244,38 +2583,6 @@
       -71.5517636
     ],
     "locationName": "Viña del Mar, Chile",
-    "timezone": "America/Santiago",
-    "region": "south-america",
-    "kind": "camera",
-    "fetchedAt": "2027-01-01T19:19:49.171Z"
-  },
-  {
-    "videoId": "q-_5Nu01tl8",
-    "title": "Cámaras de Valparaíso y Viña del Mar, desde Cerro Barón",
-    "channel": "PortalMedios Comunicaciones",
-    "thumbnail": "https://i.ytimg.com/vi/q-_5Nu01tl8/hqdefault.jpg",
-    "query": "câmera ao vivo Cartagena",
-    "location": [
-      -33.0458456,
-      -71.6196749
-    ],
-    "locationName": "Valparaíso, Chile",
-    "timezone": "America/Santiago",
-    "region": "south-america",
-    "kind": "camera",
-    "fetchedAt": "2027-01-01T19:19:49.171Z"
-  },
-  {
-    "videoId": "ObSkuOhIqLU",
-    "title": "🔴 San Pedro de la Paz en Vivo – Vista panorámica, Concepción, Chile",
-    "channel": "San Pedro de la Paz en Vivo",
-    "thumbnail": "https://i.ytimg.com/vi/ObSkuOhIqLU/hqdefault.jpg",
-    "query": "câmera ao vivo Cartagena",
-    "location": [
-      -36.8414183,
-      -73.1039909
-    ],
-    "locationName": "San Pedro de la Paz, Chile",
     "timezone": "America/Santiago",
     "region": "south-america",
     "kind": "camera",
@@ -2360,102 +2667,6 @@
     "region": "africa",
     "kind": "camera",
     "fetchedAt": "2027-01-01T19:19:52.127Z"
-  },
-  {
-    "videoId": "vk5BHoDxXf0",
-    "title": "서울 실시간 4K 한강 라이브🚗 24/7 SEOUL LIVE 韓國 ソウル ライブカメラ SKYline🌉🏙️ 여의도 서울달 마포 월드컵대교 한강공원 난지캠핑장 강변북로 LOFI",
-    "channel": "RIVERWORKER",
-    "thumbnail": "https://i.ytimg.com/vi/vk5BHoDxXf0/hqdefault.jpg",
-    "query": "live webcam 서울",
-    "location": [
-      37.5666791,
-      126.9782914
-    ],
-    "locationName": "Seoul, South Korea",
-    "timezone": "Asia/Seoul",
-    "region": "korea",
-    "kind": "camera",
-    "fetchedAt": "2027-01-01T19:19:52.127Z"
-  },
-  {
-    "videoId": "5gVrWGRZo9s",
-    "title": "🔴 Seoul 4K LIVE | Han River | 서울 한강 라이브 | ソウル漢江ライブ | 首尔汉江直播",
-    "channel": "한강 라이브 365",
-    "thumbnail": "https://i.ytimg.com/vi/5gVrWGRZo9s/hqdefault.jpg",
-    "query": "live webcam 서울",
-    "location": [
-      37.5666791,
-      126.9782914
-    ],
-    "locationName": "Seoul, South Korea",
-    "timezone": "Asia/Seoul",
-    "region": "korea",
-    "kind": "camera",
-    "fetchedAt": "2027-01-01T19:19:52.127Z"
-  },
-  {
-    "videoId": "C3hW1VrwmNc",
-    "title": "서울실시간 서울역광장 Live Cam I \"Seoul Station Plaza\". Seoul,Korea I 서울역 서울여행 서울광장 서울시 SeoulStation ソウル駅広場",
-    "channel": "GiGAeyes Live TV",
-    "thumbnail": "https://i.ytimg.com/vi/C3hW1VrwmNc/hqdefault.jpg",
-    "query": "live webcam 서울",
-    "location": [
-      37.5666791,
-      126.9782914
-    ],
-    "locationName": "Seoul, South Korea",
-    "timezone": "Asia/Seoul",
-    "region": "korea",
-    "kind": "camera",
-    "fetchedAt": "2027-01-01T19:19:52.127Z"
-  },
-  {
-    "videoId": "IcTMxC_k57A",
-    "title": "서울실시간 경복궁 Live Cam I \"Gyeongbokgung\", Seoul, Korea I 광화문 궁 けいふくきゅう 景福宫 서울관광 首爾風景 한국",
-    "channel": "GiGAeyes Live TV",
-    "thumbnail": "https://i.ytimg.com/vi/IcTMxC_k57A/hqdefault.jpg",
-    "query": "live webcam 서울",
-    "location": [
-      37.5666791,
-      126.9782914
-    ],
-    "locationName": "Seoul, South Korea",
-    "timezone": "Asia/Seoul",
-    "region": "korea",
-    "kind": "camera",
-    "fetchedAt": "2027-01-01T19:19:52.127Z"
-  },
-  {
-    "videoId": "XoSWz6DyN-8",
-    "title": "🔴 LIVE 4K Hongdae Seoul Street Cam 24/7 | Relaxing View for Work & Study | 홍대 라이브 | 弘大ライブ",
-    "channel": "홍대라이브 - Hongdae Live view",
-    "thumbnail": "https://i.ytimg.com/vi/XoSWz6DyN-8/hqdefault.jpg",
-    "query": "live webcam 서울",
-    "location": [
-      37.5666791,
-      126.9782914
-    ],
-    "locationName": "Seoul, South Korea",
-    "timezone": "Asia/Seoul",
-    "region": "korea",
-    "kind": "camera",
-    "fetchedAt": "2027-01-01T19:19:52.127Z"
-  },
-  {
-    "videoId": "1GBt_oCDqko",
-    "title": "[4K] 서울 동대문 라이브 SEOUL DDP LIVE CAMERA CITYPOP",
-    "channel": "DDP Live Seoul",
-    "thumbnail": "https://i.ytimg.com/vi/1GBt_oCDqko/hqdefault.jpg",
-    "query": "live webcam 서울",
-    "location": [
-      37.5666791,
-      126.9782914
-    ],
-    "locationName": "Seoul, South Korea",
-    "timezone": "Asia/Seoul",
-    "region": "korea",
-    "kind": "camera",
-    "fetchedAt": "2027-01-01T19:19:52.128Z"
   },
   {
     "videoId": "UJmcvisHsfQ",
@@ -2554,22 +2765,6 @@
     "fetchedAt": "2027-01-01T16:40:12.459Z"
   },
   {
-    "videoId": "Tldo8RNCT-0",
-    "title": "🔴  PARAGUAI AO VIVO | CIUDAD DEL ESTE | TRÂNSITO E MOVIMENTO NA FRONTEIRA",
-    "channel": "TRANSMISSÃO AO VIVO CIDADE",
-    "thumbnail": "https://i.ytimg.com/vi/Tldo8RNCT-0/hqdefault.jpg",
-    "query": "câmera ao vivo Iguazú",
-    "location": [
-      -25.5169015,
-      -54.6168645
-    ],
-    "locationName": "Ciudad del Este, Paraguay",
-    "timezone": "America/Asuncion",
-    "region": "south-america",
-    "kind": "camera",
-    "fetchedAt": "2027-01-01T16:40:12.462Z"
-  },
-  {
     "videoId": "3CGGTwSf9Q4",
     "title": "LIVE: Jerusalem as Israel–Iran Crisis Unfolds | 24/7",
     "channel": "Daystar",
@@ -2650,38 +2845,6 @@
     "fetchedAt": "2027-01-01T12:03:12.368Z"
   },
   {
-    "videoId": "5jPpMkg5daM",
-    "title": "Valparaíso, Chile EN VIVO | LIVE CAM",
-    "channel": "Manupuntocl",
-    "thumbnail": "https://i.ytimg.com/vi/5jPpMkg5daM/hqdefault.jpg",
-    "query": "câmera ao vivo Santiago",
-    "location": [
-      -33.0458456,
-      -71.6196749
-    ],
-    "locationName": "Valparaíso, Chile",
-    "timezone": "America/Santiago",
-    "region": "south-america",
-    "kind": "camera",
-    "fetchedAt": "2027-01-01T12:03:14.029Z"
-  },
-  {
-    "videoId": "TCtaLsoe_XY",
-    "title": "Exclusivo: confira as imagens do trânsito no Vale do Taquari",
-    "channel": "Rádio Independente ",
-    "thumbnail": "https://i.ytimg.com/vi/TCtaLsoe_XY/hqdefault.jpg",
-    "query": "câmera ao vivo Santiago",
-    "location": [
-      -29.4671522,
-      -51.9624046
-    ],
-    "locationName": "Lajeado, Brazil",
-    "timezone": "America/Sao_Paulo",
-    "region": "south-america",
-    "kind": "camera",
-    "fetchedAt": "2027-01-01T12:03:14.029Z"
-  },
-  {
     "videoId": "nP7c0EbVKpY",
     "title": "Kaumualiʻi Highway Live Traffic & Weather Cam | Puhi, Kauaʻi | Kauai Motorsports",
     "channel": "HAWAIISTREAM",
@@ -2694,22 +2857,6 @@
     "locationName": "Kauai, Hawaii",
     "timezone": "Pacific/Honolulu",
     "region": "oceania",
-    "kind": "camera",
-    "fetchedAt": "2027-01-01T12:03:14.035Z"
-  },
-  {
-    "videoId": "4SFg8vah_1M",
-    "title": "Yerevan–Sevan Highway",
-    "channel": "Yerevan live camera",
-    "thumbnail": "https://i.ytimg.com/vi/4SFg8vah_1M/hqdefault.jpg",
-    "query": "live camera highway",
-    "location": [
-      40.1777112,
-      44.5126233
-    ],
-    "locationName": "Yerevan, Armenia",
-    "timezone": "Asia/Yerevan",
-    "region": "russia-central-asia",
     "kind": "camera",
     "fetchedAt": "2027-01-01T12:03:14.035Z"
   },
@@ -2794,22 +2941,6 @@
     "fetchedAt": "2026-12-31T23:34:12.797Z"
   },
   {
-    "videoId": "w_Dg2vC0tUE",
-    "title": "LIVE CAM Nevskiy avenue St. Petersburg Russia. Невский пр. Санкт-Петербург, Гостиный двор",
-    "channel": "Mobotix Webcams Russia | Marathon to 100k",
-    "thumbnail": "https://i.ytimg.com/vi/w_Dg2vC0tUE/hqdefault.jpg",
-    "query": "live stream camera Москва",
-    "location": [
-      59.9606739,
-      30.1586551
-    ],
-    "locationName": "Saint Petersburg, Russia",
-    "timezone": "Europe/Moscow",
-    "region": "russia-central-asia",
-    "kind": "camera",
-    "fetchedAt": "2026-12-31T14:29:26.816Z"
-  },
-  {
     "videoId": "zVa-Yr-1lzE",
     "title": "KATHMANDU LIVE CAM 🇳🇵 | NEPAL'S CAPITAL CITY LIVE | WEBCAM NEPAL",
     "channel": "\tWEBCAM NEPAL – PLACES",
@@ -2824,70 +2955,6 @@
     "region": "south-asia",
     "kind": "camera",
     "fetchedAt": "2026-12-31T11:58:47.464Z"
-  },
-  {
-    "videoId": "jc3NRsILvr4",
-    "title": "LIVE CAMERA Russian Cruiser Aurora St.Petersburg Russia Россия онлайн Санкт-Петербург крейсер Аврора",
-    "channel": "Mobotix Webcams Russia Live",
-    "thumbnail": "https://i.ytimg.com/vi/jc3NRsILvr4/hqdefault.jpg",
-    "query": "webcam live aurora",
-    "location": [
-      59.9606739,
-      30.1586551
-    ],
-    "locationName": "Saint Petersburg, Russia",
-    "timezone": "Europe/Moscow",
-    "region": "russia-central-asia",
-    "kind": "camera",
-    "fetchedAt": "2026-12-31T08:43:12.891Z"
-  },
-  {
-    "videoId": "VhGdKCs5KIA",
-    "title": "🕹 LIVE CAMERA Russia Saint Petersburg interactive PTZ control real sound Moscow time online",
-    "channel": "Mobotix Webcams Russia | Marathon to 100k",
-    "thumbnail": "https://i.ytimg.com/vi/VhGdKCs5KIA/hqdefault.jpg",
-    "query": "live cam Москва",
-    "location": [
-      59.9606739,
-      30.1586551
-    ],
-    "locationName": "Saint Petersburg, Russia",
-    "timezone": "Europe/Moscow",
-    "region": "russia-central-asia",
-    "kind": "camera",
-    "fetchedAt": "2026-12-30T19:25:17.860Z"
-  },
-  {
-    "videoId": "mFOFyCzV8wM",
-    "title": "Камера Новокосино, Москва, Россия / Live camera Novokosino, Moscow, Russia",
-    "channel": "Novokosino TV",
-    "thumbnail": "https://i.ytimg.com/vi/mFOFyCzV8wM/hqdefault.jpg",
-    "query": "live cam Москва",
-    "location": [
-      55.625578,
-      37.6063916
-    ],
-    "locationName": "Moscow, Russia",
-    "timezone": "Europe/Moscow",
-    "region": "russia-central-asia",
-    "kind": "camera",
-    "fetchedAt": "2026-12-30T19:25:17.860Z"
-  },
-  {
-    "videoId": "e1JNHIH6bNk",
-    "title": "Moscow 4K Live: The Ultimate 24/7 Study & Chill Stream",
-    "channel": "Rooftop music 4k and Livecam",
-    "thumbnail": "https://i.ytimg.com/vi/e1JNHIH6bNk/hqdefault.jpg",
-    "query": "live cam Москва",
-    "location": [
-      55.625578,
-      37.6063916
-    ],
-    "locationName": "Moscow, Russia",
-    "timezone": "Europe/Moscow",
-    "region": "russia-central-asia",
-    "kind": "camera",
-    "fetchedAt": "2026-12-30T19:25:17.860Z"
   },
   {
     "videoId": "4DHwwb7TH8M",
@@ -2906,22 +2973,6 @@
     "fetchedAt": "2026-12-30T11:51:21.668Z"
   },
   {
-    "videoId": "_6thFzLFy2E",
-    "title": "Управляемая камера, Пермь, \"Пермская ярмарка\" | Live camera at Perm Expo with AI Chatbot",
-    "channel": "Nik CCTV",
-    "thumbnail": "https://i.ytimg.com/vi/_6thFzLFy2E/hqdefault.jpg",
-    "query": "веб камера онлайн Владивосток",
-    "location": [
-      58.0108531,
-      56.2318528
-    ],
-    "locationName": "Perm, Russia",
-    "timezone": "Asia/Yekaterinburg",
-    "region": "russia-central-asia",
-    "kind": "camera",
-    "fetchedAt": "2026-12-30T05:22:58.383Z"
-  },
-  {
     "videoId": "7t21fq-hh-4",
     "title": "שוניות אילת Live Stream - שונית רדודה",
     "channel": "שוניות אילת",
@@ -2936,54 +2987,6 @@
     "region": "middle-east",
     "kind": "camera",
     "fetchedAt": "2026-12-30T02:41:08.588Z"
-  },
-  {
-    "videoId": "u6bcfvalxtA",
-    "title": "LIVE CAMERA Russia Saint Petersburg in real time online Санкт-Петербург онлайн управляемая камера",
-    "channel": "Mobotix Webcams Russia Live",
-    "thumbnail": "https://i.ytimg.com/vi/u6bcfvalxtA/hqdefault.jpg",
-    "query": "live webcam Санкт-Петербург",
-    "location": [
-      59.9606739,
-      30.1586551
-    ],
-    "locationName": "Saint Petersburg, Russia",
-    "timezone": "Europe/Moscow",
-    "region": "russia-central-asia",
-    "kind": "camera",
-    "fetchedAt": "2026-12-30T02:22:11.543Z"
-  },
-  {
-    "videoId": "3DQrvAMrnHM",
-    "title": "CROSSROADS Camera Gakkelevskaya st. Bogatyrsky ave., St. Petersburg Онлайн камера на перекрестке СПб",
-    "channel": "Mobotix Webcams Russia Live",
-    "thumbnail": "https://i.ytimg.com/vi/3DQrvAMrnHM/hqdefault.jpg",
-    "query": "live webcam Санкт-Петербург",
-    "location": [
-      59.9606739,
-      30.1586551
-    ],
-    "locationName": "Saint Petersburg, Russia",
-    "timezone": "Europe/Moscow",
-    "region": "russia-central-asia",
-    "kind": "camera",
-    "fetchedAt": "2026-12-30T02:22:11.543Z"
-  },
-  {
-    "videoId": "_bOusXFeu84",
-    "title": "Онлайн камера 1 ( 24/7 ) РОССИЯ  г. Ленск - ТРОЙКА  -  Online camera 1 (24/7 ) RUSSIA Lensk TROYKA",
-    "channel": "LarryRos",
-    "thumbnail": "https://i.ytimg.com/vi/_bOusXFeu84/hqdefault.jpg",
-    "query": "live webcam Санкт-Петербург",
-    "location": [
-      60.7145488,
-      114.9172123
-    ],
-    "locationName": "Lensk, Russia",
-    "timezone": "Asia/Yakutsk",
-    "region": "russia-central-asia",
-    "kind": "camera",
-    "fetchedAt": "2026-12-30T02:22:11.544Z"
   },
   {
     "videoId": "zp6LNSoq000",
